@@ -1,0 +1,101 @@
+---
+name: dodaj-artykul
+description: Dodaje nowy artykuł na bloga AstroWojtek z przekazanych materiałów (tekst, folder, paczka .zip, notatki). Dopasowuje długość i język do dzieci w wieku 10–12 lat, dołącza albo generuje ilustrację, dopisuje 2–3 pytania do quizu i robi commit + push. Użyj, gdy użytkownik prosi o dodanie lub napisanie artykułu na bloga, przekazuje materiały do artykułu albo wywołuje /dodaj-artykul.
+---
+
+# Dodawanie artykułu na blog AstroWojtek
+
+Blog to strona Jekyll na GitHub Pages (`main` → publikacja po 1–2 min). Czytelnicy mają **10–12 lat**.
+
+## 1. Przeczytaj materiały
+
+- Przeczytaj wszystkie pliki z przekazanych materiałów (tekst, `.md`, `.txt`, notatki, pliki `INFORMACJA`). Obejrzyj każdy obrazek (narzędziem Read).
+- Ustal: temat, kluczowe fakty, jakie obrazki są dostępne i czy użytkownik prosi o **nowy lub poprawiony** obrazek.
+- Dla porównania stylu przeczytaj 1–2 ostatnie pliki z `_posts/`.
+
+## 2. Napisz tekst dla 10–12-latków
+
+- **Długość:** zwykle 350–600 słów. Długi materiał skróć mniej więcej o połowę; zostaw najważniejsze fakty i najciekawsze ciekawostki, wytnij powtórzenia i wstęp „naukowy”.
+- **Język:** krótkie zdania, proste słowa. Trudne pojęcia wyjaśnij od razu albo zamień na porównania (np. zamiast „30–50 j.a.” → „30–50 razy dalej od Słońca niż Ziemia”). Jeden–dwa obrazowe przykłady z życia dziecka są mile widziane. Zwracaj się bezpośrednio do czytelnika tylko z umiarem.
+- **Fakty:** zachowaj poprawność. Hipotezy (np. Planeta X) i rzeczy nieobserwowane (np. Obłok Oorta) opisuj jako hipotezy. Nie dopisuj liczb, których nie ma w materiałach, chyba że jesteś ich pewien.
+- **Budowa:** pierwszy akapit = zapowiedź (pokazuje się na stronie głównej), potem sekcje `## Śródtytuł`, listy `- …`, w razie potrzeby tabelka porównawcza (tabele są ostylowane), na końcu `## Podsumowanie` (2–3 zdania).
+- Pisz po polsku, z poprawnymi polskimi znakami, w UTF-8. Cudzysłowy typograficzne: „…”.
+
+## 3. Pliki artykułu
+
+- Slug: `RRRR-MM-DD-kilka-slow-bez-polskich-liter` (data = dzisiejsza, chyba że użytkownik poda inną; data w przyszłości ukrywa artykuł).
+- Artykuł: `_posts/<slug>.md`
+- Obrazki: `assets/images/posts/<slug>/` (nazwy bez spacji i polskich liter). W artykule podaje się tylko nazwę pliku – folder dobiera się automatycznie.
+
+Nagłówek:
+
+```markdown
+---
+title: "Tytuł artykułu"
+okladka: okladka.svg
+okladka_podpis: "Podpis pod okładką, autor/licencja jeśli to zdjęcie z internetu"
+---
+```
+
+Opcjonalnie: `okladka_w_artykule: false` (okładka tylko na karcie na stronie głównej – gdy ten sam obrazek jest też w tekście), `opis:` (własna zapowiedź).
+
+Obrazek w środku tekstu:
+
+```liquid
+{% include zdjecie.html plik="nazwa.jpg" podpis="Podpis pod zdjęciem" %}
+```
+
+## 4. Obrazki
+
+**Są obrazki w materiałach i użytkownik nie prosi o nowe** → dołącz je: skopiuj do folderu artykułu z czytelną nazwą (np. `pas-kuipera.png`), najlepszy ustaw jako `okladka`, pozostałe wstaw przy pasujących sekcjach z podpisami. Nie wstawiaj obrazka dwa razy (okładka + w tekście) – wtedy użyj `okladka_w_artykule: false`.
+
+**Nie ma obrazka, albo użytkownik prosi o nowy/poprawiony** → wygeneruj jedną ilustrację najlepiej pasującą do treści (schemat, mapa nieba, porównanie rozmiarów, oś czasu…):
+
+- Format SVG (`okladka.svg`), `viewBox` ok. 1200×800–900, ciemne kosmiczne tło (`#0b1026`), czcionka `Segoe UI, Arial, sans-serif`, czytelne podpisy po polsku (tytuł ≥ 32 px, etykiety ≥ 15 px; tekst na tle gwiazd z obrysem `stroke="#0b1026" paint-order="stroke"`).
+- Kiedy rysunek nie jest w skali, napisz to na nim („Schemat – nie w skali”).
+- Złożone rysunki (dużo punktów, gwiazd, pasów) generuj skryptem Python w katalogu scratchpad (`python -I skrypt.py wyjscie.svg`, `random.seed(...)` dla powtarzalności), a gotowy plik skopiuj do folderu artykułu.
+- **Zawsze sprawdź wygląd**: wyrenderuj PNG i obejrzyj go narzędziem Read, popraw nachodzące napisy i błędy merytoryczne:
+
+  ```bash
+  "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-gpu --hide-scrollbars \
+    --window-size=1200,900 --screenshot="<scratchpad>/podglad.png" "file:///<scratchpad>/okladka.svg"
+  ```
+
+- Ilustracja zwykle jest okładką (`okladka: okladka.svg`), dzięki czemu widać ją też na stronie głównej.
+
+## 5. Pytania do quizu
+
+Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **2–3 pytania** na końcu `_data/quiz.yml`, w nowej sekcji z komentarzem:
+
+```yaml
+# ---------- Temat artykułu ----------
+
+- pytanie: "Treść pytania?"
+  odpowiedzi: ["Poprawna odpowiedź", "Błędna 1", "Błędna 2"]
+  wyjasnienie: "Krótka ciekawostka pokazywana po odpowiedzi."
+  link: /RRRR/MM/kilka-slow-bez-polskich-liter/
+```
+
+- **Pierwsza odpowiedź jest zawsze poprawna** (kolejność losuje strona). Dokładnie 3 odpowiedzi.
+- `link` = `/RRRR/MM/<część sluga po dacie>/` (permalink `/:year/:month/:title/`).
+- Najpierw przeczytaj cały `quiz.yml` i nie powtarzaj pytań, które już są (także z innych sekcji).
+- Pytania mają wynikać z treści artykułu; błędne odpowiedzi mają być wiarygodne, ale jednoznacznie błędne.
+- Cudzysłowy wewnątrz tekstu pisz jako „…”, żeby nie psuć YAML.
+
+## 6. Sprawdzenie, commit i push
+
+- Lokalnie nie ma Jekylla ani PyYAML – nie da się zbudować strony. Sprawdź ręcznie: nagłówek `---`, czy każdy plik z `okladka`/`plik=` istnieje w folderze obrazków, wcięcia w `quiz.yml` takie jak w istniejących pytaniach.
+- Dodawaj do gita **tylko** swoje pliki (artykuł, folder obrazków, `_data/quiz.yml`). Nie dodawaj materiałów źródłowych (paczek `.zip`, folderów z materiałami) ani innych nieśledzonych plików.
+- Commit i push automatycznie, bez pytania:
+
+  ```bash
+  git add _posts/<slug>.md assets/images/posts/<slug> _data/quiz.yml
+  git commit -m "Nowy artykuł: <slug>"
+  git push
+  ```
+
+  (Na końcu wiadomości commita dodaj linię atrybucji, jeśli obowiązuje w sesji.)
+
+## 7. Raport dla użytkownika
+
+Krótko po polsku: tytuł i ścieżki plików, co skrócono/uproszczono, jaki obrazek użyto lub wygenerowano, treść nowych pytań quizu (z poprawną odpowiedzią), hash commita i informacja, że strona odświeży się za 1–2 minuty. Wspomnij, czego nie dało się sprawdzić.
