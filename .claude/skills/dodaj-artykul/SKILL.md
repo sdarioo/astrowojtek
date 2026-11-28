@@ -1,6 +1,6 @@
 ---
 name: dodaj-artykul
-description: Dodaje nowy artykuł na bloga AstroWojtek z przekazanych materiałów (tekst, folder, paczka .zip, notatki). Dopasowuje długość i język do dzieci w wieku 10–12 lat, dołącza albo generuje ilustrację, dopisuje 2–3 pytania do quizu i robi commit + push. Użyj, gdy użytkownik prosi o dodanie lub napisanie artykułu na bloga, przekazuje materiały do artykułu albo wywołuje /dodaj-artykul.
+description: Dodaje nowy artykuł na bloga AstroWojtek z przekazanych materiałów (tekst, folder, paczka .zip, notatki). Gotowy tekst tylko formatuje, a przerabia go dopiero wtedy, gdy jest za długi lub za trudny dla dzieci w wieku 10–12 lat; dołącza albo generuje ilustrację, dopisuje 2–3 pytania do quizu i robi commit + push. Użyj, gdy użytkownik prosi o dodanie lub napisanie artykułu na bloga, przekazuje materiały do artykułu albo wywołuje /dodaj-artykul.
 ---
 
 # Dodawanie artykułu na blog AstroWojtek
@@ -13,7 +13,15 @@ Blog to strona Jekyll na GitHub Pages (`main` → publikacja po 1–2 min). Czyt
 - Ustal: temat, kluczowe fakty, jakie obrazki są dostępne i czy użytkownik prosi o **nowy lub poprawiony** obrazek.
 - Dla porównania stylu przeczytaj 1–2 ostatnie pliki z `_posts/`.
 
-## 2. Napisz tekst dla 10–12-latków
+## 2. Tekst dla 10–12-latków
+
+Najpierw zdecyduj, czy tekst w ogóle trzeba przerabiać:
+
+- **Materiały zawierają gotowy artykuł, który ma odpowiednią długość (do ok. 600 słów) i jest zrozumiały dla 10–12-latków** (np. tekst napisany przez Wojtka) → **nie zmieniaj treści ani stylu autora.** Najwyżej sformatuj go do bloga: nagłówek, śródtytuły `##`, listy, akapity, obrazki, oczywiste literówki i błędy interpunkcyjne. Nie dopisuj, nie skracaj i nie przeredagowuj zdań. Jeśli zauważysz błąd merytoryczny, nie poprawiaj go po cichu – zgłoś go w raporcie.
+- **Tekst jest za długi albo za trudny** (dużo trudnych pojęć, długie, zawiłe zdania, styl podręcznika lub encyklopedii) → przerób go według zasad poniżej. W raporcie napisz, dlaczego i co zmieniłeś.
+- **Materiały to tylko notatki, fakty albo źródła, bez gotowego artykułu** → napisz artykuł według zasad poniżej.
+
+Zasady pisania i przerabiania:
 
 - **Długość:** zwykle 350–600 słów. Długi materiał skróć mniej więcej o połowę; zostaw najważniejsze fakty i najciekawsze ciekawostki, wytnij powtórzenia i wstęp „naukowy”.
 - **Język:** krótkie zdania, proste słowa. Trudne pojęcia wyjaśnij od razu albo zamień na porównania (np. zamiast „30–50 j.a.” → „30–50 razy dalej od Słońca niż Ziemia”). Jeden–dwa obrazowe przykłady z życia dziecka są mile widziane. Zwracaj się bezpośrednio do czytelnika tylko z umiarem.
@@ -98,4 +106,4 @@ Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **2–
 
 ## 7. Raport dla użytkownika
 
-Krótko po polsku: tytuł i ścieżki plików, co skrócono/uproszczono, jaki obrazek użyto lub wygenerowano, treść nowych pytań quizu (z poprawną odpowiedzią), hash commita i informacja, że strona odświeży się za 1–2 minuty. Wspomnij, czego nie dało się sprawdzić.
+Krótko po polsku: tytuł i ścieżki plików, czy tekst przerobiono (a jeśli tak, to dlaczego i co skrócono/uproszczono), ewentualne zauważone błędy merytoryczne, jaki obrazek użyto lub wygenerowano, treść nowych pytań quizu (z poprawną odpowiedzią), hash commita i informacja, że strona odświeży się za 1–2 minuty. Wspomnij, czego nie dało się sprawdzić.
