@@ -306,3 +306,20 @@
   odpowiedzi: ["Tytan", "Europa", "Ganimedes"]
   wyjasnienie: "Tytan to największy księżyc Saturna. Cztery największe księżyce Jowisza to Io, Europa, Ganimedes i Kallisto."
   link: /2026/11/jowisz-na-niebie/
+
+# ---------- Pas Planetoid, Pas Kuipera i Obłok Oorta ----------
+
+- pytanie: "Gdzie zaczyna się Pas Kuipera, w którym krąży Pluton?"
+  odpowiedzi: ["Za orbitą Neptuna", "Między Marsem a Jowiszem", "Między Ziemią a Marsem"]
+  wyjasnienie: "Pas Kuipera leży od 30 do 50 razy dalej od Słońca niż Ziemia. Krążą w nim głównie lodowe obiekty."
+  link: /2026/11/trzy-obszary-ukladu-slonecznego/
+
+- pytanie: "Skąd naukowcy wiedzą o Obłoku Oorta, skoro nikt go jeszcze nie widział?"
+  odpowiedzi: ["Z komet, które przylatują z bardzo daleka", "Ze zdjęć z Teleskopu Hubble'a", "Z wyprawy astronautów"]
+  wyjasnienie: "Niektóre komety okrążają Słońce raz na tysiące, a nawet miliony lat. Ich orbity wskazują, że przylatują z Obłoku Oorta."
+  link: /2026/11/trzy-obszary-ukladu-slonecznego/
+
+- pytanie: "Jak blisko siebie są planetoidy w Pasie Planetoid?"
+  odpowiedzi: ["Bardzo daleko – większość pasa to pusta przestrzeń", "Tak blisko, że ciągle się zderzają", "Stykają się ze sobą jak kamienie na plaży"]
+  wyjasnienie: "Sondy kosmiczne przelatują przez Pas Planetoid bez problemu, bo odległości między skałami są ogromne."
+  link: /2026/11/trzy-obszary-ukladu-slonecznego/
