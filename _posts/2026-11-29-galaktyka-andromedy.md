@@ -1,7 +1,7 @@
 ---
 title: "Galaktyka Andromedy – nasza kosmiczna sąsiadka"
-okladka: andromeda.png
-okladka_podpis: "Galaktyka Andromedy. Po bokach widać dwie małe galaktyki, które krążą wokół niej."
+okladka: andromeda.jpg
+okladka_podpis: "Galaktyka Andromedy sfotografowana w świetle ultrafioletowym przez teleskop kosmiczny GALEX. Niebieskie są młode, gorące gwiazdy w ramionach. Fot. NASA/JPL-Caltech, domena publiczna."
 ---
 
 Galaktyka Andromedy to jedna z najbardziej znanych i fascynujących galaktyk we Wszechświecie. Znajduje się stosunkowo blisko naszej galaktyki, czyli Drogi Mlecznej. Jest ogromna, zawiera setki miliardów, a być może nawet około biliona gwiazd, i ma charakterystyczny spiralny kształt. Co ciekawe, Andromeda zbliża się do Drogi Mlecznej, a w bardzo odległej przyszłości obie galaktyki mogą się połączyć.
@@ -57,6 +57,8 @@ Wszystkie te galaktyki poruszają się w przestrzeni kosmicznej i oddziałują n
 Andromeda jest niezwykle ważnym obiektem badań astronomicznych. Ponieważ znajduje się stosunkowo blisko Drogi Mlecznej, naukowcy mogą obserwować jej budowę, gwiazdy i inne obiekty na tle całej galaktyki.
 
 Dzięki badaniom Andromedy możemy lepiej zrozumieć, jak powstają galaktyki, jak się rozwijają i co dzieje się podczas ich łączenia. Astronomowie wykorzystują do jej obserwacji potężne teleskopy, między innymi Kosmiczny Teleskop Hubble’a i Kosmiczny Teleskop Jamesa Webba.
+
+{% include zdjecie.html plik="andromeda-rozne-swiatlo.jpg" podpis="Andromeda na zdjęciu złożonym z obserwacji wielu teleskopów, które widzą różne rodzaje światła – także takie, którego nie widzą nasze oczy. Fot. NASA (Chandra, GALEX, Spitzer i inne), domena publiczna." %}
 
 ## Podsumowanie
 
