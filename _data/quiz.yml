@@ -374,3 +374,20 @@
   odpowiedzi: ["Silne pole magnetyczne", "Uderzenia planetoid", "Cień Merkurego i Wenus"]
   wyjasnienie: "Silne pole magnetyczne hamuje dopływ gorącego gazu z wnętrza Słońca, więc to miejsce się ochładza."
   link: /2026/12/plamy-na-sloncu/
+
+# ---------- Kometa Halleya ----------
+
+- pytanie: "Co ile lat kometa Halleya wraca w okolice Słońca?"
+  odpowiedzi: ["Mniej więcej co 75–76 lat", "Co 11 lat", "Co 1000 lat"]
+  wyjasnienie: "Ostatnio była widoczna w 1986 roku, a następnego powrotu spodziewamy się w 2061 roku."
+  link: /2026/12/kometa-halleya/
+
+- pytanie: "Co odkrył Edmund Halley w 1705 roku?"
+  odpowiedzi: ["Że komety widziane w różnych latach to ta sama kometa", "Że komety są zrobione z żelaza", "Że komety krążą wokół Księżyca"]
+  wyjasnienie: "Halley przewidział jej powrót i kometa rzeczywiście wróciła w 1758 roku."
+  link: /2026/12/kometa-halleya/
+
+- pytanie: "Jak nazywała się europejska sonda, która w 1986 roku zbadała jądro komety Halleya?"
+  odpowiedzi: ["Giotto", "Voyager", "Hubble"]
+  wyjasnienie: "Giotto przeleciała blisko komety i dostarczyła cennych informacji o jej jądrze."
+  link: /2026/12/kometa-halleya/
