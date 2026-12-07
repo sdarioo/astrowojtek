@@ -391,3 +391,20 @@
   odpowiedzi: ["Giotto", "Voyager", "Hubble"]
   wyjasnienie: "Giotto przeleciała blisko komety i dostarczyła cennych informacji o jej jądrze."
   link: /2026/12/kometa-halleya/
+
+# ---------- Mars – obserwacje 2027 ----------
+
+- pytanie: "Co to znaczy, że Mars jest w opozycji?"
+  odpowiedzi: ["Ziemia jest między Marsem a Słońcem", "Słońce jest między Ziemią a Marsem", "Mars jest między Ziemią a Słońcem"]
+  wyjasnienie: "W opozycji Mars jest po przeciwnej stronie nieba niż Słońce, więc widać go przez większą część nocy."
+  link: /2026/12/mars-obserwacje/
+
+- pytanie: "Kiedy będzie najbliższa opozycja Marsa?"
+  odpowiedzi: ["19 lutego 2027 roku", "1 stycznia 2027 roku", "19 lipca 2028 roku"]
+  wyjasnienie: "To najlepszy czas na obserwacje – Mars będzie wtedy jasny i widoczny przez większą część nocy."
+  link: /2026/12/mars-obserwacje/
+
+- pytanie: "W jakim gwiazdozbiorze można szukać Marsa w grudniu 2026 roku?"
+  odpowiedzi: ["W gwiazdozbiorze Lwa", "W gwiazdozbiorze Oriona", "W Wielkiej Niedźwiedzicy"]
+  wyjasnienie: "Najlepiej szukać go późnym wieczorem i nad ranem. Z miesiąca na miesiąc będzie coraz jaśniejszy."
+  link: /2026/12/mars-obserwacje/
