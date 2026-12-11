@@ -1356,11 +1356,11 @@
   // ---------- dolny pasek w stylu transmisji z lotu ----------
   var BAR_TOP = H - 104;
 
-  // 32 silniki: 2 w środku, 10 w pierścieniu wewnętrznym, 20 w zewnętrznym
+  // 33 silniki jak w prawdziwym Super Heavy: 3 w środku, 10 w pierścieniu wewnętrznym, 20 w zewnętrznym
   var ENGINES = (function () {
     var list = [];
     var i;
-    for (i = 0; i < 2; i++) list.push({ r: 0.17, a: i * Math.PI + Math.PI / 2 });
+    for (i = 0; i < 3; i++) list.push({ r: 0.19, a: i * TAU / 3 - Math.PI / 2 });
     for (i = 0; i < 10; i++) list.push({ r: 0.47, a: i * TAU / 10 - Math.PI / 2 });
     for (i = 0; i < 20; i++) list.push({ r: 0.82, a: i * TAU / 20 - Math.PI / 2 + TAU / 40 });
     return list;
@@ -1368,7 +1368,7 @@
 
   function enginesOn() {
     if (ship.throttle <= 0.005 || state !== 'lot') return 0;
-    return clamp(Math.ceil(ship.throttle * ENGINES.length), 2, ENGINES.length);
+    return clamp(Math.ceil(ship.throttle * ENGINES.length), 3, ENGINES.length);
   }
 
   function gaugeRing(cx, cy, r, frac, color, marker) {
@@ -1424,7 +1424,7 @@
       var y = cy + Math.sin(e.a) * e.r * R;
       var on = i < n;
       ctx.beginPath();
-      ctx.arc(x, y, i < 2 ? 3.6 : 3.1, 0, TAU);
+      ctx.arc(x, y, i < 3 ? 3.4 : 3.1, 0, TAU);
       if (on) {
         ctx.fillStyle = '#ffffff';
         ctx.fill();
