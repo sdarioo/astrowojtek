@@ -1,0 +1,20 @@
+---
+title: Gry
+permalink: /gry/
+description: Kosmiczne gry w przeglądarce – wybierz grę i zagraj.
+---
+<p>Wybierz grę i kliknij kafelek, żeby zagrać. Wszystkie gry działają w przeglądarce, na komputerze i na telefonie.</p>
+
+<div class="karty gry-lista">
+  {%- for gra in site.data.gry %}
+  <article class="karta">
+    <a class="karta-link" href="{{ gra.adres | relative_url }}">
+      <img class="karta-okladka" src="{{ gra.okladka | relative_url }}" alt="" loading="lazy">
+      <div class="karta-tresc">
+        <h2>{{ gra.tytul }}{% if gra.znacznik %} <span class="gra-znacznik">{{ gra.znacznik }}</span>{% endif %}</h2>
+        <p class="zajawka">{{ gra.opis }}</p>
+      </div>
+    </a>
+  </article>
+  {%- endfor %}
+</div>

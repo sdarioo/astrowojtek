@@ -1,0 +1,32 @@
+---
+title: Starship – Mechazilla
+permalink: /gry/starship/
+description: Sprowadź Starshipa na ziemię i złap go ramionami wieży Mechazilla. Gra w stylu klasycznego lądownika księżycowego.
+pelna_szerokosc: true
+---
+<div class="gra">
+  <p class="gra-powrot"><a href="{{ '/gry/' | relative_url }}">← Wszystkie gry</a></p>
+  <p class="gra-wstep">
+    Starship wraca z kosmosu i opada prosto na wieżę <strong>Mechazilla</strong>.
+    Zwolnij go silnikami Raptor, ustaw dokładnie nad ramionami wieży (inżynierowie nazywają je <em>chopsticks</em> – „pałeczki”)
+    i zejdź <strong>powoli</strong> do ich wysokości. Jeśli prędkość będzie mała, ramiona złapią rakietę. Uważaj na paliwo i wiatr!
+  </p>
+
+  <div class="gra-ekran" id="ss-ekran">
+    <canvas class="gra-canvas" id="ss-canvas" width="1152" height="648" tabindex="0" aria-label="Gra Starship – Mechazilla – kliknij, aby zagrać"></canvas>
+    <noscript><p class="gra-noscript">Gra wymaga włączonego JavaScriptu.</p></noscript>
+  </div>
+
+  <div class="gra-pasek">
+    <p class="gra-sterowanie">
+      <kbd>↑</kbd> / <kbd>W</kbd> – więcej ciągu ·
+      <kbd>↓</kbd> / <kbd>S</kbd> – mniej ciągu ·
+      <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> – silniczki boczne ·
+      <kbd>Enter</kbd> – nowa próba.
+      Na telefonie: przyciski w rogach ekranu gry.
+    </p>
+    <button type="button" class="gra-przycisk" id="ss-pelny-ekran" hidden>Pełny ekran</button>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/starship.js' | relative_url }}" defer></script>

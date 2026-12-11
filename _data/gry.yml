@@ -1,0 +1,11 @@
+# Lista gier na stronie /gry/ – każda gra to jeden kafelek.
+# Nową grę dopisz na końcu (albo na początku, jeśli ma być pierwsza).
+- tytul: "Starship – Mechazilla"
+  adres: /gry/starship/
+  okladka: /assets/images/gry/starship.svg
+  opis: "Sprowadź Starshipa z nieba i trafij między ramiona wieży Mechazilla. Steruj ciągiem silników i silniczkami bocznymi – za szybko i będzie wybuch!"
+  znacznik: "Nowa"
+- tytul: "Star-Ship-Wars"
+  adres: /gry/star-ship-wars/
+  okladka: /assets/images/gry/star-ship-wars.svg
+  opis: "Kosmiczna strzelanka: przeleć przez 8 planet Układu Słonecznego, od Merkurego do Neptuna, i pokonaj wszystkie UFO."
