@@ -442,3 +442,20 @@
   odpowiedzi: ["Pole magnetyczne Ziemi", "Grawitacja Księżyca", "Wiatr w atmosferze"]
   wyjasnienie: "Dlatego zorze najczęściej widać w pobliżu biegunów, np. w Norwegii, na Islandii czy na Alasce."
   link: /2026/12/zorza-polarna/
+
+# ---------- Ziemia bez Księżyca ----------
+
+- pytanie: "Co by się stało z pływami morskimi, gdyby Ziemia nie miała Księżyca?"
+  odpowiedzi: ["Byłyby znacznie słabsze, bo wywoływałoby je tylko Słońce", "Zniknęłyby zupełnie", "Byłyby dwa razy silniejsze"]
+  wyjasnienie: "Przypływy i odpływy powoduje głównie grawitacja Księżyca, ale Słońce też przyciąga wodę w oceanach."
+  link: /2026/12/ziemia-bez-ksiezyca/
+
+- pytanie: "Jakiego zjawiska na niebie nie byłoby bez Księżyca?"
+  odpowiedzi: ["Zaćmień Słońca i Księżyca", "Zorzy polarnej", "Spadających gwiazd"]
+  wyjasnienie: "Zaćmienie Słońca powstaje, gdy Księżyc zasłania Słońce, a zaćmienie Księżyca – gdy Księżyc wchodzi w cień Ziemi."
+  link: /2026/12/ziemia-bez-ksiezyca/
+
+- pytanie: "Co Księżyc pomaga utrzymać w stałym położeniu?"
+  odpowiedzi: ["Nachylenie osi obrotu Ziemi", "Odległość Ziemi od Słońca", "Kształt kontynentów"]
+  wyjasnienie: "Dzięki stabilnemu nachyleniu osi klimat i pory roku na Ziemi zmieniają się bardzo powoli."
+  link: /2026/12/ziemia-bez-ksiezyca/
