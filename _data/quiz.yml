@@ -459,3 +459,20 @@
   odpowiedzi: ["Nachylenie osi obrotu Ziemi", "Odległość Ziemi od Słońca", "Kształt kontynentów"]
   wyjasnienie: "Dzięki stabilnemu nachyleniu osi klimat i pory roku na Ziemi zmieniają się bardzo powoli."
   link: /2026/12/ziemia-bez-ksiezyca/
+
+# ---------- Geminidy 2026 ----------
+
+- pytanie: "Z jakiego obiektu pochodzą drobiny, które tworzą meteory Geminidów?"
+  odpowiedzi: ["Z planetoidy 3200 Phaethon", "Z komety Halleya", "Z gwiazdy Kastor"]
+  wyjasnienie: "Ziemia co roku w grudniu przechodzi przez strumień drobin pozostawionych przez 3200 Phaethon. To rzadki przypadek, bo większość rojów pochodzi od komet."
+  link: /2026/12/geminidy-2026/
+
+- pytanie: "Jak nazywa się punkt na niebie, z którego pozornie wylatują meteory z roju?"
+  odpowiedzi: ["Radiant", "Zenit", "Biegun niebieski"]
+  wyjasnienie: "Radiant Geminidów leży w gwiazdozbiorze Bliźniąt, blisko gwiazdy Kastor – stąd nazwa roju (łac. Gemini – Bliźnięta)."
+  link: /2026/12/geminidy-2026/
+
+- pytanie: "Ile meteorów na godzinę mogą pokazać Geminidy w idealnych warunkach?"
+  odpowiedzi: ["Około 100–150", "Około 5–10", "Kilka tysięcy"]
+  wyjasnienie: "W praktyce widać mniej – przeszkadzają chmury i światła miast. Najlepiej obserwować z ciemnego miejsca za miastem."
+  link: /2026/12/geminidy-2026/
