@@ -42,7 +42,7 @@
   var WIND_PULL = 0.06;    // jak mocno wiatr ciągnie rakietę
   var SIDE_DAMP = 0.15;    // wyhamowanie ruchu w bok (mniejsza bezwładność, łatwiej się zatrzymać)
   var FUEL_MAX = 100;
-  var FUEL_BURN = 3.0;     // zużycie przy 100% ciągu (na sekundę)
+  var FUEL_BURN = 2.0;     // zużycie przy 100% ciągu (na sekundę) – zbiornik starcza o 50% dłużej
   var RCS_BURN = 0.35;
 
   // ---------- Starship (wymiary jak prawdziwe) ----------
@@ -55,14 +55,14 @@
   var TOWER_HALF = 6;
   var TOWER_TOP = 140;
   var ARM_ALT = 96;      // wysokość ramion
-  var ARM_LEN = 30;
+  var ARM_LEN = 45;
   var ARM_ROOT = TOWER_X - TOWER_HALF;  // ramiona wychodzą z lewej ściany wieży
-  var CATCH_X = ARM_ROOT - 16;          // środek miejsca złapania
+  var CATCH_X = ARM_ROOT - 24;          // środek miejsca złapania
   var OLM_X1 = 432, OLM_X2 = 462, OLM_H = 20; // stół startowy
 
   // ---------- warunki złapania ----------
   var LIM_DX = 3.5; // m od środka
-  var LIM_VY = 5;   // m/s w dół
+  var LIM_VY = 8;   // m/s w dół
   var LIM_VX = 2.5; // m/s w bok
 
   var RECORD_KEY = 'astrowojtek-starship-rekord';
@@ -103,7 +103,7 @@
   try { best = parseInt(window.localStorage.getItem(RECORD_KEY), 10) || 0; } catch (e) { best = 0; }
 
   function reset() {
-    ship.x = rand(150, 290);
+    ship.x = rand(225, 323);   // ~30% bliżej wieży niż dawniej (150–290)
     ship.alt = rand(470, 530);
     ship.vx = rand(-2, 4);
     ship.vy = rand(-38, -30);
