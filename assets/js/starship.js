@@ -29,17 +29,18 @@
   var TAU = Math.PI * 2;
 
   // ---------- świat ----------
-  var PPM = 3.0;          // pikseli na metr
-  var GROUND_Y = 600;     // gdzie na ekranie jest ziemia (gdy kamera na dole)
-  var WORLD_W = W / PPM;  // 384 m szerokości
+  var PPM = 2.0;          // pikseli na metr
+  var GROUND_Y = 540;     // gdzie na ekranie jest ziemia (gdy kamera na dole)
+  var WORLD_W = W / PPM;  // 576 m szerokości
 
   // ---------- fizyka ----------
   var G = 9.81;
   var TWR_MAX = 1.8;       // stosunek ciągu do ciężaru przy 100% (z pełnym paliwem)
-  var THROTTLE_RATE = 0.7; // jak szybko zmienia się ciąg (na sekundę)
-  var RCS_ACC = 2.5;       // przyspieszenie od silniczków bocznych (m/s²)
+  var THROTTLE_RATE = 0.9; // jak szybko zmienia się ciąg (na sekundę)
+  var RCS_ACC = 3.0;       // przyspieszenie od silniczków bocznych (m/s²)
   var DRAG_Y = 0.0012;     // opór powietrza w pionie
   var WIND_PULL = 0.06;    // jak mocno wiatr ciągnie rakietę
+  var SIDE_DAMP = 0.15;    // wyhamowanie ruchu w bok (mniejsza bezwładność, łatwiej się zatrzymać)
   var FUEL_MAX = 100;
   var FUEL_BURN = 3.0;     // zużycie przy 100% ciągu (na sekundę)
   var RCS_BURN = 0.35;
@@ -50,19 +51,19 @@
   var PIN_H = 41;    // wysokość "bolców do łapania" od dołu rakiety
 
   // ---------- wieża Mechazilla ----------
-  var TOWER_X = 270;     // środek wieży
+  var TOWER_X = 400;     // środek wieży
   var TOWER_HALF = 6;
   var TOWER_TOP = 140;
   var ARM_ALT = 96;      // wysokość ramion
   var ARM_LEN = 30;
   var ARM_ROOT = TOWER_X - TOWER_HALF;  // ramiona wychodzą z lewej ściany wieży
   var CATCH_X = ARM_ROOT - 16;          // środek miejsca złapania
-  var OLM_X1 = 298, OLM_X2 = 326, OLM_H = 20; // stół startowy
+  var OLM_X1 = 432, OLM_X2 = 462, OLM_H = 20; // stół startowy
 
   // ---------- warunki złapania ----------
-  var LIM_DX = 3;   // m od środka
-  var LIM_VY = 4;   // m/s w dół
-  var LIM_VX = 2;   // m/s w bok
+  var LIM_DX = 3.5; // m od środka
+  var LIM_VY = 5;   // m/s w dół
+  var LIM_VX = 2.5; // m/s w bok
 
   var RECORD_KEY = 'astrowojtek-starship-rekord';
 
@@ -86,6 +87,9 @@
   var result = null;
   var armOpen = 1;    // 1 = ramiona otwarte, 0 = zamknięte
   var catchFrom = null;
+  var flightTime = 0;
+  var startAlt = 500;
+  var ignitionAt = null; // w którym miejscu osi zdarzeń włączono silniki
   var boomAt = null;
 
   var wind = 0, windTarget = 0, windTimer = 0;
@@ -99,14 +103,17 @@
   try { best = parseInt(window.localStorage.getItem(RECORD_KEY), 10) || 0; } catch (e) { best = 0; }
 
   function reset() {
-    ship.x = rand(55, 150);
+    ship.x = rand(150, 290);
     ship.alt = rand(470, 530);
     ship.vx = rand(-2, 4);
-    ship.vy = rand(-44, -36);
+    ship.vy = rand(-38, -30);
     ship.throttle = 0;
     ship.fuel = FUEL_MAX;
     ship.tilt = 0;
     ship.rcs = 0;
+    startAlt = ship.alt;
+    flightTime = 0;
+    ignitionAt = null;
     state = 'lot';
     stateTime = 0;
     result = null;
@@ -249,10 +256,10 @@
   };
 
   var BUTTONS = [
-    { id: 'lewo', x: 78, y: H - 78, r: 46, label: '◀' },
-    { id: 'prawo', x: 192, y: H - 78, r: 46, label: '▶' },
-    { id: 'gora', x: W - 78, y: H - 192, r: 46, label: '▲' },
-    { id: 'dol', x: W - 78, y: H - 78, r: 46, label: '▼' }
+    { id: 'lewo', x: 78, y: H - 168, r: 46, label: '◀' },
+    { id: 'prawo', x: 192, y: H - 168, r: 46, label: '▶' },
+    { id: 'gora', x: W - 78, y: H - 282, r: 46, label: '▲' },
+    { id: 'dol', x: W - 78, y: H - 168, r: 46, label: '▼' }
   ];
 
   function isDown(code) { return keys[code] === true; }
@@ -472,10 +479,14 @@
       ship.throttle = 0;
     }
     ship.rcs = rcs;
+    flightTime += dt;
+    if (ignitionAt === null && ship.throttle > 0.02) {
+      ignitionAt = clamp(1 - (ship.alt + PIN_H - ARM_ALT) / (startAlt + PIN_H - ARM_ALT), 0, 1);
+    }
 
     var massFactor = 1 + 0.3 * (1 - ship.fuel / FUEL_MAX);
     var ay = ship.throttle * TWR_MAX * G * massFactor - G - DRAG_Y * ship.vy * Math.abs(ship.vy);
-    var ax = rcs * RCS_ACC + WIND_PULL * (wind - ship.vx);
+    var ax = rcs * RCS_ACC + WIND_PULL * (wind - ship.vx) - SIDE_DAMP * ship.vx;
 
     ship.fuel -= (ship.throttle * FUEL_BURN + Math.abs(rcs) * RCS_BURN) * dt;
     if (ship.fuel <= 0) { ship.fuel = 0; ship.throttle = 0; }
@@ -809,7 +820,7 @@
     ctx.fillStyle = g;
     ctx.fillRect(0, gy, W, H - gy + 10);
     // betonowy plac pod wieżą i stołem startowym
-    var px1 = sx(222), px2 = sx(345);
+    var px1 = sx(TOWER_X - 48), px2 = sx(OLM_X2 + 22);
     var pg = ctx.createLinearGradient(0, gy, 0, gy + 40);
     pg.addColorStop(0, '#74716f');
     pg.addColorStop(1, '#4a4846');
@@ -829,7 +840,7 @@
     // trawa / krzaki na lewo
     ctx.fillStyle = '#2f3328';
     for (var k = 0; k < 40; k++) {
-      var bx = (k * 37.3) % sx(215);
+      var bx = (k * 37.3) % sx(TOWER_X - 55);
       ctx.beginPath();
       ctx.ellipse(bx, gy + 1, 6 + (k % 3) * 3, 2.5, 0, Math.PI, 0);
       ctx.fill();
@@ -865,7 +876,7 @@
 
   // ---------- wieża Mechazilla ----------
   function lattice(x0, x1, yb, yt, colLeg, colBrace, lit) {
-    var legW = 4;
+    var legW = 3;
     ctx.fillStyle = colLeg;
     ctx.fillRect(x0, yt, legW, yb - yt);
     ctx.fillRect(x1 - legW, yt, legW, yb - yt);
@@ -1342,59 +1353,221 @@
     return '#ff7a6b';
   }
 
-  function bar(x, y, w, h, frac, color, marker) {
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    roundRect(x, y, w, h, h / 2);
+  // ---------- dolny pasek w stylu transmisji z lotu ----------
+  var BAR_TOP = H - 104;
+
+  // 32 silniki: 2 w środku, 10 w pierścieniu wewnętrznym, 20 w zewnętrznym
+  var ENGINES = (function () {
+    var list = [];
+    var i;
+    for (i = 0; i < 2; i++) list.push({ r: 0.17, a: i * Math.PI + Math.PI / 2 });
+    for (i = 0; i < 10; i++) list.push({ r: 0.47, a: i * TAU / 10 - Math.PI / 2 });
+    for (i = 0; i < 20; i++) list.push({ r: 0.82, a: i * TAU / 20 - Math.PI / 2 + TAU / 40 });
+    return list;
+  })();
+
+  function enginesOn() {
+    if (ship.throttle <= 0.005 || state !== 'lot') return 0;
+    return clamp(Math.ceil(ship.throttle * ENGINES.length), 2, ENGINES.length);
+  }
+
+  function gaugeRing(cx, cy, r, frac, color, marker) {
+    ctx.fillStyle = 'rgba(6,8,16,0.72)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
     ctx.fill();
-    if (frac > 0) {
-      ctx.fillStyle = color;
-      roundRect(x, y, Math.max(h, w * clamp(frac, 0, 1)), h, h / 2);
-      ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 1, 0, TAU);
+    ctx.stroke();
+    // łuk: od dołu-lewo (135°) przez górę do dołu-prawo (405°)
+    var a0 = Math.PI * 0.75, span = Math.PI * 1.5;
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 6, a0, a0 + span);
+    ctx.stroke();
+    if (frac > 0.002) {
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 6, a0, a0 + span * clamp(frac, 0, 1));
+      ctx.stroke();
     }
     if (marker !== undefined) {
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(x + w * clamp(marker, 0, 1) - 1, y - 3, 2, h + 6);
+      var am = a0 + span * clamp(marker, 0, 1);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(am) * (r - 11), cy + Math.sin(am) * (r - 11));
+      ctx.lineTo(cx + Math.cos(am) * (r - 1), cy + Math.sin(am) * (r - 1));
+      ctx.stroke();
     }
   }
 
-  function drawHUD() {
-    // panel lewy
-    ctx.fillStyle = 'rgba(8,11,26,0.62)';
-    roundRect(14, 14, 280, 196, 12);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  function gauge(cx, cy, label, value, unit, frac, color, valueColor) {
+    var r = 40;
+    gaugeRing(cx, cy, r, frac, color);
+    txt(cx, cy - 15, label, 10, '#c9d0e6', 'center', '700');
+    txt(cx, cy + 3, value, 21, valueColor || '#fff', 'center', '700');
+    txt(cx, cy + 21, unit, 10, '#c9d0e6', 'center', '600');
+  }
+
+  function drawEngines(cx, cy) {
+    var r = 44;
+    gaugeRing(cx, cy, r, ship.throttle, '#f3b54a', hoverThrottle());
+    var n = enginesOn();
+    var R = r - 15;
+    for (var i = 0; i < ENGINES.length; i++) {
+      var e = ENGINES[i];
+      var x = cx + Math.cos(e.a) * e.r * R;
+      var y = cy + Math.sin(e.a) * e.r * R;
+      var on = i < n;
+      ctx.beginPath();
+      ctx.arc(x, y, i < 2 ? 3.6 : 3.1, 0, TAU);
+      if (on) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+    if (n > 0) {
+      ctx.globalCompositeOperation = 'lighter';
+      sprite(SP.ciepla, cx, cy, R * 1.1, 0.12 + 0.25 * ship.throttle);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    txt(cx, cy + r + 9, 'CIĄG ' + Math.round(ship.throttle * 100) + '%', 11, '#dfe4f5', 'center', '700');
+  }
+
+  // wskaźnik położenia rakiety (przechył)
+  function drawAttitude(cx, cy) {
+    var r = 40;
+    gaugeRing(cx, cy, r, 0, '#fff');
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 3, 0, TAU);
+    ctx.clip();
+    // siatka
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
     ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
+    ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.55, 0, TAU);
+    ctx.stroke();
+    // mała sylwetka Starshipa
+    ctx.translate(cx, cy);
+    ctx.rotate(ship.tilt * Math.PI / 180);
+    ctx.fillStyle = '#e9edf2';
+    ctx.beginPath();
+    ctx.moveTo(-3.2, 22);
+    ctx.lineTo(-3.2, -10);
+    ctx.quadraticCurveTo(-3.2, -20, 0, -25);
+    ctx.quadraticCurveTo(3.2, -20, 3.2, -10);
+    ctx.lineTo(3.2, 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#2a2c33';
+    ctx.fillRect(-3.2, -10, 2.2, 32);
+    ctx.fillRect(-6, 13, 2.8, 8);
+    ctx.fillRect(3.2, 13, 2.8, 8);
+    ctx.fillRect(-5, -17, 1.8, 6);
+    ctx.fillRect(3.2, -17, 1.8, 6);
+    ctx.restore();
+    txt(cx, cy - r + 9, 'N', 9, '#c9d0e6', 'center', '700');
+  }
+
+  function drawTimeline(cx, y, w) {
+    var x0 = cx - w / 2;
+    var prog = clamp(1 - (ship.alt + PIN_H - ARM_ALT) / (startAlt + PIN_H - ARM_ALT), 0, 1);
+    if (state === 'zlapany') prog = 1;
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.fillRect(x0, y - 1, w, 2);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(x0, y - 1.5, w * prog, 3);
+    var marks = [{ p: 0, t: 'ZEJŚCIE', ly: -12 }];
+    if (ignitionAt !== null) marks.push({ p: ignitionAt, t: 'ZAPŁON', ly: 13 }); // podpis pod osią, żeby nie nachodził
+    marks.push({ p: 1, t: 'ZŁAPANIE', ly: -12 });
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      var mx = x0 + w * m.p;
+      var done = prog >= m.p - 0.001;
+      ctx.fillStyle = done ? '#fff' : 'rgba(10,12,20,1)';
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(mx, y, 4, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+      txt(clamp(mx, x0 + 22, x0 + w - 22), y + m.ly, m.t, 10, '#dfe4f5', 'center', '700');
+    }
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function drawBottomBar() {
+    // przyciemnienie dołu ekranu
+    var g = ctx.createLinearGradient(0, BAR_TOP - 30, 0, H);
+    g.addColorStop(0, 'rgba(4,6,14,0)');
+    g.addColorStop(0.45, 'rgba(4,6,14,0.55)');
+    g.addColorStop(1, 'rgba(4,6,14,0.85)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, BAR_TOP - 30, W, H - BAR_TOP + 30);
+
+    // "ramiona" panelu po bokach (skośne krawędzie jak w transmisji)
+    ctx.fillStyle = 'rgba(10,13,26,0.78)';
+    ctx.beginPath();
+    ctx.moveTo(0, BAR_TOP);
+    ctx.lineTo(318, BAR_TOP);
+    ctx.lineTo(370, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.moveTo(W, BAR_TOP);
+    ctx.lineTo(W - 318, BAR_TOP);
+    ctx.lineTo(W - 370, H);
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, BAR_TOP + 0.5); ctx.lineTo(318, BAR_TOP + 0.5); ctx.lineTo(370, H);
+    ctx.moveTo(W, BAR_TOP + 0.5); ctx.lineTo(W - 318, BAR_TOP + 0.5); ctx.lineTo(W - 370, H);
     ctx.stroke();
 
-    var lx = 30, rx = 278, y = 38, dy = 25;
-    var lab = '#9aa4c8';
-    var toArms = ship.alt + PIN_H - ARM_ALT;
-    var vDown = -ship.vy;
+    var cy = BAR_TOP + 48;
 
-    txt(lx, y, 'WYSOKOŚĆ', 13, lab);
-    txt(rx, y, Math.max(0, Math.round(ship.alt)) + ' m', 17, '#fff', 'right', '700');
-    y += dy;
-    txt(lx, y, 'DO RAMION', 13, lab);
-    txt(rx, y, (state === 'zlapany' ? 0 : Math.round(toArms)) + ' m', 17, '#f3c35a', 'right', '700');
-    y += dy;
-    txt(lx, y, 'PRĘDKOŚĆ PIONOWA', 13, lab);
-    txt(rx, y, (vDown >= 0 ? '↓ ' : '↑ ') + num(Math.abs(vDown)) + ' m/s', 17, vDown > 0 ? speedColor(vDown, LIM_VY) : '#7ee08a', 'right', '700');
-    y += dy;
-    txt(lx, y, 'PRĘDKOŚĆ W BOK', 13, lab);
-    txt(rx, y, (ship.vx < -0.05 ? '← ' : (ship.vx > 0.05 ? '→ ' : '')) + num(Math.abs(ship.vx)) + ' m/s', 17, speedColor(ship.vx, LIM_VX), 'right', '700');
-    y += dy;
-    txt(lx, y, 'WIATR', 13, lab);
-    txt(rx, y, (wind < 0 ? '← ' : '→ ') + num(Math.abs(wind)) + ' m/s', 17, '#cfd6f0', 'right', '700');
-
-    y += dy + 2;
-    txt(lx, y, 'CIĄG', 13, lab);
-    txt(rx, y, Math.round(ship.throttle * 100) + '%', 15, '#fff', 'right', '700');
-    bar(lx + 52, y - 5, 150, 10, ship.throttle, '#f3b54a', hoverThrottle());
-    y += 22;
-    txt(lx, y, 'PALIWO', 13, lab);
+    // lewa strona: silniki, przechył, paliwo
+    drawEngines(62, cy - 4);
+    drawAttitude(165, cy);
     var fuelCol = ship.fuel > 30 ? '#7ee08a' : (ship.fuel > 15 ? '#f3c35a' : '#ff7a6b');
-    txt(rx, y, Math.round(ship.fuel) + '%', 15, fuelCol, 'right', '700');
-    bar(lx + 52, y - 5, 150, 10, ship.fuel / FUEL_MAX, fuelCol);
+    gauge(262, cy, 'PALIWO', String(Math.round(ship.fuel)), '%', ship.fuel / FUEL_MAX, fuelCol, fuelCol);
+
+    // środek: oś zdarzeń, zegar, opis
+    drawTimeline(W / 2, BAR_TOP + 30, 360);
+    var secs = Math.floor(flightTime);
+    var clock = 'T+ ' + pad2(Math.floor(secs / 3600)) + ':' + pad2(Math.floor(secs / 60) % 60) + ':' + pad2(secs % 60);
+    txt(W / 2, BAR_TOP + 66, clock, 30, '#fff', 'center', '700');
+    txt(W / 2, BAR_TOP + 90, 'STARSHIP – MECHAZILLA   ·   WIATR ' + (wind < 0 ? '← ' : '→ ') + num(Math.abs(wind)) + ' m/s', 11, '#c9d0e6', 'center', '600');
+
+    // prawa strona: prędkości i wysokość
+    var vDown = -ship.vy;
+    var vCol = vDown > 0 ? speedColor(vDown, LIM_VY) : '#7ee08a';
+    gauge(W - 262, cy, 'PIONOWO', (vDown >= 0 ? '↓' : '↑') + num(Math.abs(vDown)), 'M/S', Math.abs(vDown) / 50, vCol, vCol);
+    var hCol = speedColor(ship.vx, LIM_VX);
+    gauge(W - 164, cy, 'W BOK', (ship.vx < -0.05 ? '←' : (ship.vx > 0.05 ? '→' : '')) + num(Math.abs(ship.vx)), 'M/S', Math.abs(ship.vx) / 10, hCol, hCol);
+    var toArms = state === 'zlapany' ? 0 : Math.round(ship.alt + PIN_H - ARM_ALT);
+    gauge(W - 66, cy, 'DO RAMION', String(toArms), 'WYS. ' + Math.max(0, Math.round(ship.alt)) + ' M',
+      clamp(toArms / (startAlt + PIN_H - ARM_ALT), 0, 1), '#f3c35a', '#f6d28f');
+  }
+
+  function drawHUD() {
+    drawBottomBar();
 
     // wskaźnik położenia względem ramion (u góry, na środku)
     if (state === 'lot') {
@@ -1455,7 +1628,7 @@
       ctx.stroke();
       txt(b.x, b.y + 1, b.label, 30, '#fff', 'center', '700');
     }
-    txt(W - 78, H - 135, 'CIĄG', 13, '#dfe4f5', 'center');
+    txt(W - 78, H - 225, 'CIĄG', 13, '#dfe4f5', 'center');
   }
 
   function drawStar(cx, cy, r, filled) {
