@@ -454,6 +454,93 @@ blockquote {
   margin-left: 6px;
 }
 
+/* --- Symulacje 3D (/symulacje/ i strony symulacji) --- */
+.strona:has(.sym) { max-width: none; }
+.sym-uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+.sym-ekran {
+  position: relative;
+  background: #02030b;
+  border: 1px solid var(--ramka);
+  border-radius: var(--promien);
+  overflow: hidden;
+}
+.sym-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  touch-action: none;
+  cursor: grab;
+}
+.sym-canvas:active { cursor: grabbing; }
+.sym-podpowiedz {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--tekst-slaby);
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+.sym-panel { display: grid; gap: 12px; font-size: 0.95rem; }
+.sym-sekcja {
+  background: var(--tlo-karty);
+  border: 1px solid var(--ramka);
+  border-radius: var(--promien);
+  padding: 14px 16px;
+}
+.strona .sym-sekcja h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.sym-etykieta { display: block; font-size: 0.85rem; color: var(--tekst-slaby); margin: 10px 0 5px; }
+.sym-sekcja h2 + .sym-etykieta { margin-top: 0; }
+.sym-wybor {
+  width: 100%;
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ramka);
+  background: var(--tlo);
+  color: var(--tekst);
+}
+.sym-dane { margin: 10px 0 0; }
+.sym-dane div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ramka);
+  font-size: 0.88rem;
+}
+.sym-dane div:last-child { border-bottom: 0; }
+.sym-dane dt { color: var(--tekst-slaby); }
+.sym-dane dd { margin: 0; text-align: right; font-weight: 600; color: var(--tytul); }
+.sym-opis { margin: 10px 0 0; font-size: 0.88rem; color: var(--tekst); }
+.sym-przyciski { display: flex; flex-wrap: wrap; gap: 8px; }
+.sym-przyciski .gra-przycisk, .sym-przycisk { flex: 1 1 0; padding: 8px 4px; font-size: 0.88rem; white-space: nowrap; }
+.sym-przycisk {
+  font: 600 0.95rem var(--font-naglowki);
+  color: var(--tekst);
+  background: var(--tlo);
+  border: 1px solid var(--ramka);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sym-przycisk:hover { border-color: var(--akcent); color: var(--akcent); }
+.sym-suwak { width: 100%; accent-color: var(--akcent); }
+.sym-uwaga { margin: 0; font-size: 0.8rem; color: var(--tekst-slaby); }
+@media (max-width: 900px) {
+  .sym-uklad { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .sym-canvas { aspect-ratio: 1 / 1; }
+}
+
 /* --- Quiz wiedzy o kosmosie (/quiz/) --- */
 .quiz {
   /* kolory pucharów: jasny – średni – ciemny */

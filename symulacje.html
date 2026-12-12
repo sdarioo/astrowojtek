@@ -1,0 +1,20 @@
+---
+title: Symulacje 3D
+permalink: /symulacje/
+description: Kosmiczne symulacje 3D w przeglądarce – obracaj, przybliżaj i odkrywaj.
+---
+<p>Wybierz symulację i kliknij kafelek, żeby ją uruchomić. Wszystkie działają w przeglądarce, na komputerze i na telefonie.</p>
+
+<div class="karty gry-lista">
+  {%- for sym in site.data.symulacje %}
+  <article class="karta">
+    <a class="karta-link" href="{{ sym.adres | relative_url }}">
+      <img class="karta-okladka" src="{{ sym.okladka | relative_url }}" alt="" loading="lazy">
+      <div class="karta-tresc">
+        <h2>{{ sym.tytul }}{% if sym.znacznik %} <span class="gra-znacznik">{{ sym.znacznik }}</span>{% endif %}</h2>
+        <p class="zajawka">{{ sym.opis }}</p>
+      </div>
+    </a>
+  </article>
+  {%- endfor %}
+</div>

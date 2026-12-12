@@ -1,0 +1,7 @@
+# Lista symulacji na stronie /symulacje/ – każda symulacja to jeden kafelek.
+# Nową symulację dopisz na końcu (albo na początku, jeśli ma być pierwsza).
+- tytul: "Starship – podróż do gwiazd"
+  adres: /symulacje/starship-do-gwiazd/
+  okladka: /assets/images/symulacje/starship-do-gwiazd.svg
+  opis: "Wybierz gwiazdę i wyślij Starshipa w drogę. Obracaj mapę 3D i sprawdź, ile lat trwałaby podróż przy prędkości 27 000 km/h."
+  znacznik: "Nowa"

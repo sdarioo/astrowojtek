@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <radialGradient id="tlo" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0" stop-color="#0a1128"/>
+      <stop offset="0.6" stop-color="#040815"/>
+      <stop offset="1" stop-color="#01030a"/>
+    </radialGradient>
+    <radialGradient id="mleczna" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8f9fd6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#8f9fd6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo-niebieski"><stop offset="0" stop-color="#a8c0ff" stop-opacity="0.55"/><stop offset="0.12" stop-color="#a8c0ff" stop-opacity="0.22"/><stop offset="0.35" stop-color="#a8c0ff" stop-opacity="0.05"/><stop offset="1" stop-color="#a8c0ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo-czerwony"><stop offset="0" stop-color="#ff9e5c" stop-opacity="0.55"/><stop offset="0.12" stop-color="#ff9e5c" stop-opacity="0.22"/><stop offset="0.35" stop-color="#ff9e5c" stop-opacity="0.05"/><stop offset="1" stop-color="#ff9e5c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo-zolty"><stop offset="0" stop-color="#fff0da" stop-opacity="0.55"/><stop offset="0.12" stop-color="#fff0da" stop-opacity="0.22"/><stop offset="0.35" stop-color="#fff0da" stop-opacity="0.05"/><stop offset="1" stop-color="#fff0da" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ziemia" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#d9f4ff"/>
+      <stop offset="0.3" stop-color="#4f9be0"/>
+      <stop offset="0.7" stop-color="#1d4f93"/>
+      <stop offset="1" stop-color="#06142c"/>
+    </radialGradient>
+    <linearGradient id="stal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c626c"/>
+      <stop offset="0.35" stop-color="#eef1f5"/>
+      <stop offset="0.55" stop-color="#cdd3da"/>
+      <stop offset="1" stop-color="#474d56"/>
+    </linearGradient>
+    <linearGradient id="plomien" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.2" stop-color="#c8dcff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#7890ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#tlo)"/>
+  <ellipse cx="170" cy="80" rx="210" ry="38" transform="rotate(-18 170 80)" fill="url(#mleczna)"/>
+  <g fill="#dfe6ff">
+    <circle cx="22" cy="20" r="0.7" opacity="0.7"/><circle cx="64" cy="48" r="0.5" opacity="0.5"/><circle cx="110" cy="14" r="0.6" opacity="0.6"/>
+    <circle cx="150" cy="60" r="0.5" opacity="0.5"/><circle cx="196" cy="30" r="0.7" opacity="0.7"/><circle cx="232" cy="96" r="0.5" opacity="0.5"/>
+    <circle cx="300" cy="20" r="0.6" opacity="0.6"/><circle cx="286" cy="150" r="0.6" opacity="0.6"/><circle cx="40" cy="120" r="0.5" opacity="0.5"/>
+    <circle cx="90" cy="160" r="0.7" opacity="0.6"/><circle cx="170" cy="170" r="0.5" opacity="0.5"/><circle cx="256" cy="60" r="0.5" opacity="0.5"/>
+    <circle cx="130" cy="100" r="0.4" opacity="0.4"/><circle cx="212" cy="140" r="0.4" opacity="0.5"/><circle cx="18" cy="76" r="0.4" opacity="0.5"/>
+  </g>
+  <!-- gwiazdy: małe jasne jądro, krótka poświata -->
+  <g>
+    <circle cx="262" cy="42" r="26" fill="url(#halo-niebieski)"/>
+    <path d="M250 42 H274 M262 30 V54" stroke="#d6e2ff" stroke-width="0.6" opacity="0.5"/>
+    <circle cx="262" cy="42" r="2.6" fill="#ffffff"/>
+    <circle cx="262" cy="42" r="13" fill="none" stroke="#f3b54a" stroke-opacity="0.75" stroke-width="1"/>
+  </g>
+  <g>
+    <circle cx="70" cy="34" r="24" fill="url(#halo-czerwony)"/>
+    <path d="M59 34 H81 M70 23 V45" stroke="#ffd0b0" stroke-width="0.6" opacity="0.45"/>
+    <circle cx="70" cy="34" r="2.8" fill="#fff4ea"/>
+  </g>
+  <g>
+    <circle cx="200" cy="150" r="18" fill="url(#halo-zolty)"/>
+    <circle cx="200" cy="150" r="2" fill="#ffffff"/>
+  </g>
+  <!-- Ziemia -->
+  <circle cx="44" cy="146" r="16" fill="#5aa0ff" opacity="0.12"/>
+  <circle cx="44" cy="146" r="9" fill="url(#ziemia)"/>
+  <!-- trasa -->
+  <path d="M44 146 L262 42" stroke="#f3b54a" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <path d="M44 146 L150 95.4" stroke="#f3b54a" stroke-opacity="0.85" stroke-width="1.4"/>
+  <!-- Starship (nos w stronę gwiazdy) -->
+  <g transform="translate(150 95.4) rotate(-25.5)">
+    <path d="M-40 -3.4 Q-58 -6 -70 0 Q-58 6 -40 3.4 Z" fill="url(#plomien)"/>
+    <path d="M-27 -4.5 L-31 -8.5 L-31 -6.5 L-24 -4.5 Z M-27 4.5 L-31 8.5 L-31 6.5 L-24 4.5 Z" fill="#2c2d33"/>
+    <path d="M-25 -4.5 L8 -4.5 C16 -4.5 22 -2.3 24 0 C22 2.3 16 4.5 8 4.5 L-25 4.5 Z" fill="url(#stal)"/>
+    <path d="M-25 -4.5 L8 -4.5 C16 -4.5 22 -2.3 24 0 L-25 0 Z" fill="#1c1d22" opacity="0.85"/>
+    <path d="M12 -4.4 L14 -6.6 L20 -6.4 L21 -3.2 Z M12 4.4 L14 6.6 L20 6.4 L21 3.2 Z" fill="#555c66"/>
+    <rect x="-26.6" y="-4.5" width="1.6" height="9" fill="#2b2d33"/>
+  </g>
+</svg>

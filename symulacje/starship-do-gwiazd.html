@@ -1,0 +1,61 @@
+---
+title: Starship – podróż do gwiazd
+permalink: /symulacje/starship-do-gwiazd/
+description: Symulacja 3D – wyślij Starshipa do jednej z dziewięciu znanych gwiazd i sprawdź, ile lat trwałaby taka podróż.
+pelna_szerokosc: true
+---
+<div class="sym">
+  <p class="gra-powrot"><a href="{{ '/symulacje/' | relative_url }}">← Wszystkie symulacje</a></p>
+  <p class="gra-wstep">
+    Wybierz gwiazdę i kliknij <strong>Start</strong>. Starship poleci z Ziemi prosto do celu,
+    a licznik pokaże, ile lat minęłoby w prawdziwej podróży z prędkością <strong>27 000 km/h</strong>.
+    Więcej o tych gwiazdach przeczytasz w artykule
+    <a href="{{ '/2026/12/starship-do-gwiazd/' | relative_url }}">Podróż statkiem Starship do najbliższych i znanych gwiazd</a>.
+  </p>
+
+  <div class="sym-uklad">
+    <div class="sym-ekran">
+      <canvas class="sym-canvas" id="sym-canvas" tabindex="0" aria-label="Mapa 3D gwiazd i lotu Starshipa – przeciągnij, aby obracać"></canvas>
+      <p class="sym-podpowiedz">Przeciągnij, aby obracać · kółko myszy lub dwa palce: przybliż / oddal · kliknij gwiazdę, aby ją wybrać · strzałki: obrót</p>
+      <noscript><p class="gra-noscript">Symulacja wymaga włączonego JavaScriptu.</p></noscript>
+    </div>
+
+    <aside class="sym-panel">
+      <section class="sym-sekcja">
+        <h2>Cel podróży</h2>
+        <label class="sym-etykieta" for="sym-cel">Wybierz gwiazdę</label>
+        <select class="sym-wybor" id="sym-cel"></select>
+        <dl class="sym-dane">
+          <div><dt>Typ gwiazdy</dt><dd id="sym-typ"></dd></div>
+          <div><dt>Odległość</dt><dd id="sym-odleglosc"></dd></div>
+          <div><dt>Czas podróży</dt><dd id="sym-czas"></dd></div>
+          <div><dt>Prędkość Starshipa</dt><dd>27 000 km/h</dd></div>
+        </dl>
+        <p class="sym-opis" id="sym-opis"></p>
+      </section>
+
+      <section class="sym-sekcja">
+        <h2>Lot Starshipa</h2>
+        <div class="sym-przyciski">
+          <button type="button" class="gra-przycisk" id="sym-start">▶ Start</button>
+          <button type="button" class="sym-przycisk" id="sym-pauza">❚❚ Pauza</button>
+          <button type="button" class="sym-przycisk" id="sym-reset">↺ Od nowa</button>
+        </div>
+        <label class="sym-etykieta" for="sym-postep">Postęp lotu</label>
+        <input class="sym-suwak" id="sym-postep" type="range" min="0" max="1000" value="0">
+        <dl class="sym-dane">
+          <div><dt>Przebyta droga</dt><dd id="sym-procent"></dd></div>
+          <div><dt>Minęło w podróży</dt><dd id="sym-minelo"></dd></div>
+        </dl>
+      </section>
+
+      <p class="sym-uwaga">
+        Animacja jest skrótem – w rzeczywistości lot trwałby setki tysięcy lub miliony lat,
+        a Starship nie jest statkiem międzygwiezdnym. Położenia gwiazd na mapie są poglądowe,
+        a ich wielkość pokazuje typ gwiazdy, nie prawdziwą skalę.
+      </p>
+    </aside>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/symulacja-starship.js' | relative_url }}" defer></script>
