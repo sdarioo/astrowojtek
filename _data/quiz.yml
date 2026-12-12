@@ -476,20 +476,3 @@
   odpowiedzi: ["Około 100–150", "Około 5–10", "Kilka tysięcy"]
   wyjasnienie: "W praktyce widać mniej – przeszkadzają chmury i światła miast. Najlepiej obserwować z ciemnego miejsca za miastem."
   link: /2026/12/geminidy-2026/
-
-# ---------- Starship do gwiazd ----------
-
-- pytanie: "Ile trwałaby podróż Starshipem do Alpha Centauri przy stałej prędkości 27 000 km/h?"
-  odpowiedzi: ["Około 176 tysięcy lat", "Około 176 lat", "Około 17 milionów lat"]
-  wyjasnienie: "Alpha Centauri jest oddalona o około 4,4 roku świetlnego – to jeden z najbliższych nam układów gwiazd, a i tak lot trwałby setki tysięcy lat."
-  link: /2026/12/starship-do-gwiazd/
-
-- pytanie: "Ile kilometrów ma jeden rok świetlny?"
-  odpowiedzi: ["Około 9,46 biliona km", "Około 150 milionów km", "Około 300 tysięcy km"]
-  wyjasnienie: "Rok świetlny to droga, jaką światło pokonuje w ciągu roku. Dlatego odległości do gwiazd podaje się w latach świetlnych, a nie w kilometrach."
-  link: /2026/12/starship-do-gwiazd/
-
-- pytanie: "Do której z tych gwiazd podróż Starshipem trwałaby najdłużej?"
-  odpowiedzi: ["Rigel", "Syriusz", "Wega"]
-  wyjasnienie: "Rigel, niebieski nadolbrzym w Orionie, jest oddalony o około 773 lata świetlne – lot trwałby ponad 30 milionów lat."
-  link: /2026/12/starship-do-gwiazd/
