@@ -1,6 +1,6 @@
 ---
 name: dodaj-artykul
-description: Dodaje nowy artykuł na bloga AstroWojtek z przekazanych materiałów (tekst, folder, paczka .zip, notatki). Gotowy tekst tylko formatuje, a przerabia go dopiero wtedy, gdy jest za długi lub za trudny dla dzieci w wieku 10–12 lat; dołącza albo generuje ilustrację, dopisuje 2–3 pytania do quizu i robi commit + push. Użyj, gdy użytkownik prosi o dodanie lub napisanie artykułu na bloga, przekazuje materiały do artykułu albo wywołuje /dodaj-artykul.
+description: Dodaje nowy artykuł na bloga AstroWojtek z przekazanych materiałów (tekst, folder, paczka .zip, notatki). Gotowy tekst tylko formatuje, a przerabia go dopiero wtedy, gdy jest za długi lub za trudny dla dzieci w wieku 10–12 lat; dołącza albo generuje ilustrację, dopisuje jedno pytanie do quizu i robi commit + push. Użyj, gdy użytkownik prosi o dodanie lub napisanie artykułu na bloga, przekazuje materiały do artykułu albo wywołuje /dodaj-artykul.
 ---
 
 # Dodawanie artykułu na blog AstroWojtek
@@ -71,9 +71,9 @@ Obrazek w środku tekstu:
 
 - Ilustracja zwykle jest okładką (`okladka: okladka.svg`), dzięki czemu widać ją też na stronie głównej.
 
-## 5. Pytania do quizu
+## 5. Pytanie do quizu
 
-Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **2–3 pytania** na końcu `_data/quiz.yml`, w nowej sekcji z komentarzem:
+Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **dokładnie jedno pytanie** na końcu `_data/quiz.yml`, w nowej sekcji z komentarzem:
 
 ```yaml
 # ---------- Temat artykułu ----------
@@ -87,7 +87,7 @@ Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **2–
 - **Pierwsza odpowiedź jest zawsze poprawna** (kolejność losuje strona). Dokładnie 3 odpowiedzi.
 - `link` = `/RRRR/MM/<część sluga po dacie>/` (permalink `/:year/:month/:title/`).
 - Najpierw przeczytaj cały `quiz.yml` i nie powtarzaj pytań, które już są (także z innych sekcji).
-- Pytania mają wynikać z treści artykułu; błędne odpowiedzi mają być wiarygodne, ale jednoznacznie błędne.
+- Pytanie ma wynikać z treści artykułu (najlepiej z jego najciekawszej ciekawostki); błędne odpowiedzi mają być wiarygodne, ale jednoznacznie błędne.
 - Cudzysłowy wewnątrz tekstu pisz jako „…”, żeby nie psuć YAML.
 
 ## 6. Sprawdzenie, commit i push
@@ -106,4 +106,4 @@ Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **2–
 
 ## 7. Raport dla użytkownika
 
-Krótko po polsku: tytuł i ścieżki plików, czy tekst przerobiono (a jeśli tak, to dlaczego i co skrócono/uproszczono), ewentualne zauważone błędy merytoryczne, jaki obrazek użyto lub wygenerowano, treść nowych pytań quizu (z poprawną odpowiedzią), hash commita i informacja, że strona odświeży się za 1–2 minuty. Wspomnij, czego nie dało się sprawdzić.
+Krótko po polsku: tytuł i ścieżki plików, czy tekst przerobiono (a jeśli tak, to dlaczego i co skrócono/uproszczono), ewentualne zauważone błędy merytoryczne, jaki obrazek użyto lub wygenerowano, treść nowego pytania quizu (z poprawną odpowiedzią), hash commita i informacja, że strona odświeży się za 1–2 minuty. Wspomnij, czego nie dało się sprawdzić.
