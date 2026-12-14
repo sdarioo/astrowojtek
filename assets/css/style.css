@@ -462,7 +462,6 @@ blockquote {
   background: var(--tlo-karty);
   border: 1px solid var(--ramka);
   border-radius: var(--promien);
-  max-width: 80ch;
 }
 .pz-info h2 { margin: 0 0 4px; color: var(--tytul); }
 .pz-oryginal { margin: 0 0 6px; color: var(--tekst-slaby); font-style: italic; font-size: 0.9rem; }
