@@ -1,6 +1,6 @@
 /* ==================================================
    KOSMICZNE PUZZLE (Canvas 2D)
-   Puzzle z 12 elementów (siatka 4×3), których obrazkiem
+   Puzzle z 16 elementów (siatka 4×4), których obrazkiem
    jest Astronomiczne Zdjęcie Dnia NASA (APOD).
 
    - Zdjęcia: kanał RSS NASA (bez klucza API, ostatnie 30 dni).
@@ -30,15 +30,14 @@
   var NS_APOD = 'https://science.nasa.gov/apod/';
   var TLUMACZ = 'https://api.mymemory.translated.net/get';
   var KLUCZ_KANAL = 'pz-kanal';
-  var KLUCZ_REKORD = 'pz-rekord';
   var KLUCZ_TLUM = 'pz-tlum-';
 
-  // Plansza: 4 kolumny × 3 rzędy, element 135×135.
+  // Plansza: 4 kolumny × 4 rzędy, element 110×110.
   var KOLUMNY = 4;
-  var RZEDY = 3;
-  var BOK = 135;
+  var RZEDY = 4;
+  var BOK = 110;
   var MARGINES = Math.ceil(BOK * 0.3);   // miejsce na wypustki
-  var PLANSZA = { x: 572, y: 150, w: KOLUMNY * BOK, h: RZEDY * BOK };
+  var PLANSZA = { x: 652, y: 118, w: KOLUMNY * BOK, h: RZEDY * BOK };
   var PRZYCIAGANIE = 28;                  // odległość „wskoczenia” na miejsce
   var JAKOSC = 2;                         // rozdzielczość elementów (×)
 
@@ -63,18 +62,12 @@
   var zdjecia = [];            // lista z kanału
   var wybrane = null;          // aktualne zdjęcie
   var obraz = null;            // załadowany <img>
-  var wycinek = null;          // {sx, sy, sw, sh} – środek zdjęcia 4:3
+  var wycinek = null;          // {sx, sy, sw, sh} – kwadratowy środek zdjęcia
   var elementy = [];
   var kolejnosc = [];          // kolejność rysowania (ostatni = na wierzchu)
   var ciagniety = null;
   var chwyt = { dx: 0, dy: 0 };
-  var start = 0;
-  var koniec = 0;
-  var rekord = 0;
-  var nowyRekord = false;
   var numerLadowania = 0;
-
-  try { rekord = parseInt(window.localStorage.getItem(KLUCZ_REKORD), 10) || 0; } catch (e) { rekord = 0; }
 
   // Gwiazdy w tle (stałe)
   var gwiazdy = [];
@@ -106,12 +99,6 @@
   function pomniejszone(url, szerokosc) {
     if (url.indexOf('/content/dam/') === -1) return url;
     return url.replace('/content/dam/', '/dynamicimage/assets/') + '?w=' + szerokosc;
-  }
-
-  function formatCzasu(sekundy) {
-    var m = Math.floor(sekundy / 60);
-    var s = Math.floor(sekundy % 60);
-    return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
   function formatDaty(data) {
@@ -378,22 +365,19 @@
       }
     }
 
-    // Rozrzucamy elementy po lewej stronie (3 kolumny × 4 rzędy, z drgnięciem).
+    // Rozrzucamy elementy po lewej stronie (4 kolumny × 4 rzędy, z drgnięciem).
     var miejsca = [];
-    for (var i = 0; i < 12; i++) {
-      miejsca.push({ x: 40 + (i % 3) * 163, y: 60 + Math.floor(i / 3) * 138 });
+    for (var i = 0; i < KOLUMNY * RZEDY; i++) {
+      miejsca.push({ x: 50 + (i % 4) * 148, y: 42 + Math.floor(i / 4) * 146 });
     }
     tasuj(miejsca);
     elementy.forEach(function (el, i) {
       el.x = miejsca[i].x + (Math.random() * 16 - 8);
-      el.y = miejsca[i].y + (Math.random() * 12 - 6);
+      el.y = miejsca[i].y + (Math.random() * 10 - 5);
     });
 
     kolejnosc = tasuj(elementy.slice());
     ciagniety = null;
-    start = 0;
-    koniec = 0;
-    nowyRekord = false;
     stan = 'gra';
   }
 
@@ -405,13 +389,6 @@
 
   function wygrana() {
     stan = 'wygrana';
-    koniec = performance.now();
-    var czas = Math.max(1, Math.round((koniec - start) / 1000));
-    if (!rekord || czas < rekord) {
-      rekord = czas;
-      nowyRekord = true;
-      try { window.localStorage.setItem(KLUCZ_REKORD, String(rekord)); } catch (e) { /* nic */ }
-    }
     pokazInformacje(wybrane);
   }
 
@@ -451,7 +428,6 @@
     chwyt.dy = p.y - el.y;
     kolejnosc.splice(kolejnosc.indexOf(el), 1);
     kolejnosc.push(el);
-    if (!start) start = performance.now();
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* nic */ }
     canvas.style.cursor = 'grabbing';
   });
@@ -565,25 +541,20 @@
     var x = PLANSZA.x;
     if (wybrane) {
       ctx.font = '700 22px ' + FONT;
-      napis(przytnij(wybrane.tytul, PLANSZA.w), x, 52, 22, '#f6d28f', 'left', '700');
-      napis('Zdjęcie dnia NASA · ' + wybrane.dataTekst, x, 82, 15, '#8b95bb', 'left', '500');
+      napis(przytnij(wybrane.tytul, PLANSZA.w), x, 36, 22, '#f6d28f', 'left', '700');
+      napis('Zdjęcie dnia NASA · ' + wybrane.dataTekst, x, 64, 15, '#8b95bb', 'left', '500');
     }
-    var czas = 0;
-    if (start) czas = ((stan === 'wygrana' ? koniec : performance.now()) - start) / 1000;
-    napis('Ułożone: ' + ulozone() + ' / ' + elementy.length, x, 122, 17, '#dfe4f5', 'left');
-    napis('Czas: ' + formatCzasu(czas), x + PLANSZA.w / 2, 122, 17, '#dfe4f5', 'center');
-    napis('Rekord: ' + (rekord ? formatCzasu(rekord) : '–'), x + PLANSZA.w, 122, 17, '#dfe4f5', 'right');
+    napis('Ułożone: ' + ulozone() + ' / ' + elementy.length, x, 94, 17, '#dfe4f5', 'left');
   }
 
   function rysujWygrana() {
-    var y = PLANSZA.y + PLANSZA.h + 40;
-    var czas = formatCzasu((koniec - start) / 1000);
-    napis('Brawo! Ułożone w ' + czas + (nowyRekord ? ' – nowy rekord!' : ''), PLANSZA.x + PLANSZA.w / 2, y, 24, '#f3b54a', 'center', '700');
+    var y = PLANSZA.y + PLANSZA.h + 38;
+    napis('Brawo! Puzzle ułożone!', PLANSZA.x + PLANSZA.w / 2, y, 24, '#f3b54a', 'center', '700');
     napis('Przewiń w dół, aby dowiedzieć się, co jest na zdjęciu', PLANSZA.x + PLANSZA.w / 2, y + 30, 15, '#dfe4f5', 'center', '500');
     // podpowiedź po lewej
-    napis('Wybierz inne zdjęcie', 270, H / 2 - 16, 22, '#dfe4f5', 'center', '700');
-    napis('z galerii pod grą albo kliknij', 270, H / 2 + 14, 16, '#8b95bb', 'center', '500');
-    napis('„Ułóż od nowa”', 270, H / 2 + 38, 16, '#8b95bb', 'center', '500');
+    napis('Wybierz inne zdjęcie', 320, H / 2 - 16, 22, '#dfe4f5', 'center', '700');
+    napis('z galerii pod grą albo kliknij', 320, H / 2 + 14, 16, '#8b95bb', 'center', '500');
+    napis('„Ułóż od nowa”', 320, H / 2 + 38, 16, '#8b95bb', 'center', '500');
   }
 
   function rysujKomunikat(tekst, kolor) {
