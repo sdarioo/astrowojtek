@@ -1,7 +1,7 @@
 ---
 title: "Teleskop kosmiczny Nancy Grace Roman – nowoczesne oko na Wszechświat"
-okladka: okladka.svg
-okladka_podpis: "Ile nieba widzi jedno zdjęcie? Pole widzenia teleskopu Roman jest około 100 razy większe niż Kosmicznego Teleskopu Hubble’a (schemat, rozmiary przybliżone)."
+okladka: teleskop-roman.jpg
+okladka_podpis: "Kosmiczny Teleskop Nancy Grace Roman w wizji komputerowej. Ilustracja: NASA (domena publiczna)"
 ---
 
 Kosmos skrywa wiele tajemnic, które naukowcy próbują odkrywać za pomocą nowoczesnych teleskopów. Jednym z ważnych projektów astronomicznych jest Kosmiczny Teleskop Nancy Grace Roman. Został nazwany na cześć amerykańskiej astronomki Nancy Grace Roman, która odegrała ważną rolę w rozwoju astronomii kosmicznej. Teleskop ma pomóc naukowcom lepiej poznać Wszechświat, ciemną energię oraz odległe galaktyki.
@@ -32,6 +32,8 @@ Tak! Teleskop Roman został wystrzelony 30 sierpnia 2026 roku za pomocą rakiety
 ## Dlaczego teleskop Roman jest tak wyjątkowy?
 
 Jedną z największych zalet teleskopu Roman jest to, że może obserwować bardzo duże fragmenty nieba, zachowując wysoką jakość obrazu. Jego pole widzenia jest około 100 razy większe niż pole widzenia Kosmicznego Teleskopu Hubble’a.
+
+{% include zdjecie.html plik="pole-widzenia.svg" podpis="Ile nieba widzi jedno zdjęcie? 18 czujników kamery Romana obok jednego zdjęcia Hubble’a (schemat, rozmiary przybliżone)." %}
 
 Dzięki temu będzie mógł tworzyć ogromne mapy Wszechświata, odkrywać odległe galaktyki i pomagać w poszukiwaniu nowych planet.
 
