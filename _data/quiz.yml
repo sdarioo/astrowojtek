@@ -493,3 +493,10 @@
   odpowiedzi: ["Supernowa", "Zaćmienie", "Rozbłysk zorzy"]
   wyjasnienie: "Pozostałością po supernowej jest m.in. Mgławica Krab – jej wybuch obserwowano z Ziemi w 1054 roku."
   link: /2026/12/jak-powstaja-czarne-dziury/
+
+# ---------- Teleskop Nancy Grace Roman ----------
+
+- pytanie: "Ile razy większe pole widzenia ma teleskop Roman od Teleskopu Hubble'a?"
+  odpowiedzi: ["Około 100 razy", "Około 2 razy", "Jest takie samo"]
+  wyjasnienie: "Choć lustro Romana ma tyle samo co lustro Hubble'a – 2,4 metra – jedno jego zdjęcie obejmuje około 100 razy większy kawałek nieba."
+  link: /2026/12/teleskop-roman/
