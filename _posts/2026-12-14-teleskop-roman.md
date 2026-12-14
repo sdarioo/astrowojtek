@@ -1,6 +1,7 @@
 ---
 title: "Teleskop kosmiczny Nancy Grace Roman – nowoczesne oko na Wszechświat"
 okladka: teleskop-roman.jpg
+okladka_w_artykule: false
 okladka_podpis: "Kosmiczny Teleskop Nancy Grace Roman w wizji komputerowej. Ilustracja: NASA (domena publiczna)"
 ---
 
@@ -9,6 +10,8 @@ Kosmos skrywa wiele tajemnic, które naukowcy próbują odkrywać za pomocą now
 ## Czym jest teleskop Roman?
 
 Teleskop Nancy Grace Roman to kosmiczne obserwatorium stworzone przez NASA. Jego zadaniem jest obserwowanie ogromnych obszarów nieba i wykonywanie bardzo szczegółowych zdjęć kosmosu. Dzięki nowoczesnym urządzeniom może badać miliony gwiazd i galaktyk.
+
+{% include zdjecie.html plik="teleskop-roman.jpg" podpis="Kosmiczny Teleskop Nancy Grace Roman w wizji komputerowej. Ilustracja: NASA (domena publiczna)" %}
 
 Jego główne lustro ma około 2,4 metra średnicy, czyli tyle samo co lustro Kosmicznego Teleskopu Hubble’a. Roman może jednak obserwować znacznie większy fragment nieba na jednym zdjęciu.
 
