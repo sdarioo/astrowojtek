@@ -454,6 +454,55 @@ blockquote {
   margin-left: 6px;
 }
 
+/* --- Kosmiczne puzzle (/gry/kosmiczne-puzzle/) --- */
+.pz-przyciski { display: flex; flex-wrap: wrap; gap: 8px; }
+.pz-info {
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: var(--tlo-karty);
+  border: 1px solid var(--ramka);
+  border-radius: var(--promien);
+  max-width: 80ch;
+}
+.pz-info h2 { margin: 0 0 4px; color: var(--tytul); }
+.pz-oryginal { margin: 0 0 6px; color: var(--tekst-slaby); font-style: italic; font-size: 0.9rem; }
+.pz-oryginal:empty { display: none; }
+.pz-meta { margin: 0 0 12px; color: var(--tekst-slaby); font-size: 0.9rem; }
+.pz-opis { margin: 0 0 10px; line-height: 1.65; }
+.pz-notka { margin: 0 0 8px; color: var(--tekst-slaby); font-size: 0.85rem; }
+.pz-notka:empty { display: none; }
+.pz-zrodlo { margin: 0; font-size: 0.95rem; }
+.pz-galeria-tytul { margin: 28px 0 10px; font-size: 1.2rem; }
+.pz-galeria {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.pz-miniatura {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 128px;
+  padding: 4px;
+  background: var(--tlo-karty);
+  border: 2px solid var(--ramka);
+  border-radius: 10px;
+  color: var(--tekst-slaby);
+  font: 500 0.75rem var(--font-tekst);
+  cursor: pointer;
+}
+.pz-miniatura img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #03040f;
+}
+.pz-miniatura:hover { border-color: var(--tekst-slaby); }
+.pz-miniatura[aria-pressed="true"] { border-color: var(--akcent); color: var(--tekst); }
+
 /* --- Symulacje 3D (/symulacje/ i strony symulacji) --- */
 .strona:has(.sym) { max-width: none; }
 .sym-uklad {
