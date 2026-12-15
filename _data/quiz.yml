@@ -500,3 +500,10 @@
   odpowiedzi: ["Około 100 razy", "Około 2 razy", "Jest takie samo"]
   wyjasnienie: "Choć lustro Romana ma tyle samo co lustro Hubble'a – 2,4 metra – jedno jego zdjęcie obejmuje około 100 razy większy kawałek nieba."
   link: /2026/12/teleskop-roman/
+
+# ---------- Kometa 3I/ATLAS ----------
+
+- pytanie: "Co oznacza litera „I” w nazwie komety 3I/ATLAS?"
+  odpowiedzi: ["Że to obiekt międzygwiezdny, który przyleciał spoza Układu Słonecznego", "Że to pierwsza kometa odkryta w danym roku", "Że kometa ma lodowe jądro"]
+  wyjasnienie: "„I” pochodzi od angielskiego słowa „interstellar” – międzygwiezdny. 3I/ATLAS to trzeci taki gość, po ʻOumuamua i komecie Borisov."
+  link: /2026/12/kometa-3i-atlas/
