@@ -1,0 +1,72 @@
+---
+title: Nocne Niebo
+permalink: /nocne-niebo/
+description: Mapa nieba nad Polską – gwiazdy, gwiazdozbiory, planety i Księżyc w miejscach, w których są teraz naprawdę.
+pelna_szerokosc: true
+---
+<div class="nn">
+  <p class="nn-wstep">
+    Tak wygląda niebo nad Polską – <strong>w tej chwili</strong> albo o godzinie, którą wybierzesz.
+    Położenie gwiazd, planet i Księżyca jest obliczane na żywo w Twojej przeglądarce.
+    <strong>Kliknij gwiazdę, planetę albo gwiazdozbiór</strong>, żeby dowiedzieć się o nim więcej.
+  </p>
+
+  <form class="nn-sterowanie" id="nn-sterowanie" onsubmit="return false">
+    <div class="nn-pole">
+      <label for="nn-miasto">Miejsce</label>
+      <div class="nn-wiersz">
+        <select id="nn-miasto"></select>
+        <button type="button" class="nn-przycisk" id="nn-gps" title="Użyj położenia z telefonu lub komputera">📍 Moja lokalizacja</button>
+      </div>
+    </div>
+    <div class="nn-pole">
+      <label for="nn-data">Dzień i godzina</label>
+      <div class="nn-wiersz">
+        <input type="date" id="nn-data">
+        <input type="time" id="nn-godzina" step="60">
+      </div>
+    </div>
+    <div class="nn-pole nn-pole--suwak">
+      <label for="nn-suwak">Przesuń czas i patrz, jak obraca się niebo</label>
+      <input type="range" id="nn-suwak" class="nn-suwak" min="0" max="1439" step="5">
+    </div>
+    <div class="nn-pole nn-pole--przyciski">
+      <button type="button" class="nn-przycisk" id="nn-teraz">Teraz</button>
+      <button type="button" class="nn-przycisk" id="nn-wieczor">Dziś o 22:00</button>
+    </div>
+  </form>
+
+  <div class="nn-uklad">
+    <div class="nn-mapa-ramka">
+      <h2 class="nn-tytul" id="nn-tytul">Niebo nad Polską</h2>
+      <p class="nn-podtytul" id="nn-podtytul">Obliczam położenie gwiazd…</p>
+      <div class="nn-mapa">
+        <canvas id="nn-tlo" width="440" height="440" aria-hidden="true"></canvas>
+        <svg id="nn-svg" viewBox="-520 -520 1040 1040" role="img" aria-label="Okrągła mapa nieba: środek to punkt nad głową, brzeg to horyzont"></svg>
+      </div>
+      <noscript><p class="nn-noscript">Mapa wymaga włączonego JavaScriptu.</p></noscript>
+    </div>
+
+    <aside id="nn-panel" class="nn-panel" aria-live="polite">
+      <p class="nn-panel-pusty">Kliknij gwiazdę, planetę, Księżyc albo linie gwiazdozbioru, a tutaj pojawią się informacje.</p>
+    </aside>
+  </div>
+
+  <div class="nn-info">
+    <p><strong>Jak czytać mapę?</strong> Wyobraź sobie, że leżysz na plecach i trzymasz mapę nad głową.
+    Środek koła to punkt dokładnie nad Tobą (<em>zenit</em>), a brzeg koła to horyzont.
+    Litery to kierunki świata: <strong>N</strong> – północ, <strong>S</strong> – południe, <strong>E</strong> – wschód, <strong>W</strong> – zachód.
+    Stań twarzą na południe i trzymaj mapę literą S w dół – wtedy wschód będzie po lewej stronie, tak jak na prawdziwym niebie.
+    Cienkie okręgi pokazują wysokość 30° i 60° nad horyzontem.</p>
+    <p>Na mapie są gwiazdy do jasności 5,5 magnitudo – w mieście zobaczysz tylko najjaśniejsze z nich, a na wsi, z dala od latarni, prawie wszystkie.
+    Wielkość kropki pokazuje, jak jasno świeci gwiazda, a jej kolor – jaki ma odcień.</p>
+    <p class="nn-zrodla">Gwiazdy, linie gwiazdozbiorów i Droga Mleczna: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (© Olaf Frohn, licencja BSD-3; dane z katalogów Yale Bright Star i HYG) ·
+    Obliczenia położeń: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></p>
+  </div>
+</div>
+
+<script id="nn-gwiazdy" type="application/json">{{ site.data.gwiazdy | jsonify }}</script>
+<script id="nn-gwiazdozbiory" type="application/json">{{ site.data.gwiazdozbiory | jsonify }}</script>
+<script id="nn-planety" type="application/json">{{ site.data.planety | jsonify }}</script>
+<script src="{{ '/assets/js/lib/astronomy.browser.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/nocne-niebo.js' | relative_url }}" data-niebo="{{ '/assets/data/niebo.json' | relative_url }}" defer></script>

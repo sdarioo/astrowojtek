@@ -21,6 +21,7 @@
       <nav class="menu">
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url contains '/strona/' or page.layout == 'post' %} class="aktywny"{% endif %}>Strona główna</a>
         <a href="{{ '/uklad-sloneczny/' | relative_url }}"{% if page.url == '/uklad-sloneczny/' %} class="aktywny"{% endif %}>Układ Słoneczny</a>
+        <a href="{{ '/nocne-niebo/' | relative_url }}"{% if page.url == '/nocne-niebo/' %} class="aktywny"{% endif %}>Nocne Niebo</a>
         <a href="{{ '/gry/' | relative_url }}"{% if page.url contains '/gry/' %} class="aktywny"{% endif %}>Gry</a>
         <a href="{{ '/symulacje/' | relative_url }}"{% if page.url contains '/symulacje/' %} class="aktywny"{% endif %}>Symulacje 3D</a>
         <a href="{{ '/quiz/' | relative_url }}"{% if page.url == '/quiz/' %} class="aktywny"{% endif %}>Quiz</a>

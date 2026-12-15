@@ -1,0 +1,93 @@
+# Polskie nazwy 88 gwiazdozbiorów (zakładka „Nocne Niebo”).
+# Klucz to skrót nazwy ustalony przez Międzynarodową Unię Astronomiczną (IAU).
+#   nazwa – polska nazwa
+#   opis  – krótki opis (niekoniecznie)
+
+And: { nazwa: Andromeda, opis: "Królewna z greckiego mitu. W tym gwiazdozbiorze jest Galaktyka Andromedy – najdalszy obiekt, który zobaczysz gołym okiem (2,5 mln lat świetlnych)." }
+Ant: { nazwa: Pompa }
+Aps: { nazwa: Ptak Rajski }
+Aqr: { nazwa: Wodnik, opis: "Gwiazdozbiór zodiakalny – przechodzą przez niego Słońce, Księżyc i planety." }
+Aql: { nazwa: Orzeł, opis: "Jego najjaśniejsza gwiazda, Altair, należy do Trójkąta Letniego." }
+Ara: { nazwa: Ołtarz }
+Ari: { nazwa: Baran, opis: "Gwiazdozbiór zodiakalny. Ma tylko kilka jaśniejszych gwiazd ułożonych w krótką kreskę." }
+Aur: { nazwa: Woźnica, opis: "Pięciokąt z jasną Kapellą. Zimą świeci wysoko nad głowami." }
+Boo: { nazwa: Wolarz, opis: "Wygląda jak latawiec. Na jego końcu świeci pomarańczowy Arktur." }
+Cae: { nazwa: Rylec }
+Cam: { nazwa: Żyrafa, opis: "Duży, ale bardzo słaby gwiazdozbiór obok Gwiazdy Polarnej." }
+Cnc: { nazwa: Rak, opis: "Słaby gwiazdozbiór zodiakalny. W środku ma gromadę gwiazd Żłóbek, widoczną jako mglista plamka." }
+CVn: { nazwa: Psy Gończe }
+CMa: { nazwa: Wielki Pies, opis: "Pies myśliwego Oriona. Jest w nim Syriusz – najjaśniejsza gwiazda nocnego nieba." }
+CMi: { nazwa: Mały Pies, opis: "Drugi pies Oriona. To w zasadzie tylko dwie gwiazdy, z jasnym Procjonem." }
+Cap: { nazwa: Koziorożec, opis: "Gwiazdozbiór zodiakalny, nisko nad południem latem i jesienią." }
+Car: { nazwa: Kil, opis: "Część dawnego wielkiego statku Argo. Z Polski go nie widać." }
+Cas: { nazwa: Kasjopeja, opis: "Łatwa do znalezienia litera „W” (albo „M”). W Polsce nigdy nie zachodzi." }
+Cen: { nazwa: Centaur, opis: "Jest w nim najbliższa Słońcu gwiazda – Proxima Centauri. Z Polski go nie widać." }
+Cep: { nazwa: Cefeusz, opis: "Król, mąż Kasjopei. Wygląda jak domek narysowany przez dziecko." }
+Cet: { nazwa: Wieloryb, opis: "Morski potwór z mitu o Andromedzie. Jest w nim zmienna gwiazda Mira, która raz jest dobrze widoczna, a raz znika." }
+Cha: { nazwa: Kameleon }
+Cir: { nazwa: Cyrkiel }
+Col: { nazwa: Gołąb }
+Com: { nazwa: Warkocz Bereniki, opis: "Delikatna gromada słabych gwiazd, a za nią tysiące odległych galaktyk." }
+CrA: { nazwa: Korona Południowa }
+CrB: { nazwa: Korona Północna, opis: "Mały półokrąg gwiazd, jak diadem. Najjaśniejsza z nich to Gemma." }
+Crv: { nazwa: Kruk }
+Crt: { nazwa: Puchar }
+Cru: { nazwa: Krzyż Południa, opis: "Najmniejszy gwiazdozbiór. Widać go tylko z półkuli południowej." }
+Cyg: { nazwa: Łabędź, opis: "Leci wzdłuż Drogi Mlecznej. Nazywany też Krzyżem Północnym." }
+Del: { nazwa: Delfin, opis: "Mały, ale bardzo ładny – naprawdę przypomina skaczącego delfina." }
+Dor: { nazwa: Złota Ryba }
+Dra: { nazwa: Smok, opis: "Długi smok wije się między Wielką a Małą Niedźwiedzicą." }
+Equ: { nazwa: Źrebię }
+Eri: { nazwa: Erydan, opis: "Niebiańska rzeka. Płynie od Oriona daleko na południe." }
+For: { nazwa: Piec }
+Gem: { nazwa: Bliźnięta, opis: "Gwiazdozbiór zodiakalny z dwiema jasnymi gwiazdami: Kastorem i Polluksem. W grudniu wylatują z niego Geminidy." }
+Gru: { nazwa: Żuraw }
+Her: { nazwa: Herkules, opis: "Grecki siłacz. Jest w nim gromada kulista M13 – setki tysięcy gwiazd w jednej kuli." }
+Hor: { nazwa: Zegar }
+Hya: { nazwa: Hydra, opis: "Największy gwiazdozbiór na niebie – wąż wodny ciągnący się przez ćwierć nieba." }
+Hyi: { nazwa: Wąż Wodny }
+Ind: { nazwa: Indianin }
+Lac: { nazwa: Jaszczurka }
+Leo: { nazwa: Lew, opis: "Gwiazdozbiór zodiakalny. Głowa lwa wygląda jak odwrócony znak zapytania." }
+LMi: { nazwa: Mały Lew }
+Lep: { nazwa: Zając, opis: "Zając siedzący u stóp Oriona." }
+Lib: { nazwa: Waga }
+Lup: { nazwa: Wilk }
+Lyn: { nazwa: Ryś, opis: "Tak słaby, że podobno trzeba mieć oczy rysia, żeby go zobaczyć." }
+Lyr: { nazwa: Lutnia, opis: "Mały gwiazdozbiór z jasną Wegą – lutnia mitycznego muzyka Orfeusza." }
+Men: { nazwa: Góra Stołowa }
+Mic: { nazwa: Mikroskop }
+Mon: { nazwa: Jednorożec, opis: "Słaby gwiazdozbiór między Psami a Orionem, na tle Drogi Mlecznej." }
+Mus: { nazwa: Mucha }
+Nor: { nazwa: Węgielnica }
+Oct: { nazwa: Oktant, opis: "Leży w nim południowy biegun nieba." }
+Oph: { nazwa: Wężownik, opis: "Lekarz trzymający węża. Słońce przechodzi przez niego, choć nie należy do zodiaku." }
+Ori: { nazwa: Orion, opis: "Myśliwy z pasem z trzech gwiazd. Najpiękniejszy gwiazdozbiór zimowego nieba. W jego mieczu świeci Wielka Mgławica Oriona." }
+Pav: { nazwa: Paw }
+Peg: { nazwa: Pegaz, opis: "Skrzydlaty koń. Jego cztery jasne gwiazdy tworzą Wielki Kwadrat Pegaza." }
+Per: { nazwa: Perseusz, opis: "Bohater, który uratował Andromedę. W sierpniu wylatują z niego Perseidy." }
+Phe: { nazwa: Feniks }
+Pic: { nazwa: Malarz }
+Psc: { nazwa: Ryby, opis: "Gwiazdozbiór zodiakalny. W nim leży punkt Barana – miejsce, gdzie Słońce przecina równik niebieski wiosną." }
+PsA: { nazwa: Ryba Południowa, opis: "Ma jedną jasną gwiazdę – Fomalhaut." }
+Pup: { nazwa: Rufa }
+Pyx: { nazwa: Kompas }
+Ret: { nazwa: Sieć }
+Sge: { nazwa: Strzała, opis: "Jeden z najmniejszych gwiazdozbiorów, ale łatwo go rozpoznać." }
+Sgr: { nazwa: Strzelec, opis: "Wygląda jak czajnik. W tym kierunku leży środek naszej Galaktyki." }
+Sco: { nazwa: Skorpion, opis: "Z czerwonym Antaresem w sercu. Z Polski widać go tylko nisko nad południem latem." }
+Scl: { nazwa: Rzeźbiarz }
+Sct: { nazwa: Tarcza }
+Ser: { nazwa: Wąż, opis: "Jedyny gwiazdozbiór podzielony na dwie części – głowę i ogon węża trzymanego przez Wężownika." }
+Sex: { nazwa: Sekstant }
+Tau: { nazwa: Byk, opis: "Gwiazdozbiór zodiakalny z czerwonym Aldebaranem i dwiema gromadami: Plejadami i Hiadami." }
+Tel: { nazwa: Luneta }
+Tri: { nazwa: Trójkąt }
+TrA: { nazwa: Trójkąt Południowy }
+Tuc: { nazwa: Tukan }
+UMa: { nazwa: Wielka Niedźwiedzica, opis: "Siedem jej najjaśniejszych gwiazd to Wielki Wóz. W Polsce nigdy nie zachodzi." }
+UMi: { nazwa: Mała Niedźwiedzica, opis: "Mały Wóz. Na końcu jego dyszla świeci Gwiazda Polarna." }
+Vel: { nazwa: Żagiel }
+Vir: { nazwa: Panna, opis: "Drugi co do wielkości gwiazdozbiór i zodiakalny. Jasna Spika to kłos zboża w jej dłoni." }
+Vol: { nazwa: Ryba Latająca }
+Vul: { nazwa: Lisek }

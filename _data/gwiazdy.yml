@@ -1,0 +1,66 @@
+# Najbardziej znane gwiazdy widoczne z Polski (zakładka „Nocne Niebo”).
+# Klucz to numer gwiazdy w katalogu Hipparcos (HIP) – tak samo jest
+# oznaczona w pliku assets/data/niebo.json.
+#   nazwa     – polska nazwa
+#   ly        – odległość w latach świetlnych (w przybliżeniu)
+#   napis     – true = nazwa jest stale wypisana na mapie
+#   opis      – krótka ciekawostka (niekoniecznie)
+
+32349:  { nazwa: Syriusz, ly: 8.6, napis: true, opis: "Najjaśniejsza gwiazda nocnego nieba. Jest bardzo blisko nas i ma małą towarzyszkę – białego karła." }
+69673:  { nazwa: Arktur, ly: 37, napis: true, opis: "Pomarańczowy olbrzym. Znajdziesz go, przedłużając łuk dyszla Wielkiego Wozu." }
+91262:  { nazwa: Wega, ly: 25, napis: true, opis: "Jasna, biało-niebieska gwiazda. Razem z Denebem i Altairem tworzy Trójkąt Letni." }
+24608:  { nazwa: Kapella, ly: 43, napis: true, opis: "Zimą świeci prawie nad naszymi głowami. To tak naprawdę dwie żółte gwiazdy-olbrzymy krążące blisko siebie." }
+24436:  { nazwa: Rigel, ly: 860, napis: true, opis: "Niebieski nadolbrzym w nodze Oriona. Świeci dziesiątki tysięcy razy mocniej niż Słońce." }
+37279:  { nazwa: Procjon, ly: 11.5, napis: true, opis: "Jedna z najbliższych jasnych gwiazd. Z Syriuszem i Betelgezą tworzy Trójkąt Zimowy." }
+27989:  { nazwa: Betelgeza, ly: 550, napis: true, opis: "Czerwony nadolbrzym w ramieniu Oriona. Kiedyś wybuchnie jako supernowa – ale może to być dopiero za 100 000 lat." }
+97649:  { nazwa: Altair, ly: 17, napis: true, opis: "Bardzo szybko się obraca – jeden obrót trwa ok. 9 godzin, dlatego jest spłaszczony." }
+21421:  { nazwa: Aldebaran, ly: 65, napis: true, opis: "Czerwone „oko Byka”. Wygląda, jakby należał do gromady Hiad, ale jest dwa razy bliżej niż ona." }
+65474:  { nazwa: Spika, ly: 250, napis: true, opis: "Najjaśniejsza gwiazda Panny. To dwie gorące gwiazdy krążące wokół siebie w 4 dni." }
+80763:  { nazwa: Antares, ly: 550, napis: true, opis: "Czerwone serce Skorpiona. Gdyby stał w miejscu Słońca, sięgałby za orbitę Marsa." }
+37826:  { nazwa: Polluks, ly: 34, napis: true, opis: "Jaśniejszy z Bliźniąt. Krąży wokół niego planeta." }
+113368: { nazwa: Fomalhaut, ly: 25, napis: true, opis: "Samotna jasna gwiazda nisko nad południowym horyzontem jesienią." }
+102098: { nazwa: Deneb, ly: 2600, napis: true, opis: "Ogon Łabędzia. Jest bardzo daleko, a mimo to dobrze go widać – to jedna z najjaśniejszych znanych gwiazd." }
+49669:  { nazwa: Regulus, ly: 79, napis: true, opis: "Serce Lwa. Leży prawie dokładnie na ekliptyce, więc Księżyc czasem go zasłania." }
+36850:  { nazwa: Kastor, ly: 51, napis: true, opis: "Drugi z Bliźniąt. W rzeczywistości to układ aż sześciu gwiazd!" }
+11767:  { nazwa: Gwiazda Polarna, ly: 430, napis: true, opis: "Prawie nie zmienia miejsca na niebie, bo stoi blisko bieguna. Zawsze wskazuje północ." }
+65378:  { nazwa: Mizar, ly: 83, opis: "Środkowa gwiazda dyszla Wielkiego Wozu. Obok niej dobry wzrok dostrzeże słabszego Alkora." }
+65477:  { nazwa: Alkor, ly: 82, opis: "Mała towarzyszka Mizara. Dawniej sprawdzano nią, czy ktoś ma dobry wzrok." }
+54061:  { nazwa: Dubhe, ly: 123, opis: "Jedna z dwóch gwiazd „wskaźnikowych” Wielkiego Wozu – prowadzą do Gwiazdy Polarnej." }
+53910:  { nazwa: Merak, ly: 79, opis: "Druga gwiazda „wskaźnikowa” Wielkiego Wozu. Przedłuż linię Merak–Dubhe 5 razy, a trafisz na Gwiazdę Polarną." }
+58001:  { nazwa: Fekda, ly: 84 }
+59774:  { nazwa: Megrez, ly: 80, opis: "Najsłabsza z siedmiu gwiazd Wielkiego Wozu – łączy dyszel z wozem." }
+62956:  { nazwa: Alioth, ly: 81, opis: "Najjaśniejsza gwiazda Wielkiej Niedźwiedzicy." }
+67301:  { nazwa: Alkaid, ly: 104, opis: "Koniec dyszla Wielkiego Wozu." }
+25336:  { nazwa: Bellatriks, ly: 250, opis: "Lewe ramię Oriona. Nazwa znaczy „wojowniczka”." }
+26727:  { nazwa: Alnitak, ly: 1200, opis: "Jedna z trzech gwiazd Pasa Oriona. Obok niej jest słynna Mgławica Koński Łeb." }
+26311:  { nazwa: Alnilam, ly: 2000, opis: "Środkowa gwiazda Pasa Oriona." }
+25930:  { nazwa: Mintaka, ly: 1200, opis: "Gwiazda Pasa Oriona leżąca prawie dokładnie na równiku niebieskim." }
+27366:  { nazwa: Saiph, ly: 650 }
+14576:  { nazwa: Algol, ly: 90, opis: "„Mrugająca” gwiazda: co 2 dni i 21 godzin na kilka godzin słabnie, bo zasłania ją jej towarzyszka." }
+15863:  { nazwa: Mirfak, ly: 510, opis: "Najjaśniejsza gwiazda Perseusza." }
+677:    { nazwa: Alferaz, ly: 97, opis: "Wspólny róg Andromedy i Wielkiego Kwadratu Pegaza." }
+5447:   { nazwa: Mirach, ly: 200, opis: "Od Miracha w górę prowadzi droga do Galaktyki Andromedy." }
+9884:   { nazwa: Hamal, ly: 66 }
+8903:   { nazwa: Szeratan, ly: 60 }
+17702:  { nazwa: Alkione, ly: 440, opis: "Najjaśniejsza gwiazda Plejad – gromady, którą nazywamy też Siedmioma Siostrami." }
+25428:  { nazwa: Elnath, ly: 130, opis: "Koniec rogu Byka." }
+57632:  { nazwa: Denebola, ly: 36, opis: "Ogon Lwa." }
+50583:  { nazwa: Algieba, ly: 130 }
+72607:  { nazwa: Kochab, ly: 130, opis: "Najjaśniejsza gwiazda „wozu” Małej Niedźwiedzicy." }
+68756:  { nazwa: Thuban, ly: 300, opis: "5000 lat temu to on był gwiazdą polarną – wtedy, gdy budowano piramidy w Egipcie." }
+87833:  { nazwa: Etamin, ly: 154, opis: "Oko Smoka." }
+3179:   { nazwa: Szedar, ly: 228 }
+746:    { nazwa: Kaf, ly: 55 }
+4427:   { nazwa: Navi, ly: 550, opis: "Środkowa gwiazda „W” Kasjopei." }
+105199: { nazwa: Alderamin, ly: 49, opis: "Za ok. 5500 lat będzie gwiazdą polarną." }
+113963: { nazwa: Markab, ly: 133 }
+113881: { nazwa: Scheat, ly: 196 }
+107315: { nazwa: Enif, ly: 690, opis: "Nos Pegaza." }
+3419:   { nazwa: Difda, ly: 96 }
+86032:  { nazwa: Ras Alhague, ly: 49, opis: "Głowa Wężownika." }
+76267:  { nazwa: Gemma, ly: 75, opis: "Klejnot w Koronie Północnej." }
+95947:  { nazwa: Albireo, ly: 430, opis: "Dziób Łabędzia. W lunecie widać dwie gwiazdy: złotą i niebieską." }
+100453: { nazwa: Sadr, ly: 1800, opis: "Środek Krzyża Północnego, czyli Łabędzia." }
+46390:  { nazwa: Alfard, ly: 177, opis: "„Samotna” – jedyna jasna gwiazda w okolicy, serce Hydry." }
+90185:  { nazwa: Kaus Australis, ly: 143 }
+92855:  { nazwa: Nunki, ly: 228 }
