@@ -24,21 +24,17 @@ pelna_szerokosc: true
       <div class="nn-wiersz">
         <input type="date" id="nn-data">
         <input type="time" id="nn-godzina" step="60">
+        <button type="button" class="nn-przycisk" id="nn-teraz">Teraz</button>
       </div>
     </div>
     <div class="nn-pole nn-pole--suwak">
       <label for="nn-suwak">Przesuń czas i patrz, jak obraca się niebo</label>
       <input type="range" id="nn-suwak" class="nn-suwak" min="0" max="1439" step="5">
     </div>
-    <div class="nn-pole nn-pole--przyciski">
-      <button type="button" class="nn-przycisk" id="nn-teraz">Teraz</button>
-      <button type="button" class="nn-przycisk" id="nn-wieczor">Dziś o 22:00</button>
-    </div>
   </form>
 
   <div class="nn-uklad">
     <div class="nn-mapa-ramka">
-      <h2 class="nn-tytul" id="nn-tytul">Niebo nad Polską</h2>
       <p class="nn-podtytul" id="nn-podtytul">Obliczam położenie gwiazd…</p>
       <div class="nn-mapa">
         <canvas id="nn-tlo" width="720" height="720" aria-hidden="true"></canvas>
@@ -64,12 +60,6 @@ pelna_szerokosc: true
     Litery to kierunki świata: <strong>N</strong> – północ, <strong>S</strong> – południe, <strong>E</strong> – wschód, <strong>W</strong> – zachód.
     Stań twarzą na południe i trzymaj mapę literą S w dół – wtedy wschód będzie po lewej stronie, tak jak na prawdziwym niebie.
     Cienkie okręgi pokazują wysokość 30° i 60° nad horyzontem.</p>
-    <p><strong>Przybliżanie:</strong> użyj przycisków <strong>+</strong> i <strong>−</strong>, kółka myszy albo rozsuń dwa palce na ekranie (najwyżej 3 razy).
-    Przybliżoną mapę przesuwasz, przeciągając ją myszą lub palcem.
-    Na całej mapie widać tylko gwiazdy, z których zbudowane są gwiazdozbiory, i najjaśniejsze gwiazdy.
-    Im bardziej przybliżysz, tym więcej słabszych gwiazd się pojawi – aż do jasności 5,5 magnitudo.
-    W mieście zobaczysz gołym okiem gwiazdy do ok. 3–4 magnitudo, a na wsi, z dala od latarni, prawie wszystkie z mapy.
-    Wielkość kropki pokazuje, jak jasno świeci gwiazda, a jej kolor – jaki ma odcień.</p>
     <p class="nn-zrodla">Gwiazdy, linie gwiazdozbiorów i Droga Mleczna: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (© Olaf Frohn, licencja BSD-3; dane z katalogów Yale Bright Star i HYG) ·
     Obliczenia położeń: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></p>
   </div>

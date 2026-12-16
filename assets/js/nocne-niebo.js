@@ -537,7 +537,6 @@
 
   function opiszChwile(wysSlonca) {
     var data = stan.czas.toLocaleString("pl-PL", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
-    document.getElementById("nn-tytul").textContent = "Niebo nad: " + stan.miejsce.nazwa;
     var pora = "";
     if (wysSlonca > 0) pora = " · Teraz jest dzień – gwiazd nie widać, ale są właśnie w tych miejscach.";
     else if (wysSlonca > -6) pora = " · Zmierzch – widać tylko najjaśniejsze gwiazdy i planety.";
@@ -965,11 +964,6 @@
     rysujPozniej();
   });
   document.getElementById("nn-teraz").addEventListener("click", function () { ustawCzas(new Date(), true); });
-  document.getElementById("nn-wieczor").addEventListener("click", function () {
-    var d = new Date();
-    d.setHours(22, 0, 0, 0);
-    ustawCzas(d, false);
-  });
 
   // Na żywo: odświeżanie co minutę
   setInterval(function () {
