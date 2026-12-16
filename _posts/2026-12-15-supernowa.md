@@ -1,7 +1,7 @@
 ---
 title: "Co to jest supernowa? Wielki wybuch gwiazdy"
-okladka: supernowa.png
-okladka_podpis: "Po lewej: tak może wyglądać eksplozja masywnej gwiazdy. Po prawej: Mgławica Kraba – pozostałość po supernowej z 1054 roku."
+okladka: okladka.svg
+okladka_podpis: "Jak umiera bardzo masywna gwiazda: kończy się paliwo, jądro się zapada, następuje wybuch supernowej. Zostaje gwiazda neutronowa lub czarna dziura oraz chmura gazu i pyłu (schemat – nie w skali)."
 ---
 
 Na niebie znajdują się miliardy gwiazd. Większość z nich świeci przez miliony lub miliardy lat. Niektóre jednak kończą swoje życie w niezwykle widowiskowy sposób. Takie zjawisko nazywamy **supernową**!
