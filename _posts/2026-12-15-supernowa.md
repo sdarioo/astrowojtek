@@ -1,0 +1,39 @@
+---
+title: "Co to jest supernowa? Wielki wybuch gwiazdy"
+okladka: supernowa.png
+okladka_podpis: "Po lewej: tak może wyglądać eksplozja masywnej gwiazdy. Po prawej: Mgławica Kraba – pozostałość po supernowej z 1054 roku."
+---
+
+Na niebie znajdują się miliardy gwiazd. Większość z nich świeci przez miliony lub miliardy lat. Niektóre jednak kończą swoje życie w niezwykle widowiskowy sposób. Takie zjawisko nazywamy **supernową**!
+
+## Czym jest supernowa?
+
+Supernowa to bardzo potężny wybuch związany z końcowym etapem życia niektórych gwiazd. Podczas takiego zjawiska gwiazda może na krótki czas stać się niezwykle jasna.
+
+Supernowa może świecić tak mocno, że przez pewien czas można ją dostrzec nawet w bardzo odległej galaktyce.
+
+## Dlaczego dochodzi do wybuchu?
+
+Istnieją różne rodzaje supernowych. Do jednego z nich dochodzi, gdy bardzo masywnej gwieździe kończy się paliwo potrzebne do podtrzymywania jej wnętrza. Jej jądro zapada się, a zewnętrzne warstwy zostają wyrzucone w przestrzeń kosmiczną.
+
+Inny rodzaj supernowej może powstać w układzie z białym karłem, czyli pozostałością po gwieździe podobnej do Słońca.
+
+## Co pozostaje po supernowej?
+
+Po wybuchu może powstać niezwykły obiekt:
+
+- **Gwiazda neutronowa** to bardzo gęsta pozostałość po jądrze gwiazdy.
+- **Czarna dziura** może powstać po zapadnięciu się jądra bardzo masywnej gwiazdy.
+- **Pozostałość po supernowej** to rozszerzająca się chmura gazu i pyłu.
+
+## Czy supernowe są ważne dla Wszechświata?
+
+Tak! Podczas wybuchów supernowych w przestrzeń kosmiczną trafiają różne pierwiastki. Część z nich może później stać się składnikiem nowych gwiazd, planet, a nawet organizmów.
+
+Można więc powiedzieć, że supernowe pomagają wzbogacać Wszechświat w składniki potrzebne do powstawania kolejnych obiektów.
+
+## Ciekawostka
+
+Jedną z najbardziej znanych pozostałości po supernowej jest **Mgławica Kraba**. Znajduje się w gwiazdozbiorze Byka i jest pozostałością po wybuchu gwiazdy zaobserwowanym przez astronomów w 1054 roku.
+
+Supernowe pokazują nam, że nawet koniec życia gwiazdy może być początkiem czegoś nowego!
