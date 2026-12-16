@@ -13,17 +13,15 @@ pelna_szerokosc: true
 
   <form class="nn-sterowanie" id="nn-sterowanie" onsubmit="return false">
     <div class="nn-pole">
-      <label for="nn-miasto">Miejsce</label>
       <div class="nn-wiersz">
-        <select id="nn-miasto"></select>
+        <select id="nn-miasto" aria-label="Miejsce"></select>
         <button type="button" class="nn-przycisk" id="nn-gps" title="Użyj położenia z telefonu lub komputera">📍 Moja lokalizacja</button>
       </div>
     </div>
     <div class="nn-pole">
-      <label for="nn-data">Dzień i godzina</label>
       <div class="nn-wiersz">
-        <input type="date" id="nn-data">
-        <input type="time" id="nn-godzina" step="60">
+        <input type="date" id="nn-data" aria-label="Dzień">
+        <input type="time" id="nn-godzina" step="60" aria-label="Godzina">
         <button type="button" class="nn-przycisk" id="nn-teraz">Teraz</button>
       </div>
     </div>
