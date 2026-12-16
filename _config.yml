@@ -29,6 +29,7 @@ plugins:
   - jekyll-paginate
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 # ------------------------------------------------------------
 #  Komentarze i polubienia pod artykułami
