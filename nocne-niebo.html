@@ -41,8 +41,14 @@ pelna_szerokosc: true
       <h2 class="nn-tytul" id="nn-tytul">Niebo nad Polską</h2>
       <p class="nn-podtytul" id="nn-podtytul">Obliczam położenie gwiazd…</p>
       <div class="nn-mapa">
-        <canvas id="nn-tlo" width="440" height="440" aria-hidden="true"></canvas>
+        <canvas id="nn-tlo" width="720" height="720" aria-hidden="true"></canvas>
         <svg id="nn-svg" viewBox="-520 -520 1040 1040" role="img" aria-label="Okrągła mapa nieba: środek to punkt nad głową, brzeg to horyzont"></svg>
+        <div class="nn-zoom" role="group" aria-label="Przybliżenie mapy">
+          <button type="button" class="nn-zoom-przycisk" id="nn-zoom-plus" title="Przybliż" aria-label="Przybliż">+</button>
+          <button type="button" class="nn-zoom-przycisk" id="nn-zoom-minus" title="Oddal" aria-label="Oddal">−</button>
+          <button type="button" class="nn-zoom-przycisk" id="nn-zoom-reset" title="Pokaż całe niebo" aria-label="Pokaż całe niebo">⤢</button>
+        </div>
+        <p class="nn-zoom-info" id="nn-zoom-info" aria-live="polite"></p>
       </div>
       <noscript><p class="nn-noscript">Mapa wymaga włączonego JavaScriptu.</p></noscript>
     </div>
@@ -58,7 +64,11 @@ pelna_szerokosc: true
     Litery to kierunki świata: <strong>N</strong> – północ, <strong>S</strong> – południe, <strong>E</strong> – wschód, <strong>W</strong> – zachód.
     Stań twarzą na południe i trzymaj mapę literą S w dół – wtedy wschód będzie po lewej stronie, tak jak na prawdziwym niebie.
     Cienkie okręgi pokazują wysokość 30° i 60° nad horyzontem.</p>
-    <p>Na mapie są gwiazdy do jasności 5,5 magnitudo – w mieście zobaczysz tylko najjaśniejsze z nich, a na wsi, z dala od latarni, prawie wszystkie.
+    <p><strong>Przybliżanie:</strong> użyj przycisków <strong>+</strong> i <strong>−</strong>, kółka myszy albo rozsuń dwa palce na ekranie (najwyżej 3 razy).
+    Przybliżoną mapę przesuwasz, przeciągając ją myszą lub palcem.
+    Na całej mapie widać tylko gwiazdy, z których zbudowane są gwiazdozbiory, i najjaśniejsze gwiazdy.
+    Im bardziej przybliżysz, tym więcej słabszych gwiazd się pojawi – aż do jasności 5,5 magnitudo.
+    W mieście zobaczysz gołym okiem gwiazdy do ok. 3–4 magnitudo, a na wsi, z dala od latarni, prawie wszystkie z mapy.
     Wielkość kropki pokazuje, jak jasno świeci gwiazda, a jej kolor – jaki ma odcień.</p>
     <p class="nn-zrodla">Gwiazdy, linie gwiazdozbiorów i Droga Mleczna: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (© Olaf Frohn, licencja BSD-3; dane z katalogów Yale Bright Star i HYG) ·
     Obliczenia położeń: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a></p>

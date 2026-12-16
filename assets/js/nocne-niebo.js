@@ -12,7 +12,17 @@
   var NS = "http://www.w3.org/2000/svg";
   var ST = Math.PI / 180;
   var R0 = 470;          // promień horyzontu na mapie (jednostki SVG)
-  var MAKS_MAG = 5.5;    // najsłabsze rysowane gwiazdy
+  var MAKS_MAG = 5.5;    // najsłabsze rysowane gwiazdy (przy największym przybliżeniu)
+  var MAKS_ZOOM = 3;
+  // Progi jasności: przy pełnym widoku tylko gwiazdy tworzące linie gwiazdozbiorów
+  // i jaśniejsze od 3,5 mag; co każde +50% przybliżenia dochodzą słabsze gwiazdy.
+  var PROGI = [
+    { zoom: 1, mag: 3.5 },
+    { zoom: 1.5, mag: 4.0 },
+    { zoom: 2, mag: 4.5 },
+    { zoom: 2.5, mag: 5.0 },
+    { zoom: 3, mag: MAKS_MAG }
+  ];
   var KM_NA_JA = 149597870.7;
   var skrypt = document.currentScript;
   var URL_DANYCH = skrypt ? skrypt.getAttribute("data-niebo") : "/assets/data/niebo.json";
@@ -59,8 +69,11 @@
     miejsce: { id: "srodek", nazwa: "Środek Polski", lat: 52.0, lon: 19.4 },
     czas: new Date(),
     naZywo: true,
-    wybrane: null // {typ: "gwiazda"|"cialo"|"gwiazdozbior", ...}
+    wybrane: null, // {typ: "gwiazda"|"cialo"|"gwiazdozbior", ...}
+    widok: { z: 1, cx: 0, cy: 0 } // przybliżenie i środek widoku (jednostki mapy)
   };
+  var tloPelne = document.createElement("canvas"); // całe niebo; na ekran trafia tylko widoczny fragment
+  tloPelne.width = tloPelne.height = 720;
   var dane = null;           // niebo.json
   var gwiazdy = [];          // {ra, dec, mag, bv, hip, kod, oznaczenie, v:[x,y,z], el, x, y, alt, az}
   var linie = {};            // kod -> [[v, v, ...], ...] (wektory J2000)
@@ -144,11 +157,18 @@
   }
 
   // --- Przygotowanie danych ---
+  function klucz(ra, dec) { return Math.round(ra * 10) + "," + Math.round(dec * 10); }
   function przygotuj(d) {
     dane = d;
+    // gwiazdy, z których zbudowane są linie gwiazdozbiorów (widać je zawsze)
+    var wLiniach = {};
+    Object.keys(d.linie).forEach(function (kod) {
+      d.linie[kod].forEach(function (lam) { lam.forEach(function (p) { wLiniach[klucz(p[0], p[1])] = true; }); });
+    });
     d.gwiazdy.forEach(function (g) {
       if (g[2] > MAKS_MAG) return;
-      gwiazdy.push({ ra: g[0], dec: g[1], mag: g[2], bv: g[3], hip: g[4], kod: g[5], oznaczenie: g[6], v: wektor(g[0], g[1]) });
+      gwiazdy.push({ ra: g[0], dec: g[1], mag: g[2], bv: g[3], hip: g[4], kod: g[5], oznaczenie: g[6], v: wektor(g[0], g[1]),
+        wLinii: !!wLiniach[klucz(g[0], g[1])] });
     });
     Object.keys(d.linie).forEach(function (kod) {
       linie[kod] = d.linie[kod].map(function (lam) {
@@ -215,12 +235,13 @@
     });
 
     svg.addEventListener("click", klikniecie);
+    podlaczPrzyblizanie();
   }
 
   // --- Tło: kolor nieba (zmierzch) i Droga Mleczna na <canvas> ---
   function rysujTlo(wysSlonca) {
-    var ctx = plotno.getContext("2d");
-    var N = plotno.width;
+    var ctx = tloPelne.getContext("2d");
+    var N = tloPelne.width;
     var obraz = ctx.createImageData(N, N);
     var px = obraz.data;
     // kolor nieba: noc -> zmierzch -> dzień
@@ -261,6 +282,15 @@
       }
     }
     ctx.putImageData(obraz, 0, 0);
+    pokazTlo();
+  }
+  // Na widoczne płótno kopiujemy tylko fragment nieba, który jest w widoku
+  function pokazTlo() {
+    var ctx = plotno.getContext("2d");
+    var w = stan.widok, N = tloPelne.width, k = N / 1040;
+    var pol = 520 / w.z;
+    ctx.clearRect(0, 0, plotno.width, plotno.height);
+    ctx.drawImage(tloPelne, (w.cx - pol + 520) * k, (w.cy - pol + 520) * k, 2 * pol * k, 2 * pol * k, 0, 0, plotno.width, plotno.height);
   }
 
   // --- Linie gwiazdozbiorów z przycinaniem do horyzontu ---
@@ -317,13 +347,13 @@
       var h = naHoryzont(g.v);
       g.alt = wysokosc(h);
       g.az = azymut(h);
-      if (g.alt < 0) { g.el.setAttribute("visibility", "hidden"); g.x = g.y = null; return; }
+      if (g.alt < 0) { g.x = g.y = null; return; }
       var p = rzut(h);
       g.x = p.x; g.y = p.y;
       g.el.setAttribute("cx", p.x.toFixed(1));
       g.el.setAttribute("cy", p.y.toFixed(1));
-      g.el.setAttribute("visibility", "visible");
     });
+    pokazGwiazdy();
 
     // Planety, Księżyc, Słońce
     ciala = [slonce];
@@ -363,7 +393,7 @@
     warstwy.ciala.textContent = "";
     ciala.forEach(function (c) {
       if (c.alt < -0.5) return;
-      var g = el("g", { transform: "translate(" + c.x.toFixed(1) + " " + c.y.toFixed(1) + ")", "class": "nn-cialo" }, warstwy.ciala);
+      var g = el("g", { transform: "translate(" + c.x.toFixed(1) + " " + c.y.toFixed(1) + ") scale(" + skalaKropek().toFixed(3) + ")", "class": "nn-cialo" }, warstwy.ciala);
       if (c.id === "Sun") {
         el("circle", { r: 13, "class": "nn-slonce" }, g);
         c.r = 13;
@@ -376,6 +406,7 @@
         el("circle", { r: r, fill: c.kolor, "class": "nn-planeta" }, g);
         c.r = r;
       }
+      c.r *= skalaKropek();
     });
   }
 
@@ -408,10 +439,11 @@
       });
     }
     // miejsca: [przesunięcie x, przesunięcie y, wyrównanie] względem punktu, r = promień kropki
+    var s = 1 / stan.widok.z; // napisy mają stałą wielkość na ekranie
     function miejscaWokol(r) {
-      var o = r + 5;
-      return [[o, 5, "start"], [-o, 5, "end"], [0, -o - 3, "middle"], [0, o + 13, "middle"],
-        [o, -o, "start"], [-o, -o, "end"], [o, o + 8, "start"], [-o, o + 8, "end"]];
+      var o = r + 5 * s;
+      return [[o, 5 * s, "start"], [-o, 5 * s, "end"], [0, -o - 3 * s, "middle"], [0, o + 13 * s, "middle"],
+        [o, -o, "start"], [-o, -o, "end"], [o, o + 8 * s, "start"], [-o, o + 8 * s, "end"]];
     }
     function postaw(rodzic, tekst, klasa, x, y, miejsca, obowiazkowy, atrybuty) {
       var t = el("text", atrybuty || {}, rodzic);
@@ -424,7 +456,7 @@
         t.setAttribute("y", (y + m[1]).toFixed(1));
         t.setAttribute("text-anchor", m[2]);
         var bb = t.getBBox();
-        var b = { x: bb.x - 2, y: bb.y - 1, w: bb.width + 4, h: bb.height + 2 };
+        var b = { x: bb.x - 2 * s, y: bb.y - s, w: bb.width + 4 * s, h: bb.height + 2 * s };
         if (!wKole(b)) continue;
         if (!koliduje(b)) { zajete.push(b); return t; }
         var pole = nakladanie(b);
@@ -442,7 +474,7 @@
         // tuż przy horyzoncie: napis po stronie środka mapy
         var wDol = y < 0;
         t.setAttribute("x", x.toFixed(1));
-        t.setAttribute("y", (y + (wDol ? 24 : -14)).toFixed(1));
+        t.setAttribute("y", (y + (wDol ? 24 : -14) * s).toFixed(1));
         t.setAttribute("text-anchor", x > 0 ? "end" : "start");
         return t;
       }
@@ -459,11 +491,12 @@
       if (c.alt < -0.5 || (c.mag !== undefined && c.mag > 5.5)) return;
       postaw(warstwy.nazwy, c.nazwa, "nn-nazwa-ciala", c.x, c.y, miejscaWokol(c.r).slice(2, 4).concat(miejscaWokol(c.r)), true);
     });
-    // 2. jasne gwiazdy
+    // 2. jasne gwiazdy (po przybliżeniu 2x także pozostałe gwiazdy z nazwą)
     gwiazdy.forEach(function (g) {
       var o = opisyGwiazd[g.hip];
-      if (!o || !o.napis || g.x === null || g.alt < 2) return;
-      postaw(warstwy.nazwy, o.nazwa, "nn-nazwa-gwiazdy", g.x, g.y, miejscaWokol(promienGwiazdy(g.mag)), true);
+      if (!o || g.x === null || g.alt < 2 || !widocznaGwiazda(g)) return;
+      if (!o.napis && stan.widok.z < 2) return;
+      postaw(warstwy.nazwy, o.nazwa, "nn-nazwa-gwiazdy", g.x, g.y, miejscaWokol(promienGwiazdy(g.mag) * skalaKropek()), !!o.napis);
     });
     // 3. gwiazdozbiory (gdy brak miejsca, napis lekko się przesuwa albo znika)
     Object.keys(etykiety).forEach(function (kod) {
@@ -472,7 +505,7 @@
         if (wysokosc(h) < 4) return;
         var p = rzut(h);
         postaw(warstwy.nazwyGw, nazwaGwiazdozbioru(kod).toLocaleUpperCase("pl-PL"), "nn-nazwa-gwiazdozbioru", p.x, p.y,
-          [[0, 0, "middle"], [0, -16, "middle"], [0, 16, "middle"], [24, 0, "middle"], [-24, 0, "middle"], [0, -30, "middle"], [0, 30, "middle"]],
+          [[0, 0], [0, -16], [0, 16], [24, 0], [-24, 0], [0, -30], [0, 30]].map(function (m) { return [m[0] * s, m[1] * s, "middle"]; }),
           false, { "data-kod": kod });
       });
     });
@@ -530,11 +563,12 @@
   }
 
   function klikniecie(e) {
+    if (przeciaganie.bylo) { przeciaganie.bylo = false; return; } // to było przesuwanie mapy, nie klik
     var p = punktKlikniecia(e);
     if (!p || p.x * p.x + p.y * p.y > (R0 + 10) * (R0 + 10)) return;
-    // tolerancja w jednostkach mapy – większa na małym ekranie (palec)
-    var skala = 1040 / (svg.getBoundingClientRect().width || 1040);
-    var tol = Math.max(14, 16 * skala);
+    // tolerancja w jednostkach mapy – większa na małym ekranie (palec), mniejsza po przybliżeniu
+    var skala = (1040 / stan.widok.z) / (svg.getBoundingClientRect().width || 1040);
+    var tol = Math.max(14 / stan.widok.z, 16 * skala);
 
     // 1. planety, Księżyc, Słońce
     var najlepsze = null, najm = tol * 1.3;
@@ -550,7 +584,7 @@
     if (!najlepsze) {
       var wynik = Infinity;
       gwiazdy.forEach(function (g) {
-        if (g.x === null) return;
+        if (g.x === null || !widocznaGwiazda(g)) return;
         var d = Math.hypot(g.x - p.x, g.y - p.y);
         if (d > tol * (g.mag < 3 ? 1 : g.mag < 4.5 ? 0.7 : 0.45)) return;
         var w = d + g.mag * 2.2;
@@ -607,6 +641,7 @@
     if (x !== null && x !== undefined) {
       warstwy.znacznik.setAttribute("cx", x.toFixed(1));
       warstwy.znacznik.setAttribute("cy", y.toFixed(1));
+      warstwy.znacznik.setAttribute("r", (12 * skalaKropek()).toFixed(2));
       warstwy.znacznik.setAttribute("visibility", "visible");
     }
   }
@@ -699,6 +734,132 @@
     if (!odswiezenie && window.matchMedia("(max-width: 960px)").matches) {
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+  }
+
+  // --- Przybliżanie i przesuwanie mapy ---
+  function poziomPrzyblizenia() {
+    var n = 0;
+    for (var i = 0; i < PROGI.length; i++) if (stan.widok.z >= PROGI[i].zoom - 1e-6) n = i;
+    return n;
+  }
+  function widocznaGwiazda(g) {
+    return g.wLinii || g.mag <= PROGI[poziomPrzyblizenia()].mag;
+  }
+  // kropki rosną wolniej niż mapa, żeby po przybliżeniu gwiazdy się rozsuwały
+  function skalaKropek() { return Math.pow(stan.widok.z, -0.7); }
+
+  function pokazGwiazdy() {
+    var k = skalaKropek();
+    gwiazdy.forEach(function (g) {
+      var widac = g.x !== null && g.x !== undefined && widocznaGwiazda(g);
+      g.el.setAttribute("visibility", widac ? "visible" : "hidden");
+      if (widac) g.el.setAttribute("r", (promienGwiazdy(g.mag) * k).toFixed(2));
+    });
+  }
+
+  var przyblizInfo = document.getElementById("nn-zoom-info");
+  var napisyCzekaja = null;
+  function ustawWidok(z, cx, cy) {
+    var w = stan.widok;
+    var staryZ = w.z, staryPoziom = poziomPrzyblizenia();
+    z = Math.max(1, Math.min(MAKS_ZOOM, z));
+    if (Math.abs(z - 1) < 0.02) z = 1;
+    var pol = 520 / z;
+    w.z = z;
+    w.cx = Math.max(-520 + pol, Math.min(520 - pol, cx));
+    w.cy = Math.max(-520 + pol, Math.min(520 - pol, cy));
+    svg.setAttribute("viewBox", (w.cx - pol).toFixed(2) + " " + (w.cy - pol).toFixed(2) + " " + (2 * pol).toFixed(2) + " " + (2 * pol).toFixed(2));
+    svg.style.setProperty("--skala", (1 / z).toFixed(4));
+    svg.classList.toggle("nn-przyblizona", z > 1);
+    plotno.style.filter = "blur(" + (3 * z).toFixed(1) + "px)"; // siatka Drogi Mlecznej ma 1°, po przybliżeniu bardziej ją rozmywamy
+    if (dane) pokazTlo();
+    if (przyblizInfo) {
+      przyblizInfo.textContent = liczba(z, z % 1 ? 1 : 0) + "× · gwiazdy do " + liczba(PROGI[poziomPrzyblizenia()].mag, 1) + " mag";
+    }
+    if (!dane || z === staryZ) return;
+    pokazGwiazdy();
+    rysujCiala(ciala[0]);
+    podswietl();
+    if (poziomPrzyblizenia() !== staryPoziom) rysujNapisy();
+    // napisy układamy na nowo, gdy przybliżanie się zatrzyma
+    clearTimeout(napisyCzekaja);
+    napisyCzekaja = setTimeout(rysujNapisy, 150);
+  }
+  // przybliżenie tak, żeby punkt (px, py) mapy został w tym samym miejscu ekranu
+  function przybliz(mnoznik, px, py) {
+    var w = stan.widok;
+    var z = Math.max(1, Math.min(MAKS_ZOOM, w.z * mnoznik));
+    if (px === undefined) { px = w.cx; py = w.cy; }
+    var k = w.z / z;
+    ustawWidok(z, px - (px - w.cx) * k, py - (py - w.cy) * k);
+  }
+
+  // przyciski + i − przeskakują po progach 1×, 1,5×, 2×, 2,5×, 3×
+  function krokZoomu(kierunek) {
+    var z = stan.widok.z;
+    var n = kierunek > 0 ? Math.floor(z * 2 + 1e-6) / 2 + 0.5 : Math.ceil(z * 2 - 1e-6) / 2 - 0.5;
+    return Math.max(1, Math.min(MAKS_ZOOM, n));
+  }
+
+  var przeciaganie = { wskazniki: {}, bylo: false };
+  function podlaczPrzyblizanie() {
+    svg.addEventListener("wheel", function (e) {
+      if (stan.widok.z <= 1 && e.deltaY > 0) return; // nic do oddalenia – niech przewija się strona
+      e.preventDefault();
+      var p = punktKlikniecia(e);
+      przybliz(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018)), p ? p.x : undefined, p ? p.y : undefined);
+    }, { passive: false });
+
+    svg.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      przeciaganie.wskazniki[e.pointerId] = { x: e.clientX, y: e.clientY };
+      przeciaganie.start = { x: e.clientX, y: e.clientY };
+      przeciaganie.ruch = 0;
+      przeciaganie.bylo = false;
+    });
+    svg.addEventListener("pointermove", function (e) {
+      var ws = przeciaganie.wskazniki;
+      var poprz = ws[e.pointerId];
+      if (!poprz) return;
+      var ids = Object.keys(ws);
+      var rect = svg.getBoundingClientRect();
+      var jednostki = (1040 / stan.widok.z) / (rect.width || 1040); // jednostki mapy na piksel
+      if (ids.length === 1) {
+        przeciaganie.ruch += Math.abs(e.clientX - poprz.x) + Math.abs(e.clientY - poprz.y);
+        if (stan.widok.z > 1 && przeciaganie.ruch > 6) {
+          if (!przeciaganie.bylo) { przeciaganie.bylo = true; try { svg.setPointerCapture(e.pointerId); } catch (x) { /* nic */ } }
+          ustawWidok(stan.widok.z, stan.widok.cx - (e.clientX - poprz.x) * jednostki, stan.widok.cy - (e.clientY - poprz.y) * jednostki);
+        }
+      } else if (ids.length === 2) {
+        // szczypanie dwoma palcami
+        var inny = ws[ids[0] == e.pointerId ? ids[1] : ids[0]];
+        var przed = Math.hypot(poprz.x - inny.x, poprz.y - inny.y);
+        var po = Math.hypot(e.clientX - inny.x, e.clientY - inny.y);
+        if (przed > 10) {
+          var srodek = punktKlikniecia({ clientX: (e.clientX + inny.x) / 2, clientY: (e.clientY + inny.y) / 2 });
+          przybliz(po / przed, srodek ? srodek.x : undefined, srodek ? srodek.y : undefined);
+        }
+        przeciaganie.bylo = true;
+      }
+      ws[e.pointerId] = { x: e.clientX, y: e.clientY };
+    });
+    function koniec(e) {
+      delete przeciaganie.wskazniki[e.pointerId];
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) svg.releasePointerCapture(e.pointerId);
+    }
+    svg.addEventListener("pointerup", koniec);
+    svg.addEventListener("pointercancel", koniec);
+    svg.addEventListener("dblclick", function (e) {
+      var p = punktKlikniecia(e);
+      if (p) przybliz(krokZoomu(1) / stan.widok.z, p.x, p.y);
+    });
+
+    var plus = document.getElementById("nn-zoom-plus");
+    var minus = document.getElementById("nn-zoom-minus");
+    var reset = document.getElementById("nn-zoom-reset");
+    if (plus) plus.addEventListener("click", function () { przybliz(krokZoomu(1) / stan.widok.z); });
+    if (minus) minus.addEventListener("click", function () { przybliz(krokZoomu(-1) / stan.widok.z); });
+    if (reset) reset.addEventListener("click", function () { ustawWidok(1, 0, 0); });
   }
 
   // --- Sterowanie: miejsce i czas ---
@@ -829,6 +990,7 @@
       przygotuj(d);
       zbudujSvg();
       rysuj();
+      ustawWidok(1, 0, 0);
     })
     .catch(function () {
       document.getElementById("nn-podtytul").textContent = "Nie udało się wczytać mapy gwiazd. Odśwież stronę.";

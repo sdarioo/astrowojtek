@@ -452,25 +452,56 @@ blockquote {
   height: 100%;
   filter: blur(3px);
 }
-#nn-svg { position: relative; display: block; width: 100%; height: 100%; cursor: pointer; }
+#nn-svg { position: relative; display: block; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#nn-svg.nn-przyblizona { touch-action: none; cursor: grab; }
+#nn-svg.nn-przyblizona:active { cursor: grabbing; }
+#nn-svg path, #nn-svg circle { vector-effect: non-scaling-stroke; }
+.nn-zoom {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nn-zoom-przycisk {
+  width: 38px;
+  height: 38px;
+  font: 700 1.3rem/1 var(--font-naglowki);
+  color: var(--tekst);
+  background: rgba(10, 16, 48, 0.85);
+  border: 1px solid var(--ramka);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.nn-zoom-przycisk:hover { border-color: var(--akcent); color: var(--akcent); }
+.nn-zoom-info {
+  position: absolute;
+  left: 8px;
+  bottom: 4px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--tekst-slaby);
+  pointer-events: none;
+}
 .nn-siatka circle { fill: none; stroke: #8fa3e0; stroke-width: 1; opacity: 0.18; }
 .nn-horyzont { fill: none; stroke: #9fb1e8; stroke-width: 2.5; opacity: 0.85; }
-.nn-kierunki text { fill: #fff; font: 700 30px var(--font-naglowki); }
+.nn-kierunki text { fill: #fff; font: 700 calc(30px * var(--skala, 1)) var(--font-naglowki); }
 .nn-linie path { fill: none; stroke: #c9a45c; stroke-width: 1.6; opacity: 0.75; stroke-linecap: round; }
 .nn-linie--wybrane path { stroke: var(--akcent); stroke-width: 3; opacity: 1; }
 .nn-nazwy-gwiazdozbiorow text {
   fill: #8ea0d6;
-  font: 600 13px var(--font-tekst);
+  font: 600 calc(13px * var(--skala, 1)) var(--font-tekst);
   letter-spacing: 0.08em;
   opacity: 0.9;
 }
 .nn-nazwa-gwiazdy,
 .nn-nazwa-ciala {
   fill: #fff;
-  font: 600 15px var(--font-tekst);
+  font: 600 calc(15px * var(--skala, 1)) var(--font-tekst);
   paint-order: stroke;
   stroke: #0a1030;
-  stroke-width: 3px;
+  stroke-width: calc(3px * var(--skala, 1));
 }
 .nn-nazwa-ciala { fill: #ffd98a; }
 .nn-planeta { stroke: #0a1030; stroke-width: 1; }
@@ -514,9 +545,10 @@ blockquote {
 @media (max-width: 600px) {
   .nn-mapa-ramka { padding: 12px 4px 4px; }
   .nn-tytul { font-size: 1.4rem; }
-  .nn-nazwy-gwiazdozbiorow text { font-size: 20px; }
-  .nn-nazwa-gwiazdy, .nn-nazwa-ciala { font-size: 24px; stroke-width: 4px; }
-  .nn-kierunki text { font-size: 40px; }
+  .nn-nazwy-gwiazdozbiorow text { font-size: calc(20px * var(--skala, 1)); }
+  .nn-nazwa-gwiazdy, .nn-nazwa-ciala { font-size: calc(24px * var(--skala, 1)); stroke-width: calc(4px * var(--skala, 1)); }
+  .nn-kierunki text { font-size: calc(40px * var(--skala, 1)); }
+  .nn-zoom-przycisk { width: 34px; height: 34px; }
   .nn-pole--przyciski .nn-przycisk { flex: 1 1 0; }
 }
 
