@@ -34,3 +34,7 @@ Najlepsze miejsca do obserwowania zorzy polarnej znajdują się w pobliżu koła
 ## Podsumowanie
 
 Zorza polarna to niezwykłe zjawisko przyrodnicze, które powstaje dzięki oddziaływaniu cząsteczek pochodzących ze Słońca z gazami znajdującymi się w ziemskiej atmosferze. Jej piękne, kolorowe światła od wieków zachwycają ludzi na całym świecie. Jest również dowodem na to, jak niezwykłe procesy zachodzą w kosmosie i atmosferze naszej planety.
+
+## Przeczytaj też
+
+- [Plamy na Słońcu. Skąd się biorą ciemne kropki na naszej gwieździe?]({% post_url 2026-12-02-plamy-na-sloncu %})

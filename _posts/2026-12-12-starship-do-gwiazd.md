@@ -43,3 +43,8 @@ Obliczenia pokazują, jak ogromne są odległości między gwiazdami. Przy zało
 Warto pamiętać, że Starship nie jest obecnie statkiem międzygwiezdnym. Przyjęta prędkość służy wyłącznie do porównawczych obliczeń i zakłada, że statek utrzymuje ją przez całą drogę.
 
 **Wniosek:** nawet podróż do najbliższych gwiazd jest poza zasięgiem obecnych możliwości załogowych lotów kosmicznych.
+
+## Przeczytaj też
+
+- [Starship znowu poleci! Start już 13 listopada]({% post_url 2026-11-11-starship-start-13-listopada %})
+- [Starship: historyczne złapanie Ship przez wieżę!]({% post_url 2026-11-16-starship-ship-catch %})

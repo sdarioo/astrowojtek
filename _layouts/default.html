@@ -4,6 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
+  {%- comment -%}
+    Obrazek przy udostępnianiu linku (Facebook, Messenger, WhatsApp, X).
+    Artykuł: jego okładka. Okładka SVG: kopia JPG o tej samej nazwie
+    (serwisy nie pokazują SVG). Brak okładki lub kopii: obrazek bloga.
+  {%- endcomment -%}
+  {%- assign obrazek_spolecznosciowy = "/assets/images/social.jpg" -%}
+  {%- assign obrazek_opis = site.title -%}
+  {%- if page.okladka -%}
+    {%- assign nazwa_artykulu = page.path | split: "/" | last | split: "." | first -%}
+    {%- assign plik_okladki = page.okladka -%}
+    {%- assign rozszerzenie = page.okladka | split: "." | last | downcase -%}
+    {%- if rozszerzenie == "svg" -%}
+      {%- assign plik_okladki = page.okladka | replace: ".svg", ".jpg" | replace: ".SVG", ".jpg" -%}
+    {%- endif -%}
+    {%- assign sciezka_okladki = "/assets/images/posts/" | append: nazwa_artykulu | append: "/" | append: plik_okladki -%}
+    {%- assign znaleziona = site.static_files | where: "path", sciezka_okladki | first -%}
+    {%- if znaleziona -%}
+      {%- assign obrazek_spolecznosciowy = sciezka_okladki -%}
+      {%- assign obrazek_opis = page.title -%}
+    {%- endif -%}
+  {%- endif %}
+  <meta property="og:image" content="{{ obrazek_spolecznosciowy | absolute_url }}">
+  <meta property="og:image:alt" content="{{ obrazek_opis | escape }}">
+  <meta name="twitter:image" content="{{ obrazek_spolecznosciowy | absolute_url }}">
   {% feed_meta %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">

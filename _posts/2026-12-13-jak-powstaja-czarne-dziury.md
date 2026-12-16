@@ -33,3 +33,9 @@ Czarne dziury powstają między innymi wtedy, gdy jądro bardzo masywnej gwiazdy
 ## Ciekawostka
 
 W centrum Drogi Mlecznej znajduje się supermasywna czarna dziura o nazwie **Sagittarius A\***. Jej masa jest około cztery miliony razy większa od masy Słońca.
+
+## Przeczytaj też
+
+- [Co to jest supernowa? Wielki wybuch gwiazdy]({% post_url 2026-12-16-supernowa %})
+- [Sagittarius A\*. Czarna dziura w centrum Drogi Mlecznej]({% post_url 2026-11-17-sagittarius-a-czarna-dziura %})
+- [Teleskop Webba odkrył ogromną czarną dziurę z młodego Wszechświata]({% post_url 2026-12-08-czarna-dziura-webb %})

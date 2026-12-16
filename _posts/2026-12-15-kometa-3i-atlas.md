@@ -50,3 +50,8 @@ Kometa 3I/ATLAS jest jednym z najbardziej interesujących obiektów badanych prz
 - [ESA – Europejska Agencja Kosmiczna](https://www.esa.int/)
 - [NASA – Kosmiczny Teleskop Jamesa Webba](https://science.nasa.gov/missions/webb/)
 - [Nature – publikacje naukowe](https://www.nature.com/)
+
+## Przeczytaj też
+
+- [Kometa Halleya – jedna z najsłynniejszych komet w historii]({% post_url 2026-12-05-kometa-halleya %})
+- [Pas Planetoid, Pas Kuipera i Obłok Oorta – trzy wielkie obszary Układu Słonecznego]({% post_url 2026-11-28-trzy-obszary-ukladu-slonecznego %})

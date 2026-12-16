@@ -25,3 +25,7 @@ Zmieniłoby się także życie zwierząt. Niektóre gatunki wykorzystują świat
 ## Podsumowanie
 
 Gdyby Ziemia nie miała Księżyca, nasza planeta wyglądałaby inaczej. Oceany miałyby słabsze pływy, noce byłyby ciemniejsze, a klimat mógłby być mniej stabilny w bardzo długiej skali czasu. Zmieniłoby się również życie wielu zwierząt. Księżyc może wydawać się tylko ozdobą nocnego nieba, ale w rzeczywistości ma duże znaczenie dla naszej planety. Nawet tak odległy obiekt kosmiczny ma wpływ na życie na Ziemi.
+
+## Przeczytaj też
+
+- [Fazy Księżyca]({% post_url 2026-11-14-fazy-ksiezyca %})

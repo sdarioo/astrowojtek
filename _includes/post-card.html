@@ -10,7 +10,7 @@
     <div class="karta-tresc">
       <h2>{{ p.title }}</h2>
       <p class="data">{% include data-pl.html data=p.date %}</p>
-      <p class="zajawka">{{ p.opis | default: p.excerpt | strip_html | truncatewords: 30 }}</p>
+      <p class="zajawka">{{ p.description | default: p.opis | default: p.excerpt | strip_html | truncatewords: 30 }}</p>
     </div>
   </a>
 </article>

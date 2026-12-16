@@ -45,7 +45,9 @@ okladka_podpis: "Podpis pod okładką, autor/licencja jeśli to zdjęcie z inter
 ---
 ```
 
-Opcjonalnie: `okladka_w_artykule: false` (okładka tylko na karcie na stronie głównej – gdy ten sam obrazek jest też w tekście), `opis:` (własna zapowiedź).
+Dodawaj też zawsze `description: "…"`: 1–2 zdania (do ok. 155 znaków) zachęcające do przeczytania, z najważniejszymi słowami, które ktoś wpisałby w Google (np. „supernowa”, „czarna dziura”). Pokazuje się w wynikach Google i jako zapowiedź na stronie głównej. Stare artykuły mogą mieć zamiast tego pole `opis:` – działa tak samo na stronie głównej, ale Google go nie widzi.
+
+Opcjonalnie: `okladka_w_artykule: false` (okładka tylko na karcie na stronie głównej – gdy ten sam obrazek jest też w tekście).
 
 Obrazek w środku tekstu:
 
@@ -70,6 +72,26 @@ Obrazek w środku tekstu:
   ```
 
 - Ilustracja zwykle jest okładką (`okladka: okladka.svg`), dzięki czemu widać ją też na stronie głównej.
+- **Okładka SVG wymaga kopii JPG** o tej samej nazwie (`okladka.svg` → `okladka.jpg`) w tym samym folderze. Facebook, Messenger i WhatsApp nie pokazują SVG; szablon sam bierze kopię JPG jako obrazek przy udostępnianiu linku (bez niej pokaże ogólny obrazek bloga). Zrób ją z podglądu PNG wyrenderowanego w pełnym rozmiarze `viewBox` (Pillow jest w Pythonie użytkownika, więc uruchom bez `-I`):
+
+  ```bash
+  python -c "import sys; from PIL import Image; Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'JPEG', quality=85, optimize=True, progressive=True)" "<scratchpad>/podglad.png" "assets/images/posts/<slug>/okladka.jpg"
+  ```
+
+## 4a. Linki do powiązanych artykułów
+
+Na samym końcu nowego artykułu (po `## Podsumowanie`, ciekawostce i źródłach) dodaj sekcję z 1–3 linkami do już opublikowanych artykułów na podobny temat. Pomaga to czytelnikom i Google.
+
+- Przejrzyj tytuły i śródtytuły w `_posts/` (np. `grep -E "^title:" _posts/*.md`) i wybierz tylko naprawdę powiązane tematy (te same obiekty, to samo zjawisko, ta sama misja lub teleskop, obserwacje tym samym sprzętem). Jeśli nic nie pasuje, pomiń sekcję.
+- Format (tytuł linku = tytuł artykułu, gwiazdkę zapisuj jako `\*`; `post_url` przyjmuje nazwę pliku bez `.md`, a Jekyll przerwie budowanie, jeśli takiego artykułu nie ma – sprawdź nazwę):
+
+  ```markdown
+  ## Przeczytaj też
+
+  - [Jak powstają czarne dziury?]({% post_url 2026-12-13-jak-powstaja-czarne-dziury %})
+  ```
+
+- **Dopisz też link powrotny** do nowego artykułu w sekcji `## Przeczytaj też` każdego wybranego starszego artykułu (jeśli nie ma tej sekcji, utwórz ją na końcu pliku). W jednym artykule trzymaj najwyżej 4 linki; gdy już są 4, nie dopisuj. To jedyna dozwolona zmiana w starszych artykułach.
 
 ## 5. Pytanie do quizu
 
@@ -93,11 +115,12 @@ Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **dok�
 ## 6. Sprawdzenie, commit i push
 
 - Lokalnie nie ma Jekylla ani PyYAML – nie da się zbudować strony. Sprawdź ręcznie: nagłówek `---`, czy każdy plik z `okladka`/`plik=` istnieje w folderze obrazków, wcięcia w `quiz.yml` takie jak w istniejących pytaniach.
-- Dodawaj do gita **tylko** swoje pliki (artykuł, folder obrazków, `_data/quiz.yml`). Nie dodawaj materiałów źródłowych (paczek `.zip`, folderów z materiałami) ani innych nieśledzonych plików.
+- Sprawdź też, czy każdy `post_url` wskazuje istniejący plik w `_posts/`.
+- Dodawaj do gita **tylko** swoje pliki (artykuł, folder obrazków, `_data/quiz.yml`, starsze artykuły, do których dopisano link powrotny). Nie dodawaj materiałów źródłowych (paczek `.zip`, folderów z materiałami) ani innych nieśledzonych plików.
 - Commit i push automatycznie, bez pytania:
 
   ```bash
-  git add _posts/<slug>.md assets/images/posts/<slug> _data/quiz.yml
+  git add _posts/<slug>.md assets/images/posts/<slug> _data/quiz.yml <starsze artykuły z linkiem powrotnym>
   git commit -m "Nowy artykuł: <slug>"
   git push
   ```
@@ -106,4 +129,4 @@ Jeśli artykuł zawiera ciekawostki astronomiczne (prawie zawsze), dopisz **dok�
 
 ## 7. Raport dla użytkownika
 
-Krótko po polsku: tytuł i ścieżki plików, czy tekst przerobiono (a jeśli tak, to dlaczego i co skrócono/uproszczono), ewentualne zauważone błędy merytoryczne, jaki obrazek użyto lub wygenerowano, treść nowego pytania quizu (z poprawną odpowiedzią), hash commita i informacja, że strona odświeży się za 1–2 minuty. Wspomnij, czego nie dało się sprawdzić.
+Krótko po polsku: tytuł i ścieżki plików, czy tekst przerobiono (a jeśli tak, to dlaczego i co skrócono/uproszczono), ewentualne zauważone błędy merytoryczne, jaki obrazek użyto lub wygenerowano, treść nowego pytania quizu (z poprawną odpowiedzią), do których artykułów dodano linki (w obie strony), hash commita i informacja, że strona odświeży się za 1–2 minuty. Wspomnij, czego nie dało się sprawdzić.

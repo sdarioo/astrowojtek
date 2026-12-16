@@ -35,3 +35,8 @@ Czarna materia jest niewidzialną i tajemniczą częścią Wszechświata. Chocia
 - [NASA – Dark Matter](https://science.nasa.gov/universe/dark-matter-dark-energy/)
 
 *Grafika tytułowa to wizualizacja. Ilustracje w tekście są schematycznymi grafikami edukacyjnymi, a nie fotografiami z teleskopu.*
+
+## Przeczytaj też
+
+- [Czy wszechświat się powiększa?]({% post_url 2026-11-26-czy-wszechswiat-sie-powieksza %})
+- [Teleskop kosmiczny Nancy Grace Roman – nowoczesne oko na Wszechświat]({% post_url 2026-12-14-teleskop-roman %})

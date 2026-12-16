@@ -31,3 +31,8 @@ Badanie komety pozwala naukowcom lepiej poznawać budowę komet, skład Układu 
 Kometa Halleya jest niezwykłym obiektem kosmicznym, który od tysięcy lat fascynuje ludzi. Jej regularne powroty, charakterystyczny warkocz i bogata historia sprawiają, że zajmuje szczególne miejsce w astronomii. Następna okazja do jej obserwacji pojawi się w 2061 roku.
 
 **Ciekawostka:** Kometa Halleya jest kometą krótkookresową, która może powracać w ciągu jednego ludzkiego życia.
+
+## Przeczytaj też
+
+- [Kometa 3I/ATLAS – niezwykły gość spoza naszego Układu Słonecznego]({% post_url 2026-12-15-kometa-3i-atlas %})
+- [Pas Planetoid, Pas Kuipera i Obłok Oorta – trzy wielkie obszary Układu Słonecznego]({% post_url 2026-11-28-trzy-obszary-ukladu-slonecznego %})

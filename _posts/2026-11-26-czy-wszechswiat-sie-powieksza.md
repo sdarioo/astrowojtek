@@ -25,3 +25,9 @@ Tego jeszcze nie wiemy. Naukowcy cały czas prowadzą badania i obserwacje, aby 
 ## Podsumowanie
 
 Wszechświat jest niezwykłym miejscem, które nieustannie się zmienia. Jego rozszerzanie się jest jednym z najważniejszych odkryć astronomii. Pokazuje nam, jak mało jeszcze wiemy o kosmosie i jak wiele tajemnic czeka na odkrycie.
+
+## Przeczytaj też
+
+- [Czarna materia w kosmosie!]({% post_url 2026-11-20-czarna-materia %})
+- [Galaktyka Andromedy – nasza kosmiczna sąsiadka]({% post_url 2026-11-29-galaktyka-andromedy %})
+- [Teleskop Webba odkrył ogromną czarną dziurę z młodego Wszechświata]({% post_url 2026-12-08-czarna-dziura-webb %})

@@ -34,3 +34,9 @@ Przez miliony lub miliardy lat takie obiekty mogą urosnąć do ogromnych rozmia
 ## Podsumowanie
 
 W centrum Drogi Mlecznej znajduje się supermasywna czarna dziura Sagittarius A\*. Jest około 4 miliony razy masywniejsza od Słońca, ale znajduje się tak daleko, że nie musimy się jej obawiać. To jeden z najbardziej fascynujących obiektów w naszej galaktyce!
+
+## Przeczytaj też
+
+- [Jak powstają czarne dziury?]({% post_url 2026-12-13-jak-powstaja-czarne-dziury %})
+- [Teleskop Webba odkrył ogromną czarną dziurę z młodego Wszechświata]({% post_url 2026-12-08-czarna-dziura-webb %})
+- [Co to jest supernowa? Wielki wybuch gwiazdy]({% post_url 2026-12-16-supernowa %})

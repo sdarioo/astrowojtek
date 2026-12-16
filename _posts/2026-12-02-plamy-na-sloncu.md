@@ -48,3 +48,7 @@ Plamy obserwowano już w starożytnych Chinach, w V wieku p.n.e. W Europie dokł
 ## Podsumowanie
 
 Plamy słoneczne to naturalny wskaźnik aktywności naszej gwiazdy. Obserwując je, lepiej rozumiemy nie tylko Słońce, ale i pogodę kosmiczną, która wpływa na życie na Ziemi.
+
+## Przeczytaj też
+
+- [Zorza polarna – niezwykły spektakl świateł na niebie]({% post_url 2026-12-09-zorza-polarna %})

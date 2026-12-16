@@ -70,3 +70,9 @@ Chciałbym zobaczyć między innymi:
 Bardzo lubię obserwować niebo i poznawać kolejne obiekty kosmiczne. Zimą będzie mnóstwo okazji do odkrywania nowych gwiazdozbiorów.
 
 Mam nadzieję, że trafi się kilka bezchmurnych nocy i uda mi się zobaczyć jak najwięcej przez moją lornetkę oraz teleskop!
+
+## Przeczytaj też
+
+- [Orion wraca na nocne niebo! Co warto zobaczyć?]({% post_url 2026-11-19-orion %})
+- [Plejady w gwiazdozbiorze Byka]({% post_url 2026-11-23-plejady-w-gwiazdozbiorze-byka %})
+- [Geminidy 2026 – grudniowy spektakl meteorów w gwiazdozbiorze Bliźniąt]({% post_url 2026-12-11-geminidy-2026 %})

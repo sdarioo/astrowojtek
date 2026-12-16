@@ -37,3 +37,9 @@ Można więc powiedzieć, że supernowe pomagają wzbogacać Wszechświat w skł
 Jedną z najbardziej znanych pozostałości po supernowej jest **Mgławica Kraba**. Znajduje się w gwiazdozbiorze Byka i jest pozostałością po wybuchu gwiazdy zaobserwowanym przez astronomów w 1054 roku.
 
 Supernowe pokazują nam, że nawet koniec życia gwiazdy może być początkiem czegoś nowego!
+
+## Przeczytaj też
+
+- [Jak powstają czarne dziury?]({% post_url 2026-12-13-jak-powstaja-czarne-dziury %})
+- [Plejady w gwiazdozbiorze Byka]({% post_url 2026-11-23-plejady-w-gwiazdozbiorze-byka %})
+- [Sagittarius A\*. Czarna dziura w centrum Drogi Mlecznej]({% post_url 2026-11-17-sagittarius-a-czarna-dziura %})

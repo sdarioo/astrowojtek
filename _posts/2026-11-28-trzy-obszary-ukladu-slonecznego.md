@@ -50,3 +50,9 @@ Planety X nikt jeszcze nie znalazł i nie wiadomo, gdzie dokładnie jest. Jeśli
 ## Podsumowanie
 
 Wszystkie trzy obszary to resztki z czasów, gdy około 4,6 miliarda lat temu powstawał Układ Słoneczny. Badając planetoidy i komety, naukowcy dowiadują się, jak wyglądał nasz kosmiczny dom na samym początku. A gdzieś daleko może wciąż czekać na odkrycie tajemnicza Planeta X.
+
+## Przeczytaj też
+
+- [Planety karłowate, czyli małe światy Układu Słonecznego]({% post_url 2026-11-13-planety-karlowate %})
+- [Kometa Halleya – jedna z najsłynniejszych komet w historii]({% post_url 2026-12-05-kometa-halleya %})
+- [Kometa 3I/ATLAS – niezwykły gość spoza naszego Układu Słonecznego]({% post_url 2026-12-15-kometa-3i-atlas %})

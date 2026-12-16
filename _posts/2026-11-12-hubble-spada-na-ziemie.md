@@ -35,3 +35,8 @@ Szkoda, że kiedyś zakończy swoją misję, ale na szczęście mamy jeszcze cza
 [2] [NASA: analiza możliwości serwisowania Hubble'a](https://science.nasa.gov/missions/hubble/nasa-explores-potential-commercial-servicing-for-hubble-telescope/)
 
 [3] [NASA Technical Reports Server: analiza wejścia Hubble'a w atmosferę](https://ntrs.nasa.gov/citations/20250010561)
+
+## Przeczytaj też
+
+- [Teleskop kosmiczny Nancy Grace Roman – nowoczesne oko na Wszechświat]({% post_url 2026-12-14-teleskop-roman %})
+- [Teleskop Webba odkrył ogromną czarną dziurę z młodego Wszechświata]({% post_url 2026-12-08-czarna-dziura-webb %})

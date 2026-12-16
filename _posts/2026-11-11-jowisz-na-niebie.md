@@ -42,3 +42,9 @@ Przy dobrych warunkach powinienem zobaczyć jasną tarczę Jowisza i dwa główn
 Bardzo się cieszę na tę obserwację. Do tej pory przez teleskop widziałem tylko Saturna i Urana, więc zobaczenie Jowisza będzie dla mnie kolejnym wielkim astronomicznym przeżyciem.
 
 Mam nadzieję, że niebo będzie bezchmurne i już niedługo będę mógł opisać swoją pierwszą obserwację tej planety!
+
+## Przeczytaj też
+
+- [Mars coraz bliżej! Zbliża się świetny czas na obserwacje]({% post_url 2026-12-07-mars-obserwacje %})
+- [Sky-Watcher Startravel 120/600 kontra MAK 127 oraz Dobson 6 kontra Dobson 8]({% post_url 2026-11-12-startravel-mak-dobson %})
+- [Nowość na blogu: Układ Słoneczny na żywo!]({% post_url 2026-11-22-uklad-sloneczny-na-zywo %})

@@ -2,7 +2,7 @@
 title: "Sky-Watcher Startravel 120/600 kontra MAK 127 oraz Dobson 6 kontra Dobson 8"
 okladka: startravel.jpg
 okladka_w_artykule: false
-opis: "Cztery popularne teleskopy Sky-Watcher w prostym porównaniu: cena, ogniskowa, światłosiła i do czego się nadają."
+description: "Cztery popularne teleskopy Sky-Watcher w prostym porównaniu: cena, ogniskowa, światłosiła i do czego się nadają."
 ---
 
 Wybór pierwszego teleskopu bywa trudny. Porównuję cztery popularne modele Sky-Watcher: dwa małe i lekkie (Startravel 120/600 i MAK 127) oraz dwa duże Dobsony (6 i 8 cali).
@@ -83,3 +83,9 @@ Oba mają tę samą ogniskową 1200 mm, więc z tym samym okularem dają takie s
 - Najwięcej zobaczysz za najmniejsze pieniądze: Dobson. Jeśli masz na niego miejsce i siłę, żeby go nosić, wybierz ósemkę.
 
 *Ceny są orientacyjne, na podstawie ofert polskich sklepów. Przed zakupem sprawdź aktualne.*
+
+## Przeczytaj też
+
+- [Jowisz coraz bliżej! Kiedy zobaczę go przez teleskop?]({% post_url 2026-11-11-jowisz-na-niebie %})
+- [Mars coraz bliżej! Zbliża się świetny czas na obserwacje]({% post_url 2026-12-07-mars-obserwacje %})
+- [Orion wraca na nocne niebo! Co warto zobaczyć?]({% post_url 2026-11-19-orion %})

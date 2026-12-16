@@ -67,3 +67,9 @@ Jej przyszłość jest związana z Drogą Mleczną, z którą może połączyć 
 ## Ciekawostka
 
 Kiedy patrzymy na Galaktykę Andromedy, tak naprawdę oglądamy jej przeszłość! Światło potrzebowało około 2,5 miliona lat, aby dotrzeć z niej do naszych oczu.
+
+## Przeczytaj też
+
+- [Wielki i Mały Obłok Magellana. Dwie galaktyki blisko Drogi Mlecznej]({% post_url 2026-11-30-obloki-magellana %})
+- [Czy wszechświat się powiększa?]({% post_url 2026-11-26-czy-wszechswiat-sie-powieksza %})
+- [Sagittarius A\*. Czarna dziura w centrum Drogi Mlecznej]({% post_url 2026-11-17-sagittarius-a-czarna-dziura %})

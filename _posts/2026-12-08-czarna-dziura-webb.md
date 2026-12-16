@@ -39,3 +39,9 @@ Ważną wskazówką jest skład gazu. Astronomowie znaleźli w nim prawie tylko 
 ## Podsumowanie
 
 Teleskop Webba pokazał, że w młodym Wszechświecie istniały czarne dziury o zupełnie innych proporcjach niż dziś. Astronomowie chcą teraz zbadać podobne galaktyki i sprawdzić, czy Abell2744-QSO1 jest wyjątkiem, czy takich olbrzymów było więcej. Kosmos wciąż ma przed nami wiele tajemnic!
+
+## Przeczytaj też
+
+- [Sagittarius A\*. Czarna dziura w centrum Drogi Mlecznej]({% post_url 2026-11-17-sagittarius-a-czarna-dziura %})
+- [Jak powstają czarne dziury?]({% post_url 2026-12-13-jak-powstaja-czarne-dziury %})
+- [Teleskop kosmiczny Nancy Grace Roman – nowoczesne oko na Wszechświat]({% post_url 2026-12-14-teleskop-roman %})

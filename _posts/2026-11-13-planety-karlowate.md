@@ -82,3 +82,8 @@ To nie jest kolejność ustawienia obiektów w jednej linii. Ich orbity są wyd�
 ## Podsumowanie
 
 Planety karłowate i podobne do nich odległe obiekty pokazują, jak różnorodny jest Układ Słoneczny. Niektóre znajdują się stosunkowo blisko Ziemi, a inne krążą tak daleko od Słońca, że jeden obieg zajmuje im tysiące lat. Astronomowie wciąż je badają i być może w przyszłości poznamy kolejne obiekty tego typu.
+
+## Przeczytaj też
+
+- [Pas Planetoid, Pas Kuipera i Obłok Oorta – trzy wielkie obszary Układu Słonecznego]({% post_url 2026-11-28-trzy-obszary-ukladu-slonecznego %})
+- [Nowość na blogu: Układ Słoneczny na żywo!]({% post_url 2026-11-22-uklad-sloneczny-na-zywo %})

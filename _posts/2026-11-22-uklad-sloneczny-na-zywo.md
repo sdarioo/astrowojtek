@@ -29,3 +29,9 @@ Po kliknięciu planety w **prawym panelu** pokażą się informacje o niej, na p
 Na pomarańczowo są zaznaczone dane obliczane na żywo, na przykład to, jak daleko planeta jest teraz od Ziemi. Na końcu jest też ciekawostka o każdej planecie.
 
 Zajrzyj na stronę [Układ Słoneczny]({{ '/uklad-sloneczny/' | relative_url }}) i sprawdź, gdzie dziś wieczorem jest Twoja ulubiona planeta!
+
+## Przeczytaj też
+
+- [Jowisz coraz bliżej! Kiedy zobaczę go przez teleskop?]({% post_url 2026-11-11-jowisz-na-niebie %})
+- [Mars coraz bliżej! Zbliża się świetny czas na obserwacje]({% post_url 2026-12-07-mars-obserwacje %})
+- [Planety karłowate, czyli małe światy Układu Słonecznego]({% post_url 2026-11-13-planety-karlowate %})

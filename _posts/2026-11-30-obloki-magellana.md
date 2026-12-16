@@ -40,3 +40,8 @@ Najlepsze warunki do obserwacji są na południowej półkuli Ziemi. W ciemnym m
 Wielki i Mały Obłok Magellana pokazują, że nasza galaktyka nie jest sama. W jej kosmicznym sąsiedztwie znajdują się mniejsze galaktyki, w których cały czas powstają nowe gwiazdy i zachodzą ciekawe zjawiska.
 
 To niesamowite, że możemy poznawać tak odległe miejsca dzięki teleskopom i pracy astronomów!
+
+## Przeczytaj też
+
+- [Galaktyka Andromedy – nasza kosmiczna sąsiadka]({% post_url 2026-11-29-galaktyka-andromedy %})
+- [Sagittarius A\*. Czarna dziura w centrum Drogi Mlecznej]({% post_url 2026-11-17-sagittarius-a-czarna-dziura %})

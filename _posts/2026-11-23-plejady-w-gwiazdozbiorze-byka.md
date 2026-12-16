@@ -44,3 +44,9 @@ Warto wybrać miejsce z dala od miejskich świateł i poczekać na bezchmurną n
 Plejady to doskonały cel dla początkujących astronomów. Są łatwe do odnalezienia, pięknie wyglądają przez lornetkę i teleskop, a ich niebieskie gwiazdy robią duże wrażenie.
 
 Jeśli dopiero zaczynasz swoją przygodę z astronomią, koniecznie spróbuj je odnaleźć na nocnym niebie!
+
+## Przeczytaj też
+
+- [Zimowe niebo pełne gwiazd! Jakie gwiazdozbiory zobaczymy?]({% post_url 2026-11-11-zimowe-gwiazdozbiory %})
+- [Orion wraca na nocne niebo! Co warto zobaczyć?]({% post_url 2026-11-19-orion %})
+- [Co to jest supernowa? Wielki wybuch gwiazdy]({% post_url 2026-12-16-supernowa %})

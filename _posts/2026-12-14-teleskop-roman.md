@@ -53,3 +53,9 @@ Misja teleskopu Roman została zaplanowana na co najmniej pięć lat. W tym czas
 - [NASA – Nancy Grace Roman Space Telescope](https://science.nasa.gov/mission/roman-space-telescope/)
 - [NASA – informacja o starcie misji](https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/)
 - [NASA – aktywacja głównego instrumentu](https://science.nasa.gov/blogs/roman/2026/09/15/nasa-activates-romans-primary-instrument-checks-out-coronagraph/)
+
+## Przeczytaj też
+
+- [Teleskop Hubble'a powoli spada na Ziemię!]({% post_url 2026-11-12-hubble-spada-na-ziemie %})
+- [Teleskop Webba odkrył ogromną czarną dziurę z młodego Wszechświata]({% post_url 2026-12-08-czarna-dziura-webb %})
+- [Czarna materia w kosmosie!]({% post_url 2026-11-20-czarna-materia %})

@@ -3,7 +3,7 @@ title: "Starship: historyczne złapanie Ship przez wieżę!"
 okladka: ship-zlapany-przez-wieze.png
 okladka_podpis: "Ship złapany przez wieżę. Źródło: SpaceX."
 okladka_w_artykule: false
-opis: "Krótko o próbie złapania górnego stopnia Starshipa i powrocie boostera."
+description: "Krótko o próbie złapania górnego stopnia Starshipa i powrocie boostera."
 ---
 
 14 listopada 2026 roku SpaceX dokonało czegoś, czego wcześniej nie udało się zrobić: górna część rakiety Starship, nazywana Ship, wróciła z lotu kosmicznego i została złapana przez mechaniczne ramiona wieży startowej. Był to ważny moment w rozwoju rakiet wielokrotnego użytku.
@@ -37,3 +37,8 @@ Nie podano oficjalnej, dokładnej wartości procentowej. Przed próbą Elon Musk
 ## Podsumowanie
 
 Lot Starship Flight 15 był wielkim krokiem dla SpaceX. Ship został złapany przez wieżę po powrocie z orbity, ale Boostera nie udało się odzyskać. To kolejny etap prac nad rakietą, której obie części mają być w przyszłości wielokrotnego użytku.
+
+## Przeczytaj też
+
+- [Starship znowu poleci! Start już 13 listopada]({% post_url 2026-11-11-starship-start-13-listopada %})
+- [Podróż statkiem Starship do najbliższych i znanych gwiazd]({% post_url 2026-12-12-starship-do-gwiazd %})
