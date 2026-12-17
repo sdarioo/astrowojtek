@@ -485,8 +485,8 @@ blockquote {
 .nn-siatka circle { fill: none; stroke: #8fa3e0; stroke-width: 1; opacity: 0.18; }
 .nn-horyzont { fill: none; stroke: #9fb1e8; stroke-width: 2.5; opacity: 0.85; }
 .nn-kierunki text { fill: #fff; font: 700 calc(30px * var(--skala, 1)) var(--font-naglowki); }
-.nn-linie path { fill: none; stroke: #c9a45c; stroke-width: 1.6; opacity: 0.75; stroke-linecap: round; }
-.nn-linie--wybrane path { stroke: var(--akcent); stroke-width: 3; opacity: 1; }
+.nn-linie path { fill: none; stroke: #6f9fc8; stroke-width: 1.4; opacity: 0.8; stroke-linecap: round; }
+.nn-linie--wybrane path { stroke: #a8d8ff; stroke-width: 2.6; opacity: 1; }
 .nn-nazwy-gwiazdozbiorow text {
   fill: #8ea0d6;
   font: 600 calc(13px * var(--skala, 1)) var(--font-tekst);

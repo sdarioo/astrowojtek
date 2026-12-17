@@ -13,6 +13,7 @@
   var ST = Math.PI / 180;
   var R0 = 470;          // promień horyzontu na mapie (jednostki SVG)
   var MAKS_MAG = 5.5;    // najsłabsze rysowane gwiazdy (przy największym przybliżeniu)
+  var PRZERWA_LINII = 3;  // odstęp (w jednostkach mapy) między końcem linii gwiazdozbioru a gwiazdą
   var MAKS_ZOOM = 3;
   // Progi jasności: przy pełnym widoku tylko gwiazdy tworzące linie gwiazdozbiorów
   // i jaśniejsze od 3,5 mag; co każde +50% przybliżenia dochodzą słabsze gwiazdy.
@@ -212,8 +213,13 @@
     });
 
     warstwy.niebo = el("g", { "clip-path": "url(#nn-przytnij)" }, svg);
-    warstwy.linie = el("g", { "class": "nn-linie" }, warstwy.niebo);
-    warstwy.wybraneLinie = el("g", { "class": "nn-linie nn-linie--wybrane" }, warstwy.niebo);
+    // Maska: wokół gwiazd z linii wycinamy kółka, żeby linie nie dochodziły do samych gwiazd
+    var maska = el("mask", { id: "nn-maska-linii", maskUnits: "userSpaceOnUse", x: -R0 - 50, y: -R0 - 50, width: 2 * R0 + 100, height: 2 * R0 + 100 }, defs);
+    el("rect", { x: -R0 - 50, y: -R0 - 50, width: 2 * R0 + 100, height: 2 * R0 + 100, fill: "#fff" }, maska);
+    warstwy.maskaLinii = el("g", { fill: "#000" }, maska);
+    var grupaLinii = el("g", { mask: "url(#nn-maska-linii)" }, warstwy.niebo);
+    warstwy.linie = el("g", { "class": "nn-linie" }, grupaLinii);
+    warstwy.wybraneLinie = el("g", { "class": "nn-linie nn-linie--wybrane" }, grupaLinii);
     warstwy.nazwyGw = el("g", { "class": "nn-nazwy-gwiazdozbiorow" }, warstwy.niebo);
     warstwy.gwiazdy = el("g", { "class": "nn-gwiazdy" }, warstwy.niebo);
     warstwy.nazwy = el("g", { "class": "nn-nazwy" }, warstwy.niebo);
@@ -232,6 +238,7 @@
     gwiazdy.forEach(function (g) {
       g.el = el("circle", { r: promienGwiazdy(g.mag).toFixed(2), fill: kolorGwiazdy(g.bv) }, warstwy.gwiazdy);
       if (g.mag > 4.5) g.el.setAttribute("opacity", "0.7");
+      if (g.wLinii) g.przerwa = el("circle", { r: 0 }, warstwy.maskaLinii);
     });
 
     svg.addEventListener("click", klikniecie);
@@ -352,6 +359,10 @@
       g.x = p.x; g.y = p.y;
       g.el.setAttribute("cx", p.x.toFixed(1));
       g.el.setAttribute("cy", p.y.toFixed(1));
+      if (g.przerwa) {
+        g.przerwa.setAttribute("cx", p.x.toFixed(1));
+        g.przerwa.setAttribute("cy", p.y.toFixed(1));
+      }
     });
     pokazGwiazdy();
 
@@ -753,6 +764,8 @@
       var widac = g.x !== null && g.x !== undefined && widocznaGwiazda(g);
       g.el.setAttribute("visibility", widac ? "visible" : "hidden");
       if (widac) g.el.setAttribute("r", (promienGwiazdy(g.mag) * k).toFixed(2));
+      // przerwa w linii: promień gwiazdy plus odstęp
+      if (g.przerwa) g.przerwa.setAttribute("r", widac ? ((promienGwiazdy(g.mag) + PRZERWA_LINII) * k).toFixed(2) : 0);
     });
   }
 
