@@ -1,0 +1,58 @@
+---
+title: Fazy Księżyca
+permalink: /symulacje/fazy-ksiezyca/
+description: Symulacja 3D – przesuwaj Księżyc wokół Ziemi i zobacz, skąd biorą się nów, kwadry i pełnia.
+pelna_szerokosc: true
+---
+<div class="sym">
+  <p class="gra-powrot"><a href="{{ '/symulacje/' | relative_url }}">← Wszystkie symulacje</a></p>
+  <p class="gra-wstep">
+    Słońce zawsze oświetla połowę Księżyca. To, ile z tej jasnej połowy widzimy z Ziemi, zależy od tego,
+    gdzie Księżyc jest na swojej orbicie. Przesuń <strong>suwak</strong> albo kliknij <strong>Start</strong>
+    i obserwuj okienko <strong>„Widok z Ziemi”</strong>.
+  </p>
+
+  <div class="sym-uklad">
+    <div class="sym-ekran">
+      <canvas class="sym-canvas" id="sym-canvas" tabindex="0"
+        data-ziemia="{{ '/assets/images/symulacje/tekstury/ziemia.jpg' | relative_url }}"
+        data-ksiezyc="{{ '/assets/images/symulacje/tekstury/ksiezyc.jpg' | relative_url }}"
+        aria-label="Scena 3D: Słońce, Ziemia i Księżyc – przeciągnij, aby obracać"></canvas>
+      <div class="sym-okienko" id="sym-okienko" aria-hidden="true"><span>Widok z Ziemi</span></div>
+      <p class="sym-podpowiedz">Przeciągnij, aby obracać · kółko myszy lub dwa palce: przybliż / oddal · strzałki: obrót</p>
+      <noscript><p class="gra-noscript">Symulacja wymaga włączonego JavaScriptu.</p></noscript>
+    </div>
+
+    <aside class="sym-panel">
+      <section class="sym-sekcja">
+        <h2>Faza Księżyca</h2>
+        <p class="sym-faza" id="sym-faza" aria-live="polite">Nów</p>
+        <p class="sym-opis" id="sym-faza-opis"></p>
+      </section>
+
+      <section class="sym-sekcja">
+        <h2>Ruch Księżyca</h2>
+        <div class="sym-przyciski">
+          <button type="button" class="gra-przycisk" id="sym-start" aria-pressed="false">▶ Start</button>
+        </div>
+        <label class="sym-etykieta" for="sym-kat">Położenie Księżyca na orbicie</label>
+        <input class="sym-suwak" id="sym-kat" type="range" min="0" max="3600" value="0">
+        <div class="sym-przyciski sym-skroty">
+          <button type="button" class="sym-przycisk" data-kat="0">Nów</button>
+          <button type="button" class="sym-przycisk" data-kat="90">I kwadra</button>
+          <button type="button" class="sym-przycisk" data-kat="180">Pełnia</button>
+          <button type="button" class="sym-przycisk" data-kat="270">III kwadra</button>
+        </div>
+      </section>
+
+      <p class="sym-uwaga">
+        Rozmiary i odległości nie są w skali – naprawdę Słońce jest 400 razy dalej niż Księżyc,
+        a Księżyc okrąża Ziemię w odległości około 30 średnic Ziemi. Orbita Księżyca jest też lekko
+        nachylona (o 5°), dlatego zaćmienia nie zdarzają się co miesiąc.
+      </p>
+    </aside>
+  </div>
+</div>
+
+<script type="importmap">{ "imports": { "three": "{{ '/assets/js/lib/three.module.min.js' | relative_url }}" } }</script>
+<script type="module" src="{{ '/assets/js/symulacja-fazy-ksiezyca.js' | relative_url }}"></script>

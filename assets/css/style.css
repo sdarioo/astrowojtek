@@ -746,6 +746,41 @@ blockquote {
 .sym-przycisk:hover { border-color: var(--akcent); color: var(--akcent); }
 .sym-suwak { width: 100%; accent-color: var(--akcent); }
 .sym-uwaga { margin: 0; font-size: 0.8rem; color: var(--tekst-slaby); }
+/* Fazy Księżyca: okienko „Widok z Ziemi” (rysowane przez WebGL pod tą ramką) i podpisy obiektów */
+.sym-okienko {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: min(30%, 220px);
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--ramka);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #000, 0 6px 20px -8px #000;
+  pointer-events: none;
+}
+.sym-okienko span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--tekst-slaby);
+  text-shadow: 0 1px 4px #000;
+}
+.sym-podpis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.78rem;
+  color: var(--tekst);
+  text-shadow: 0 1px 4px #000;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.strona .sym-faza { margin: 0; font: 700 1.35rem var(--font-naglowki); color: var(--tytul); }
+.sym-skroty { margin-top: 10px; }
 @media (max-width: 900px) {
   .sym-uklad { grid-template-columns: minmax(0, 1fr); }
 }

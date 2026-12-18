@@ -5,3 +5,8 @@
   okladka: /assets/images/symulacje/starship-do-gwiazd.svg
   opis: "Wybierz gwiazdę i wyślij Starshipa w drogę. Obracaj mapę 3D i sprawdź, ile lat trwałaby podróż przy prędkości 27 000 km/h."
   znacznik: "Nowa"
+- tytul: "Fazy Księżyca"
+  adres: /symulacje/fazy-ksiezyca/
+  okladka: /assets/images/symulacje/fazy-ksiezyca.svg
+  opis: "Przesuwaj Księżyc wokół Ziemi i zobacz, skąd biorą się nów, kwadry i pełnia. Prawdziwe tekstury Ziemi i Księżyca od NASA."
+  znacznik: "Nowa"
