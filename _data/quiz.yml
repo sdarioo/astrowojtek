@@ -514,3 +514,10 @@
   odpowiedzi: ["Różne pierwiastki", "Gotowe planety", "Światło, które zamienia się w skały"]
   wyjasnienie: "Podczas wybuchu supernowej w kosmos trafiają różne pierwiastki. Część z nich może potem stać się składnikiem nowych gwiazd, planet i organizmów."
   link: /2026/12/supernowa/
+
+# ---------- Voyager 1 ----------
+
+- pytanie: "Ile czasu potrzebuje sygnał radiowy z Ziemi, żeby dotrzeć do sondy Voyager 1?"
+  odpowiedzi: ["Około 24 godzin", "Około 8 minut", "Około 1 sekundy"]
+  wyjasnienie: "W listopadzie 2026 roku Voyager 1 znalazł się jeden dzień świetlny od Ziemi – około 25,9 miliarda km. Na odpowiedź sondy trzeba czekać kolejną dobę!"
+  link: /2026/12/voyager-1/

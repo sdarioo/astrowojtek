@@ -55,3 +55,4 @@ Kometa 3I/ATLAS jest jednym z najbardziej interesujących obiektów badanych prz
 
 - [Kometa Halleya – jedna z najsłynniejszych komet w historii]({% post_url 2026-12-05-kometa-halleya %})
 - [Pas Planetoid, Pas Kuipera i Obłok Oorta – trzy wielkie obszary Układu Słonecznego]({% post_url 2026-11-28-trzy-obszary-ukladu-slonecznego %})
+- [Voyager 1. Sonda, która dotarła najdalej]({% post_url 2026-12-18-voyager-1 %})

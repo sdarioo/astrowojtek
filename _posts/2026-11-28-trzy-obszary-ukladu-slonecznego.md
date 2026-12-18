@@ -56,3 +56,4 @@ Wszystkie trzy obszary to resztki z czasów, gdy około 4,6 miliarda lat temu po
 - [Planety karłowate, czyli małe światy Układu Słonecznego]({% post_url 2026-11-13-planety-karlowate %})
 - [Kometa Halleya – jedna z najsłynniejszych komet w historii]({% post_url 2026-12-05-kometa-halleya %})
 - [Kometa 3I/ATLAS – niezwykły gość spoza naszego Układu Słonecznego]({% post_url 2026-12-15-kometa-3i-atlas %})
+- [Voyager 1. Sonda, która dotarła najdalej]({% post_url 2026-12-18-voyager-1 %})
