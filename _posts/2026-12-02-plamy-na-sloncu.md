@@ -52,3 +52,4 @@ Plamy słoneczne to naturalny wskaźnik aktywności naszej gwiazdy. Obserwując 
 ## Przeczytaj też
 
 - [Zorza polarna – niezwykły spektakl świateł na niebie]({% post_url 2026-12-09-zorza-polarna %})
+- [Co stanie się, kiedy Słońce wybuchnie?]({% post_url 2026-12-19-co-stanie-sie-ze-sloncem %})
