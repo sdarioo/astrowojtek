@@ -1,7 +1,7 @@
 ---
 title: "Co stanie się, kiedy Słońce wybuchnie?"
 description: "Czy Słońce wybuchnie jako supernowa? Nie! Zmieni się w czerwonego olbrzyma, odrzuci mgławicę planetarną i zostanie białym karłem."
-okladka: przyszlosc-slonca.png
+okladka: okladka.svg
 okladka_podpis: "Przyszłe etapy życia Słońca: dzisiaj, czerwony olbrzym, mgławica planetarna i biały karzeł (schemat – nie w skali)"
 ---
 
