@@ -2206,7 +2206,7 @@
       } else if (ship.fuel < 15 && blink) {
         txt(W / 2, 110, 'MAŁO PALIWA', 22, '#ff9b6b', 'center', '700');
       }
-      if (introT > 0) {
+      if (introT > 0 && started && focused) {   // nie pod ekranem startowym / pauzą
         ctx.globalAlpha = clamp(introT, 0, 1);
         txt(W / 2, 138, 'ETAP ' + (levelIdx + 1) + '/' + LEVELS.length + ' – ' + LV.name, 28, '#f3b54a', 'center', '800');
         txt(W / 2, 172, LV.intro[0], 17, '#fff', 'center', '600');
@@ -2316,13 +2316,10 @@
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillRect(0, 0, W, H);
     if (!started) {
-      txt(W / 2, H / 2 - 120, 'ETAP ' + (levelIdx + 1) + '/' + LEVELS.length + ': ' + LV.name, 22, '#f6d28f', 'center', '700');
-      txt(W / 2, H / 2 - 70, 'STARSHIP – MECHAZILLA', 50, '#e8eef8', 'center', '800');
-      txt(W / 2, H / 2 - 18, 'KLIKNIJ, ABY ZAGRAĆ', 26, '#f3b54a', 'center', '700');
-      txt(W / 2, H / 2 + 28, '↑ / W – więcej ciągu      ↓ / S – mniej ciągu      ← → / A D – silniczki boczne', 17, '#cfd9ff', 'center', '500');
-      txt(W / 2, H / 2 + 58, 'Zejdź powoli między ramiona wieży: bolce rakiety (żółte kropki) muszą trafić w żółty znacznik.', 16, '#cfd9ff', 'center', '500');
-      txt(W / 2, H / 2 + 86, 'Trzy etapy: Ziemia → Księżyc → Mars. Kolejny odblokujesz, gdy złapiesz rakietę.', 16, '#cfd9ff', 'center', '500');
-      txt(W / 2, H / 2 + 114, 'Na telefonie: przyciski w rogach ekranu.', 16, '#cfd9ff', 'center', '500');
+      // instrukcja jest pod ekranem gry – tu tylko etap, tytuł i zachęta
+      txt(W / 2, H / 2 - 110, 'ETAP ' + (levelIdx + 1) + '/' + LEVELS.length + ': ' + LV.name, 22, '#f6d28f', 'center', '700');
+      txt(W / 2, H / 2 - 60, 'STARSHIP – MECHAZILLA', 50, '#e8eef8', 'center', '800');
+      txt(W / 2, H / 2 - 4, 'KLIKNIJ, ABY ZAGRAĆ', 26, '#f3b54a', 'center', '700');
     } else {
       txt(W / 2, H / 2 - 10, 'PAUZA', 46, '#f3c35a', 'center', '800');
       txt(W / 2, H / 2 + 35, 'KLIKNIJ, ABY GRAĆ DALEJ', 22, '#fff', 'center', '600');
