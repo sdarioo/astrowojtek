@@ -8,7 +8,12 @@
    - ↑ / W  – więcej ciągu silników Raptor
    - ↓ / S  – mniej ciągu
    - ← → / A D – silniczki boczne (RCS), pchają rakietę w bok
-   - Enter – nowa próba
+   - Enter – nowa próba (po udanym złapaniu: następny etap)
+   - R – powtórz etap, 1 / 2 / 3 – wybór odblokowanego etapu
+
+   Etapy: Ziemia -> Księżyc -> Mars. Każdy ma własną
+   grawitację, wiatr (albo jego brak) i tło. Kolejny etap
+   odblokowuje się po złapaniu rakiety na poprzednim.
 
    Cała grafika jest rysowana kodem (bez plików).
    Jednostki świata: metry i sekundy. Wysokość rośnie w górę.
@@ -33,7 +38,7 @@
   var GROUND_Y = 540;     // gdzie na ekranie jest ziemia (gdy kamera na dole)
   var WORLD_W = W / PPM;  // 576 m szerokości
 
-  // ---------- fizyka ----------
+  // ---------- fizyka (G, TWR_MAX, RCS_ACC, DRAG_Y, WIND_PULL i SIDE_DAMP ustawia etap – patrz LEVELS) ----------
   var G = 9.81;
   var TWR_MAX = 1.8;       // stosunek ciągu do ciężaru przy 100% (z pełnym paliwem)
   var THROTTLE_RATE = 0.9; // jak szybko zmienia się ciąg (na sekundę)
@@ -65,7 +70,8 @@
   var LIM_VY = 8;   // m/s w dół
   var LIM_VX = 2.5; // m/s w bok
 
-  var RECORD_KEY = 'astrowojtek-starship-rekord';
+  var RECORD_KEY = 'astrowojtek-starship-rekord';   // rekord Ziemi (stary klucz – zostaje)
+  var PROGRESS_KEY = 'astrowojtek-starship-postep';
 
   // ==================================================
   // POMOCNICZE
@@ -100,13 +106,19 @@
   var particles = [];
   var emitAcc = { pyl: 0, gaz: 0, dym: 0 };
   var best = 0;
-  try { best = parseInt(window.localStorage.getItem(RECORD_KEY), 10) || 0; } catch (e) { best = 0; }
+  var levelIdx = 0;      // bieżący etap: 0 Ziemia, 1 Księżyc, 2 Mars
+  var LV = null;         // ustawienia bieżącego etapu (z LEVELS)
+  var unlocked = 0;      // najdalszy odblokowany etap
+  var completed = [false, false, false];
+  var introT = 0;        // jak długo jeszcze pokazywać opis etapu (s)
+  var lockMsg = '', lockMsgT = 0;
+  var dustAcc = 0;       // pył niesiony wiatrem (Mars)
 
   function reset() {
     ship.x = rand(225, 323);   // ~30% bliżej wieży niż dawniej (150–290)
     ship.alt = rand(470, 530);
     ship.vx = rand(-2, 4);
-    ship.vy = rand(-38, -30);
+    ship.vy = rand(LV.vy[0], LV.vy[1]);
     ship.throttle = 0;
     ship.fuel = FUEL_MAX;
     ship.tilt = 0;
@@ -120,9 +132,9 @@
     armOpen = 1;
     catchFrom = null;
     boomAt = null;
-    wind = rand(-4, 4);
-    windTarget = rand(-5, 5);
-    windTimer = rand(3, 7);
+    wind = rand(-0.8, 0.8) * LV.windMax;
+    windTarget = rand(-1, 1) * LV.windMax;
+    windTimer = rand(LV.windT[0], LV.windT[1]);
     particles = [];
     shake = 0;
     flash = 0;
@@ -150,6 +162,8 @@
     dym: makeSoft(62, 60, 64, true),
     dymJasny: makeSoft(150, 146, 148, true),
     pyl: makeSoft(186, 160, 126, true),
+    pylKsiezyc: makeSoft(172, 172, 178, true),
+    pylMars: makeSoft(200, 124, 82, true),
     gaz: makeSoft(238, 242, 250, false),
     para: makeSoft(225, 228, 235, true),
     ogien: makeSoft(255, 140, 45, false),
@@ -168,7 +182,7 @@
   }
 
   // ---------- chmury (gotowe obrazki) ----------
-  function makeCloud(w, h, puffs) {
+  function makeCloud(w, h, puffs, colors) {
     var c = document.createElement('canvas');
     c.width = w;
     c.height = h;
@@ -186,37 +200,46 @@
       x.arc(px, py, pr + 10, 0, TAU);
       x.fill();
     }
-    // zabarwienie: góra chłodna, spód oświetlony zachodzącym słońcem
+    // zabarwienie (Ziemia: góra chłodna, spód oświetlony zachodzącym słońcem)
     x.globalCompositeOperation = 'source-atop';
     var tint = x.createLinearGradient(0, 0, 0, h);
-    tint.addColorStop(0, '#aeb3d6');
-    tint.addColorStop(0.55, '#c9a7b8');
-    tint.addColorStop(1, '#f1a172');
+    tint.addColorStop(0, colors[0]);
+    tint.addColorStop(0.55, colors[1]);
+    tint.addColorStop(1, colors[2]);
     x.fillStyle = tint;
     x.fillRect(0, 0, w, h);
     return c;
   }
 
-  var clouds = [];
-  (function initClouds() {
-    var layers = [
-      { p: 0.25, n: 4, altMin: 160, altMax: 260, size: 0.7, alpha: 0.55 },
-      { p: 0.45, n: 4, altMin: 250, altMax: 420, size: 1.0, alpha: 0.7 },
-      { p: 0.75, n: 3, altMin: 330, altMax: 620, size: 1.4, alpha: 0.75 }
-    ];
+  function buildClouds(layers, colors) {
+    var list = [];
     for (var l = 0; l < layers.length; l++) {
       var L = layers[l];
       for (var i = 0; i < L.n; i++) {
         var w = Math.round(rand(220, 380) * L.size);
         var h = Math.round(w * rand(0.25, 0.36));
-        clouds.push({
-          img: makeCloud(w, h, 14 + Math.round(rand(0, 8))),
+        list.push({
+          img: makeCloud(w, h, 14 + Math.round(rand(0, 8)), colors),
           x: rand(-200, W + 200), alt: rand(L.altMin, L.altMax),
           p: L.p, alpha: L.alpha, w: w, h: h
         });
       }
     }
-  })();
+    return list;
+  }
+
+  var earthClouds = buildClouds([
+    { p: 0.25, n: 4, altMin: 160, altMax: 260, size: 0.7, alpha: 0.55 },
+    { p: 0.45, n: 4, altMin: 250, altMax: 420, size: 1.0, alpha: 0.7 },
+    { p: 0.75, n: 3, altMin: 330, altMax: 620, size: 1.4, alpha: 0.75 }
+  ], ['#aeb3d6', '#c9a7b8', '#f1a172']);
+  // na Marsie zamiast chmur – smugi pyłu unoszone wiatrem
+  var marsClouds = buildClouds([
+    { p: 0.3, n: 4, altMin: 110, altMax: 230, size: 1.3, alpha: 0.3 },
+    { p: 0.55, n: 4, altMin: 220, altMax: 420, size: 1.6, alpha: 0.35 },
+    { p: 0.8, n: 3, altMin: 360, altMax: 650, size: 1.9, alpha: 0.35 }
+  ], ['#f0d6c2', '#e0b094', '#cc8e6c']);
+  var clouds = earthClouds;
 
   // ---------- gwiazdy ----------
   var stars = [];
@@ -239,12 +262,187 @@
     farBuildings.push({ t: 'zbiornik', x: 641, w: 12, h: 34 });
   })();
 
+  // ---------- Księżyc i Mars: grzbiety gór, kratery, kamienie ----------
+  // profil gór (w pikselach nad linią bazową): suma fal + pojedyncze szczyty
+  function ridge(parts, peaks) {
+    var step = 6, pts = [], ph = [], i;
+    for (i = 0; i < parts.length; i++) ph.push(rand(0, TAU));
+    for (var x = 0; x <= W + step; x += step) {
+      var h = 0;
+      for (i = 0; i < parts.length; i++) h += parts[i][0] * (0.5 + 0.5 * Math.sin(x * parts[i][1] + ph[i]));
+      for (i = 0; peaks && i < peaks.length; i++) {
+        var d = (x - peaks[i].x) / peaks[i].w;
+        h += peaks[i].h * Math.exp(-d * d);
+      }
+      pts.push(h);
+    }
+    return { step: step, pts: pts };
+  }
+
+  var moonFar = ridge([[22, 0.005], [10, 0.017], [4, 0.05]], [{ x: 300, w: 140, h: 22 }]);
+  var moonMid = ridge([[12, 0.008], [6, 0.025], [2, 0.08]]);
+  var marsFar = ridge([[26, 0.004], [16, 0.011], [6, 0.03]], [{ x: 640, w: 170, h: 100 }, { x: 230, w: 120, h: 40 }]);
+  var marsMid = ridge([[14, 0.006], [8, 0.02], [3, 0.06]], [{ x: 980, w: 110, h: 34 }]);
+
+  // kratery i kamyki na dalekiej równinie (d: 0 = przy horyzoncie, 1 = blisko)
+  function scatter(n, rMin, rMax) {
+    var list = [];
+    for (var i = 0; i < n; i++) list.push({ x: rand(-20, W + 20), d: Math.random(), r: rand(rMin, rMax) });
+    list.sort(function (a, b) { return a.d - b.d; });
+    return list;
+  }
+  var moonCraters = scatter(26, 10, 38);
+  var marsPebbles = scatter(70, 1.2, 3.5);
+
+  // kamienie tuż przy rakiecie (x w metrach), z dala od placu pod wieżą
+  function nearRocks(n) {
+    var list = [];
+    while (list.length < n) {
+      var x = rand(4, WORLD_W - 4);
+      if (x > TOWER_X - 56 && x < OLM_X2 + 30) continue;   // plac
+      if (x > 498 && x < 540) continue;                   // flaga / łazik
+      list.push({ x: x, w: rand(2.5, 9), h: rand(2, 6) });
+    }
+    return list;
+  }
+  var moonRocks = nearRocks(22);
+  var marsRocks = nearRocks(30);
+
+  // Ziemia widziana z Księżyca (gotowy obrazek)
+  var earthImg = (function () {
+    var c = document.createElement('canvas');
+    c.width = c.height = 120;
+    var x = c.getContext('2d');
+    var R = 56;
+    x.save();
+    x.beginPath();
+    x.arc(60, 60, R, 0, TAU);
+    x.clip();
+    var oc = x.createRadialGradient(46, 48, 6, 60, 60, R);
+    oc.addColorStop(0, '#4f93e6');
+    oc.addColorStop(1, '#1a3f8a');
+    x.fillStyle = oc;
+    x.fillRect(0, 0, 120, 120);
+    var i;
+    var land = [[40, 44, 14, 9], [52, 70, 10, 16], [78, 40, 16, 10], [84, 74, 9, 12], [30, 80, 8, 6]];
+    for (i = 0; i < land.length; i++) {
+      x.fillStyle = i % 2 ? '#7c8a4a' : '#4f8a3c';
+      x.beginPath();
+      x.ellipse(land[i][0], land[i][1], land[i][2], land[i][3], i * 0.7, 0, TAU);
+      x.fill();
+    }
+    x.fillStyle = 'rgba(255,255,255,0.75)';
+    for (i = 0; i < 14; i++) {
+      x.beginPath();
+      x.ellipse(rand(10, 110), rand(10, 110), rand(6, 16), rand(2, 4), rand(-0.4, 0.4), 0, TAU);
+      x.fill();
+    }
+    x.beginPath();
+    x.ellipse(60, 10, 30, 7, 0, 0, TAU);
+    x.fill();
+    // cień nocy – Słońce świeci z lewej, widać "rogalik"
+    var sh = x.createLinearGradient(4, 0, 116, 0);
+    sh.addColorStop(0, 'rgba(0,0,8,0)');
+    sh.addColorStop(0.38, 'rgba(0,0,8,0.1)');
+    sh.addColorStop(0.55, 'rgba(0,0,8,0.85)');
+    sh.addColorStop(1, 'rgba(0,0,8,0.97)');
+    x.fillStyle = sh;
+    x.fillRect(0, 0, 120, 120);
+    x.restore();
+    // atmosfera po oświetlonej stronie
+    x.strokeStyle = 'rgba(140,190,255,0.6)';
+    x.lineWidth = 2;
+    x.beginPath();
+    x.arc(60, 60, R - 1, Math.PI * 0.55, Math.PI * 1.45);
+    x.stroke();
+    return c;
+  })();
+
+  // ==================================================
+  // ETAPY
+  // ==================================================
+  // rim – kolor światła słońca na krawędziach wieży i rakiety
+  var LEVELS = [
+    {
+      id: 'ziemia', name: 'ZIEMIA', nazwa: 'Ziemia',
+      g: 9.81, twr: 1.8, drag: 0.0012, rcsAcc: 3.0, sideDamp: 0.15,
+      windMax: 5, windT: [3, 7], windPull: 0.06,
+      vy: [-38, -30], rim: '255,170,120',
+      dust: 'pyl', steam: true, dustDrag: 1.4, dustG: 0,
+      clouds: earthClouds, record: RECORD_KEY,
+      ground: ['#47443f', '#2b2926'], pad: ['#74716f', '#4a4846'],
+      intro: ['Grawitacja 9,8 m/s² i wiatr znad Zatoki Meksykańskiej.',
+        'Zwolnij silnikami (↑) i ustaw się nad ramionami wieży.']
+    },
+    {
+      id: 'ksiezyc', name: 'KSIĘŻYC', nazwa: 'Księżyc',
+      g: 1.62, twr: 2.2, drag: 0, rcsAcc: 2.2, sideDamp: 0.05,
+      windMax: 0, windT: [5, 9], windPull: 0,
+      vy: [-24, -18], rim: '225,232,255',
+      dust: 'pylKsiezyc', steam: false, dustDrag: 0.15, dustG: 1,
+      clouds: [], record: RECORD_KEY + '-ksiezyc',
+      ground: ['#a2a3a8', '#76777c'], pad: ['#6d6e74', '#48494e'],
+      intro: ['Grawitacja 6 razy słabsza niż na Ziemi. Nie ma powietrza, więc nie ma wiatru,',
+        'ale nic nie hamuje ruchu w bok – rakieta długo sunie. Hamuj silniczkami bocznymi!']
+    },
+    {
+      id: 'mars', name: 'MARS', nazwa: 'Mars',
+      g: 3.71, twr: 1.9, drag: 0.0003, rcsAcc: 2.6, sideDamp: 0.08,
+      windMax: 8, windT: [1.5, 4], windPull: 0.05,
+      vy: [-32, -26], rim: '255,190,145',
+      dust: 'pylMars', steam: false, dustDrag: 0.9, dustG: 0, blowingDust: true,
+      clouds: marsClouds, record: RECORD_KEY + '-mars',
+      ground: ['#9b5636', '#5b2c1a'], pad: ['#7a675d', '#4c3f38'],
+      intro: ['Grawitacja ok. 2,6 raza słabsza niż na Ziemi i bardzo rzadkie powietrze,',
+        'ale wieją silne, zmienne wiatry pełne pyłu. Uważaj na porywy!']
+    }
+  ];
+
+  function startLevel(i) {
+    levelIdx = clamp(i, 0, LEVELS.length - 1);
+    LV = LEVELS[levelIdx];
+    G = LV.g;
+    TWR_MAX = LV.twr;
+    DRAG_Y = LV.drag;
+    RCS_ACC = LV.rcsAcc;
+    SIDE_DAMP = LV.sideDamp;
+    WIND_PULL = LV.windPull;
+    clouds = LV.clouds;
+    try { best = parseInt(window.localStorage.getItem(LV.record), 10) || 0; } catch (e) { best = 0; }
+    introT = 6;
+    dustAcc = 0;
+    reset();
+  }
+
+  function loadProgress() {
+    try {
+      var d = JSON.parse(window.localStorage.getItem(PROGRESS_KEY));
+      if (d) {
+        unlocked = clamp(parseInt(d.odblokowane, 10) || 0, 0, LEVELS.length - 1);
+        for (var i = 0; i < LEVELS.length; i++) completed[i] = !!(d.ukonczone && d.ukonczone[i]);
+      } else if ((parseInt(window.localStorage.getItem(RECORD_KEY), 10) || 0) > 0) {
+        // ktoś już kiedyś złapał rakietę na Ziemi – Księżyc od razu otwarty
+        unlocked = 1;
+        completed[0] = true;
+      }
+    } catch (e) { /* nic */ }
+  }
+
+  function saveProgress() {
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({ odblokowane: unlocked, ukonczone: completed }));
+    } catch (e) { /* nic */ }
+  }
+
   // ==================================================
   // WEJŚCIE: klawiatura i dotyk
   // ==================================================
 
   var keys = {};
-  var acceptPressed = false;
+  // akcja do wykonania w najbliższej klatce: 'enter' | 'retry' | 'next' | 'first' | { level: n }
+  var action = null;
+  var pillRects = [];    // przyciski etapów (u góry po lewej)
+  var resultBtns = [];   // przyciski na planszy wyniku
   var started = false;   // gra rusza po pierwszym kliknięciu
   var focused = false;   // klawisze łapiemy tylko, gdy gra ma fokus
   var usingTouch = false;
@@ -272,8 +470,11 @@
     if (GAME_KEYS[e.code]) e.preventDefault(); // strzałki nie przewijają strony
     keys[e.code] = true;
     usingTouch = false;
-    if (!e.repeat && (e.code === 'Enter' || e.code === 'NumpadEnter')) acceptPressed = true;
-    if (!e.repeat && e.code === 'Space' && result) acceptPressed = true;
+    if (e.repeat) return;
+    if (e.code === 'Enter' || e.code === 'NumpadEnter') action = 'enter';
+    else if (e.code === 'Space' && result) action = 'enter';
+    else if (e.code === 'KeyR') action = 'retry';
+    else if (/^(Digit|Numpad)[1-3]$/.test(e.code)) action = { level: parseInt(e.code.slice(-1), 10) - 1 };
   });
   canvas.addEventListener('keyup', function (e) { keys[e.code] = false; });
   canvas.addEventListener('focus', function () { focused = true; started = true; });
@@ -295,19 +496,34 @@
     return null;
   }
 
+  function inRect(p, r) { return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h; }
+
+  // kliknięcie w przycisk etapu albo przycisk na planszy wyniku
+  function uiAction(p) {
+    var i;
+    for (i = 0; i < pillRects.length; i++) if (inRect(p, pillRects[i])) return { level: pillRects[i].level };
+    for (i = 0; i < resultBtns.length; i++) if (inRect(p, resultBtns[i])) return resultBtns[i].act;
+    return null;
+  }
+
   canvas.addEventListener('pointerdown', function (e) {
     var wasRunning = started && focused;
     canvas.focus();
+    var p = logical(e);
+    var ui = wasRunning ? uiAction(p) : null;
+    // kliknięcie gdziekolwiek = kolejna próba (tylko gdy plansza nie ma własnych przycisków)
+    var anyClick = wasRunning && result && !resultBtns.length;
     if (e.pointerType === 'touch' || e.pointerType === 'pen') {
       usingTouch = true;
-      var b = hitButton(logical(e));
+      var b = ui ? null : hitButton(p);
       if (b) touchBtn[e.pointerId] = b;
-      else if (wasRunning && result) acceptPressed = true;
+      else if (!ui && anyClick) ui = 'enter';
       try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* nic */ }
       e.preventDefault();
-    } else if (wasRunning && result) {
-      acceptPressed = true;
+    } else if (!ui && anyClick) {
+      ui = 'enter';
     }
+    if (ui) action = ui;
   });
   canvas.addEventListener('pointermove', function (e) {
     if (touchBtn[e.pointerId] !== undefined) {
@@ -426,10 +642,17 @@
     var isRecord = score > best;
     if (isRecord) {
       best = score;
-      try { window.localStorage.setItem(RECORD_KEY, String(best)); } catch (e) { /* nic */ }
+      try { window.localStorage.setItem(LV.record, String(best)); } catch (e) { /* nic */ }
     }
+    // postęp: odblokuj następny etap
+    var next = levelIdx < LEVELS.length - 1 ? levelIdx + 1 : null;
+    var newUnlock = next !== null && unlocked < next;
+    completed[levelIdx] = true;
+    if (newUnlock) unlocked = next;
+    saveProgress();
     result = {
       ok: true, title: 'ZŁAPANY!', show: false, score: score, stars: starsN, record: isRecord,
+      next: next, newUnlock: newUnlock,
       stats: [
         'Prędkość w dół: ' + num(Math.max(0, vy)) + ' m/s',
         'Odległość od środka: ' + num(Math.abs(dx)) + ' m',
@@ -451,8 +674,8 @@
   function updateWind(dt) {
     windTimer -= dt;
     if (windTimer <= 0) {
-      windTarget = rand(-5, 5);
-      windTimer = rand(3, 7);
+      windTarget = rand(-1, 1) * LV.windMax;
+      windTimer = rand(LV.windT[0], LV.windT[1]);
     }
     wind += (windTarget - wind) * Math.min(1, dt * 0.4);
   }
@@ -547,8 +770,10 @@
         while (emitAcc.pyl > 1) {
           emitAcc.pyl -= 1;
           var dir = Math.random() < 0.5 ? -1 : 1;
-          addParticle({ t: Math.random() < 0.6 ? 'pyl' : 'para', x: ship.x + rand(-3, 3), a: rand(0.5, 2),
-            vx: dir * rand(15, 40), va: rand(0, 5), r: rand(2, 4), grow: rand(4, 7), max: rand(1.2, 2.4), drag: 1.4, wind: true });
+          // na Ziemi część to para wodna; na Księżycu pył leci po łuku (brak powietrza)
+          addParticle({ t: LV.steam && Math.random() < 0.4 ? 'para' : 'pyl', x: ship.x + rand(-3, 3), a: rand(0.5, 2),
+            vx: dir * rand(15, 40), va: LV.dustG ? rand(1, 6) : rand(0, 5), g: -G * LV.dustG,
+            r: rand(2, 4), grow: rand(4, 7), max: rand(1.2, 2.4), drag: LV.dustDrag, wind: true });
         }
       }
     }
@@ -596,6 +821,30 @@
     if (stateTime > 1.4) result.show = true;
   }
 
+  function handleAction(a) {
+    if (typeof a === 'object') {
+      if (a.level > unlocked) {
+        lockMsg = 'Etap ' + LEVELS[a.level].nazwa + ' jest zablokowany – najpierw złap Starshipa na etapie ' + LEVELS[a.level - 1].nazwa + '.';
+        lockMsgT = 3;
+      } else {
+        startLevel(a.level);
+      }
+      return;
+    }
+    if (state === 'lot') {
+      if (a === 'enter' || a === 'retry') reset();
+      return;
+    }
+    if (!result || !result.show) return;
+    if (a === 'retry') reset();
+    else if (a === 'next' && result.next !== null) startLevel(result.next);
+    else if (a === 'first') startLevel(0);
+    else if (a === 'enter') {
+      if (result.ok && result.next !== null) startLevel(result.next);
+      else reset();
+    }
+  }
+
   function process(dt) {
     var running = started && focused;
     if (started && !running) return; // pauza
@@ -610,9 +859,21 @@
     }
     if (!running) return;
 
-    if (acceptPressed && (state === 'lot' || (result && result.show))) {
-      reset();
-      acceptPressed = false;
+    if (action) {
+      handleAction(action);
+      action = null;
+    }
+    if (state === 'lot' && introT > 0) introT -= dt;
+    if (lockMsgT > 0) lockMsgT -= dt;
+
+    // Mars: wiatr niesie pył tuż nad gruntem
+    if (LV.blowingDust) {
+      dustAcc += dt * (3 + Math.abs(wind) * 2.5);
+      while (dustAcc > 1) {
+        dustAcc -= 1;
+        addParticle({ t: 'pyl', x: rand(0, WORLD_W), a: rand(0.3, 8), vx: wind * rand(1, 1.5), va: rand(-0.3, 0.8),
+          r: rand(1.5, 4), grow: rand(1, 3), max: rand(2, 3.5), drag: 0.2, wind: true, fadeIn: true });
+      }
     }
 
     stateTime += dt;
@@ -693,6 +954,198 @@
   function horizonY() { return GROUND_Y - 46 + cam * PPM * 0.22; }
 
   function drawSky() {
+    if (LV.id === 'ksiezyc') drawSkyMoon();
+    else if (LV.id === 'mars') drawSkyMars();
+    else drawSkyEarth();
+  }
+
+  function drawFarLand() {
+    if (LV.id === 'ksiezyc') drawFarMoon();
+    else if (LV.id === 'mars') drawFarMars();
+    else drawFarEarth();
+  }
+
+  // ---------- Księżyc: czarne niebo, Słońce, Ziemia, szare góry i kratery ----------
+  function drawSkyMoon() {
+    var hy = horizonY();
+    var g = ctx.createLinearGradient(0, 0, 0, Math.max(hy, 10));
+    g.addColorStop(0, '#000000');
+    g.addColorStop(1, '#0b0c11');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, Math.max(hy, 0) + 2);
+    if (hy < H) {
+      ctx.fillStyle = '#0b0c11';
+      ctx.fillRect(0, hy, W, H - hy);
+    }
+    // gwiazdy (bez powietrza nie migoczą)
+    ctx.fillStyle = '#fff';
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      if (s.y > hy - 6) continue;
+      ctx.globalAlpha = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(s.tw * 7));
+      ctx.fillRect(s.x, s.y, s.r, s.r);
+    }
+    ctx.globalAlpha = 1;
+    var drift = cam * PPM * 0.05;
+    // Ziemia
+    var ex = 930, ey = 118 + drift;
+    ctx.globalCompositeOperation = 'lighter';
+    sprite(SP.zimna, ex - 6, ey, 72, 0.16);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(earthImg, ex - 42, ey - 42, 84, 84);
+    // Słońce (oślepiające, bez atmosfery)
+    var sxp = 110, syp = 72 + drift;
+    ctx.globalCompositeOperation = 'lighter';
+    sprite(SP.biala, sxp, syp, 150, 0.12);
+    sprite(SP.biala, sxp, syp, 44, 0.65);
+    sprite(SP.biala, sxp, syp, 16, 1);
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.fillRect(sxp - 130, syp - 0.75, 260, 1.5);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function fillRidge(r, baseY, fill) {
+    ctx.beginPath();
+    ctx.moveTo(0, baseY + 4);
+    for (var i = 0; i < r.pts.length; i++) ctx.lineTo(i * r.step, baseY - r.pts[i]);
+    ctx.lineTo(W, baseY + 4);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function strokeRidge(r, baseY, color) {
+    ctx.beginPath();
+    for (var i = 0; i < r.pts.length; i++) ctx.lineTo(i * r.step, baseY - r.pts[i]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+
+  function drawCrater(x, y, rx) {
+    var ry = rx * 0.28;
+    ctx.fillStyle = 'rgba(205,207,214,0.5)';   // oświetlony wał
+    ctx.beginPath();
+    ctx.ellipse(x, y - ry * 0.12, rx * 1.15, ry * 1.3, 0, 0, TAU);
+    ctx.fill();
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, TAU);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(52,53,60,0.8)';      // cień lewej ściany
+    ctx.fillRect(x - rx, y - ry, rx * 2, ry * 2);
+    ctx.fillStyle = 'rgba(148,150,157,0.85)';  // Słońce z lewej oświetla prawą ścianę
+    ctx.beginPath();
+    ctx.ellipse(x + rx * 0.38, y + ry * 0.18, rx * 0.88, ry * 0.88, 0, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFarMoon() {
+    var hy = horizonY();
+    if (hy > H + 10) return;
+    var landY = hy + 16;
+    var fg = ctx.createLinearGradient(0, hy - 60, 0, hy + 6);
+    fg.addColorStop(0, '#74757c');
+    fg.addColorStop(1, '#45464c');
+    fillRidge(moonFar, hy + 6, fg);
+    strokeRidge(moonFar, hy + 6, 'rgba(' + LV.rim + ',0.35)');
+    var mg = ctx.createLinearGradient(0, landY - 30, 0, landY + 2);
+    mg.addColorStop(0, '#94959b');
+    mg.addColorStop(1, '#66676d');
+    fillRidge(moonMid, landY + 2, mg);
+    strokeRidge(moonMid, landY + 2, 'rgba(' + LV.rim + ',0.3)');
+    var pg = ctx.createLinearGradient(0, landY, 0, landY + 160);
+    pg.addColorStop(0, '#85868c');
+    pg.addColorStop(1, '#a2a3a8');
+    ctx.fillStyle = pg;
+    ctx.fillRect(0, landY, W, H - landY);
+    for (var i = 0; i < moonCraters.length; i++) {
+      var c = moonCraters[i];
+      var d = c.d * 150;
+      var y = landY + 6 + d;
+      if (y > H + 20) continue;
+      drawCrater(c.x, y, c.r * (0.35 + d / 90));
+    }
+  }
+
+  // ---------- Mars: zakurzone różowo-pomarańczowe niebo, góry, rdzawy grunt ----------
+  function drawSkyMars() {
+    var h = clamp(cam / 450, 0, 1);
+    var hy = horizonY();
+    var g = ctx.createLinearGradient(0, 0, 0, Math.max(hy, 10));
+    g.addColorStop(0, h > 0.5 ? '#3c2228' : '#6e4243');
+    g.addColorStop(0.4, '#b07863');
+    g.addColorStop(0.8, '#dca488');
+    g.addColorStop(1, '#eec6a2');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, Math.max(hy, 0) + 2);
+    if (hy < H) {
+      ctx.fillStyle = '#eec6a2';
+      ctx.fillRect(0, hy, W, H - hy);
+    }
+    // wysoko, gdzie powietrze jeszcze rzadsze, widać kilka gwiazd
+    if (h > 0.05) {
+      ctx.fillStyle = '#fff';
+      for (var i = 0; i < stars.length; i += 2) {
+        var s = stars[i];
+        var a = clamp(1 - s.y / (hy * 0.5), 0, 1) * h * 0.35;
+        if (a < 0.03) continue;
+        ctx.globalAlpha = a;
+        ctx.fillRect(s.x, s.y, s.r, s.r);
+      }
+      ctx.globalAlpha = 1;
+    }
+    // małe, blade Słońce za pyłem
+    var sxp = 850, syp = hy - 300;
+    ctx.globalCompositeOperation = 'lighter';
+    sprite(SP.ciepla, sxp, syp, 230, 0.22);
+    sprite(SP.biala, sxp, syp, 30, 0.45);
+    sprite(SP.biala, sxp, syp, 10, 0.9);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function drawFarMars() {
+    var hy = horizonY();
+    if (hy > H + 10) return;
+    var landY = hy + 16;
+    var fg = ctx.createLinearGradient(0, hy - 140, 0, hy + 6);
+    fg.addColorStop(0, '#c08870');
+    fg.addColorStop(1, '#a66a52');
+    fillRidge(marsFar, hy + 6, fg);
+    strokeRidge(marsFar, hy + 6, 'rgba(' + LV.rim + ',0.25)');
+    var mg = ctx.createLinearGradient(0, landY - 50, 0, landY + 2);
+    mg.addColorStop(0, '#9c5c44');
+    mg.addColorStop(1, '#7a412d');
+    fillRidge(marsMid, landY + 2, mg);
+    var pg = ctx.createLinearGradient(0, landY, 0, landY + 160);
+    pg.addColorStop(0, '#8e4f34');
+    pg.addColorStop(1, '#9b5636');
+    ctx.fillStyle = pg;
+    ctx.fillRect(0, landY, W, H - landY);
+    // kamyki na równinie
+    for (var i = 0; i < marsPebbles.length; i++) {
+      var p = marsPebbles[i];
+      var d = p.d * 150;
+      var y = landY + 4 + d;
+      if (y > H + 10) continue;
+      var r = p.r * (0.5 + d / 60);
+      ctx.fillStyle = 'rgba(60,28,18,0.55)';
+      ctx.beginPath();
+      ctx.ellipse(p.x, y, r * 1.4, r * 0.6, 0, 0, TAU);
+      ctx.fill();
+    }
+    // pyłowa mgiełka przy horyzoncie
+    var haze = ctx.createLinearGradient(0, hy - 140, 0, landY + 40);
+    haze.addColorStop(0, 'rgba(238,196,160,0)');
+    haze.addColorStop(0.6, 'rgba(238,196,160,0.38)');
+    haze.addColorStop(1, 'rgba(238,196,160,0)');
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, hy - 140, W, landY - hy + 180);
+  }
+
+  // ---------- Ziemia: zachód słońca nad Boca Chica ----------
+  function drawSkyEarth() {
     var h = clamp(cam / 450, 0, 1);
     var hy = horizonY();
     var g = ctx.createLinearGradient(0, 0, 0, Math.max(hy, 10));
@@ -743,7 +1196,7 @@
     ctx.globalAlpha = 1;
   }
 
-  function drawFarLand() {
+  function drawFarEarth() {
     var hy = horizonY();
     if (hy > H + 10) return;
     var landY = hy + 16;
@@ -815,15 +1268,15 @@
     if (gy > H + 5) return;
     // teren
     var g = ctx.createLinearGradient(0, gy, 0, gy + 50);
-    g.addColorStop(0, '#47443f');
-    g.addColorStop(1, '#2b2926');
+    g.addColorStop(0, LV.ground[0]);
+    g.addColorStop(1, LV.ground[1]);
     ctx.fillStyle = g;
     ctx.fillRect(0, gy, W, H - gy + 10);
     // betonowy plac pod wieżą i stołem startowym
     var px1 = sx(TOWER_X - 48), px2 = sx(OLM_X2 + 22);
     var pg = ctx.createLinearGradient(0, gy, 0, gy + 40);
-    pg.addColorStop(0, '#74716f');
-    pg.addColorStop(1, '#4a4846');
+    pg.addColorStop(0, LV.pad[0]);
+    pg.addColorStop(1, LV.pad[1]);
     ctx.fillStyle = pg;
     ctx.fillRect(px1, gy, px2 - px1, H - gy + 10);
     ctx.strokeStyle = 'rgba(30,30,30,0.35)';
@@ -835,16 +1288,106 @@
       ctx.stroke();
     }
     // linia horyzontu terenu
-    ctx.fillStyle = 'rgba(255,200,150,0.25)';
+    ctx.fillStyle = 'rgba(' + LV.rim + ',0.25)';
     ctx.fillRect(0, gy, W, 1.5);
-    // trawa / krzaki na lewo
-    ctx.fillStyle = '#2f3328';
-    for (var k = 0; k < 40; k++) {
-      var bx = (k * 37.3) % sx(TOWER_X - 55);
+    if (LV.id === 'ksiezyc') {
+      drawRocks(moonRocks, gy, '#7c7d83', '#c4c6cc', 'rgba(0,0,0,0.55)');
+      drawFlag(sx(512), gy);
+    } else if (LV.id === 'mars') {
+      drawRocks(marsRocks, gy, '#5e3020', '#b0694a', 'rgba(40,15,8,0.35)');
+      drawRover(sx(522), gy);
+    } else {
+      // trawa / krzaki na lewo
+      ctx.fillStyle = '#2f3328';
+      for (var k = 0; k < 40; k++) {
+        var bx = (k * 37.3) % sx(TOWER_X - 55);
+        ctx.beginPath();
+        ctx.ellipse(bx, gy + 1, 6 + (k % 3) * 3, 2.5, 0, Math.PI, 0);
+        ctx.fill();
+      }
+    }
+  }
+
+  // kamienie; Słońce świeci z lewej, więc cień pada w prawo
+  function drawRocks(list, gy, base, light, shadow) {
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var px = sx(r.x);
+      ctx.fillStyle = shadow;
       ctx.beginPath();
-      ctx.ellipse(bx, gy + 1, 6 + (k % 3) * 3, 2.5, 0, Math.PI, 0);
+      ctx.ellipse(px + r.w * 1.3, gy + 0.6, r.w * 1.5, 1.6, 0, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = base;
+      ctx.beginPath();
+      ctx.ellipse(px, gy + 0.5, r.w, r.h, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = light;
+      ctx.beginPath();
+      ctx.ellipse(px - r.w * 0.35, gy - r.h * 0.5, r.w * 0.45, r.h * 0.3, 0, 0, TAU);
       ctx.fill();
     }
+  }
+
+  // flaga na Księżycu (z poziomym prętem – bo nie ma wiatru, który by ją rozwinął)
+  function drawFlag(px, gy) {
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.beginPath();
+    ctx.moveTo(px, gy);
+    ctx.lineTo(px + 46, gy + 2);
+    ctx.lineTo(px + 46, gy + 3.2);
+    ctx.lineTo(px, gy + 1.5);
+    ctx.fill();
+    ctx.strokeStyle = '#d8dbe2';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(px, gy);
+    ctx.lineTo(px, gy - 30);
+    ctx.lineTo(px + 18, gy - 30);
+    ctx.stroke();
+    ctx.fillStyle = '#f4f4f4';
+    ctx.fillRect(px + 0.7, gy - 29.3, 17, 5.5);
+    ctx.fillStyle = '#dc143c';
+    ctx.fillRect(px + 0.7, gy - 23.8, 17, 5.5);
+  }
+
+  // marsjański łazik ciśnieniowy
+  function drawRover(px, gy) {
+    ctx.fillStyle = 'rgba(40,15,8,0.35)';
+    ctx.beginPath();
+    ctx.ellipse(px + 8, gy + 1, 26, 2.2, 0, 0, TAU);
+    ctx.fill();
+    // zbiornik z tyłu
+    ctx.fillStyle = '#34507f';
+    roundRect(px - 19, gy - 20, 9, 11, 3);
+    ctx.fill();
+    // kabina
+    var bg = ctx.createLinearGradient(0, gy - 23, 0, gy - 8);
+    bg.addColorStop(0, '#f6f2ec');
+    bg.addColorStop(1, '#b8aea3');
+    ctx.fillStyle = bg;
+    roundRect(px - 13, gy - 23, 28, 15, 5);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(' + LV.rim + ',0.6)';
+    ctx.fillRect(px - 12, gy - 22, 2, 12);
+    // okna
+    ctx.fillStyle = '#1d2533';
+    roundRect(px + 4, gy - 20, 9, 6, 2);
+    ctx.fill();
+    ctx.fillRect(px - 7, gy - 19, 3, 3);
+    ctx.fillRect(px - 2, gy - 19, 3, 3);
+    // podwozie i koła
+    ctx.fillStyle = '#4a4a4f';
+    ctx.fillRect(px - 16, gy - 9, 33, 3);
+    ctx.fillStyle = '#1e1e22';
+    for (var i = -1; i <= 1; i++) {
+      ctx.beginPath();
+      ctx.arc(px + 1 + i * 11, gy - 3.6, 3.8, 0, TAU);
+      ctx.fill();
+    }
+    // reflektor
+    ctx.globalCompositeOperation = 'lighter';
+    sprite(SP.ciepla, px + 15, gy - 13, 7, 0.7);
+    ctx.globalCompositeOperation = 'source-over';
   }
 
   // ---------- stół startowy (OLM) ----------
@@ -895,8 +1438,8 @@
     ctx.fillStyle = colLeg;
     for (var y3 = yb; y3 > yt; y3 -= step) ctx.fillRect(x0, y3 - 2, x1 - x0, 2.5);
     if (lit) {
-      // ciepłe światło zachodu na lewych krawędziach
-      ctx.fillStyle = 'rgba(255,170,120,0.45)';
+      // światło słońca na lewych krawędziach
+      ctx.fillStyle = 'rgba(' + LV.rim + ',0.45)';
       ctx.fillRect(x0, yt, 1.3, yb - yt);
       ctx.fillRect(x1 - legW, yt, 1.1, yb - yt);
     }
@@ -917,7 +1460,7 @@
     // szczyt: pokład, maszt odgromowy, wysięgnik
     ctx.fillStyle = '#434753';
     ctx.fillRect(x0 - 6, yt - 6, x1 - x0 + 12, 7);
-    ctx.fillStyle = 'rgba(255,170,120,0.45)';
+    ctx.fillStyle = 'rgba(' + LV.rim + ',0.45)';
     ctx.fillRect(x0 - 6, yt - 6, x1 - x0 + 12, 1);
     ctx.strokeStyle = '#3c404a';
     ctx.lineWidth = 2;
@@ -926,8 +1469,23 @@
     ctx.lineTo((x0 + x1) / 2, yt - 40);
     ctx.stroke();
 
-    // rękaw na wiatr
-    var wx = x1 + 4, wy = yt - 6;
+    if (LV.windMax > 0) drawWindsock(x1 + 4, yt - 6);
+
+    // wózek (carriage), na którym jeżdżą ramiona
+    var cy1 = sy(ARM_ALT + 6), cy2 = sy(ARM_ALT - 5);
+    var cg = ctx.createLinearGradient(x0 - 5, 0, x1 + 5, 0);
+    cg.addColorStop(0, '#6c6f78');
+    cg.addColorStop(0.3, '#4d515b');
+    cg.addColorStop(1, '#2c2f37');
+    ctx.fillStyle = cg;
+    ctx.fillRect(x0 - 5, cy1, x1 - x0 + 10, cy2 - cy1);
+    ctx.strokeStyle = 'rgba(20,20,25,0.6)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x0 - 5, cy1, x1 - x0 + 10, cy2 - cy1);
+  }
+
+  // rękaw na wiatr (na Księżycu go nie ma – nie ma wiatru)
+  function drawWindsock(wx, wy) {
     ctx.strokeStyle = '#555a66';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -949,18 +1507,6 @@
       ctx.closePath();
       ctx.fill();
     }
-
-    // wózek (carriage), na którym jeżdżą ramiona
-    var cy1 = sy(ARM_ALT + 6), cy2 = sy(ARM_ALT - 5);
-    var cg = ctx.createLinearGradient(x0 - 5, 0, x1 + 5, 0);
-    cg.addColorStop(0, '#6c6f78');
-    cg.addColorStop(0.3, '#4d515b');
-    cg.addColorStop(1, '#2c2f37');
-    ctx.fillStyle = cg;
-    ctx.fillRect(x0 - 5, cy1, x1 - x0 + 10, cy2 - cy1);
-    ctx.strokeStyle = 'rgba(20,20,25,0.6)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(x0 - 5, cy1, x1 - x0 + 10, cy2 - cy1);
   }
 
   // jedno ramię ("pałeczka")
@@ -1079,10 +1625,10 @@
     hullPath();
     ctx.clip();
 
-    // ciepłe odbicie zachodu słońca po lewej
+    // odbicie słońca po lewej (ciepłe na Ziemi i Marsie, białe na Księżycu)
     var warm = ctx.createLinearGradient(-R, 0, 0, 0);
-    warm.addColorStop(0, 'rgba(255,160,100,0.35)');
-    warm.addColorStop(1, 'rgba(255,160,100,0)');
+    warm.addColorStop(0, 'rgba(' + LV.rim + ',0.35)');
+    warm.addColorStop(1, 'rgba(' + LV.rim + ',0)');
     ctx.fillStyle = warm;
     ctx.fillRect(-R, 0, R, 51);
 
@@ -1312,7 +1858,7 @@
       } else if (p.t === 'dym') {
         sprite(k > 0.75 ? SP.dym : SP.dymJasny, x, y, r, Math.min(1, k * 1.6) * 0.7);
       } else if (p.t === 'pyl') {
-        sprite(SP.pyl, x, y, r, k * 0.55);
+        sprite(SP[LV.dust], x, y, r, k * 0.55 * (p.fadeIn ? Math.min(1, (1 - k) * 4) : 1));
       } else if (p.t === 'para') {
         sprite(SP.para, x, y, r, k * 0.5);
       } else if (p.t === 'gaz') {
@@ -1553,7 +2099,8 @@
     var secs = Math.floor(flightTime);
     var clock = 'T+ ' + pad2(Math.floor(secs / 3600)) + ':' + pad2(Math.floor(secs / 60) % 60) + ':' + pad2(secs % 60);
     txt(W / 2, BAR_TOP + 66, clock, 30, '#fff', 'center', '700');
-    txt(W / 2, BAR_TOP + 90, 'STARSHIP – MECHAZILLA   ·   WIATR ' + (wind < 0 ? '← ' : '→ ') + num(Math.abs(wind)) + ' m/s', 11, '#c9d0e6', 'center', '600');
+    var windTxt = LV.windMax === 0 ? 'BRAK WIATRU (PRÓŻNIA)' : 'WIATR ' + (wind < 0 ? '← ' : '→ ') + num(Math.abs(wind)) + ' m/s';
+    txt(W / 2, BAR_TOP + 90, 'ETAP ' + (levelIdx + 1) + '/' + LEVELS.length + ': ' + LV.name + '   ·   g = ' + num(G, 2) + ' m/s²   ·   ' + windTxt, 11, '#c9d0e6', 'center', '600');
 
     // prawa strona: prędkości i wysokość
     var vDown = -ship.vy;
@@ -1566,8 +2113,58 @@
       clamp(toArms / (startAlt + PIN_H - ARM_ALT), 0, 1), '#f3c35a', '#f6d28f');
   }
 
+  // tekst bez cienia (na jasnych przyciskach)
+  function plainTxt(x, y, s, size, color, align, weight) {
+    ctx.font = (weight || '700') + ' ' + size + 'px ' + FONT;
+    ctx.textAlign = align || 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = color;
+    ctx.fillText(s, x, y);
+  }
+
+  function drawLock(cx, cy, col) {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 2.5, 3.2, Math.PI, 0);
+    ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.fillRect(cx - 5, cy - 2.5, 10, 7.5);
+  }
+
+  // przyciski etapów: Ziemia / Księżyc / Mars
+  function drawLevelPills() {
+    pillRects = [];
+    var x = 14, y = 14, w = 116, h = 34;
+    for (var i = 0; i < LEVELS.length; i++) {
+      var locked = i > unlocked, cur = i === levelIdx;
+      ctx.fillStyle = cur ? 'rgba(243,181,74,0.92)' : 'rgba(8,11,26,0.62)';
+      roundRect(x, y, w, h, 10);
+      ctx.fill();
+      if (!cur) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      var col = cur ? '#1c1408' : (locked ? 'rgba(220,226,245,0.4)' : '#dfe4f5');
+      plainTxt(x + 12, y + h / 2 + 1, (i + 1) + '. ' + LEVELS[i].name, 13, col, 'left', '800');
+      if (locked) drawLock(x + w - 16, y + h / 2, col);
+      else if (completed[i]) plainTxt(x + w - 15, y + h / 2 + 1, '✓', 16, cur ? '#1c1408' : '#7ee08a', 'center', '800');
+      pillRects.push({ x: x, y: y, w: w, h: h, level: i });
+      x += w + 6;
+    }
+    if (lockMsgT > 0) {
+      ctx.globalAlpha = clamp(lockMsgT, 0, 1);
+      ctx.font = '600 13px ' + FONT;
+      var lines = wrapText(lockMsg, 360);
+      for (var j = 0; j < lines.length; j++) txt(16, 64 + j * 18, lines[j], 13, '#ffb08a', 'left', '600');
+      ctx.globalAlpha = 1;
+    }
+  }
+
   function drawHUD() {
     drawBottomBar();
+    drawLevelPills();
 
     // wskaźnik położenia względem ramion (u góry, na środku)
     if (state === 'lot') {
@@ -1608,8 +2205,12 @@
       } else if (ship.fuel < 15 && blink) {
         txt(W / 2, 110, 'MAŁO PALIWA', 22, '#ff9b6b', 'center', '700');
       }
-      if (time < 4 && stateTime < 4) {
-        txt(W / 2, 140, 'Zwolnij silnikami (↑) i ustaw się nad ramionami wieży', 18, '#fff', 'center');
+      if (introT > 0) {
+        ctx.globalAlpha = clamp(introT, 0, 1);
+        txt(W / 2, 138, 'ETAP ' + (levelIdx + 1) + '/' + LEVELS.length + ' – ' + LV.name, 28, '#f3b54a', 'center', '800');
+        txt(W / 2, 172, LV.intro[0], 17, '#fff', 'center', '600');
+        txt(W / 2, 196, LV.intro[1], 17, '#fff', 'center', '600');
+        ctx.globalAlpha = 1;
       }
     }
   }
@@ -1649,8 +2250,9 @@
   }
 
   function drawResult() {
+    resultBtns = [];
     if (!result || !result.show) return;
-    var w = 560, h = result.ok ? 304 : 216;
+    var w = 560, h = result.ok ? 372 : 216;
     var x = (W - w) / 2, y = (H - h) / 2 - 10;
     ctx.fillStyle = 'rgba(6,9,22,0.82)';
     roundRect(x, y, w, h, 16);
@@ -1670,6 +2272,31 @@
         txt(W / 2, cy, result.stats[i], 16, '#dfe4f5', 'center', '500');
         cy += 24;
       }
+      var msg = result.next === null ? 'Wszystkie 3 etapy ukończone: Ziemia, Księżyc i Mars!' :
+        (result.newUnlock ? 'Odblokowany nowy etap: ' : 'Następny etap: ') + LEVELS[result.next].nazwa + '!';
+      txt(W / 2, cy + 6, msg, 17, '#7ee08a', 'center', '700');
+      // przyciski
+      var defs = result.next !== null
+        ? [{ label: 'Powtórz', key: 'R', act: 'retry' },
+          { label: 'Dalej: ' + LEVELS[result.next].nazwa + ' →', key: 'Enter', act: 'next', primary: true }]
+        : [{ label: 'Powtórz Marsa', key: 'Enter', act: 'retry', primary: true },
+          { label: 'Od początku: Ziemia', key: '1', act: 'first' }];
+      var bw = 240, bh = 42, gap = 16;
+      var bx = W / 2 - bw - gap / 2, by = y + h - 62;
+      for (var d = 0; d < defs.length; d++) {
+        var b = defs[d];
+        ctx.fillStyle = b.primary ? 'rgba(126,224,138,0.92)' : 'rgba(255,255,255,0.12)';
+        roundRect(bx, by, bw, bh, 10);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        plainTxt(bx + bw / 2, by + bh / 2 + 1, b.label + (usingTouch ? '' : '  (' + b.key + ')'), 16,
+          b.primary ? '#0b1a0e' : '#fff', 'center', '700');
+        resultBtns.push({ x: bx, y: by, w: bw, h: bh, act: b.act });
+        bx += bw + gap;
+      }
+      return;
     } else {
       ctx.font = '500 18px ' + FONT;
       var lines = wrapText(result.reason, w - 60);
@@ -1688,11 +2315,13 @@
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillRect(0, 0, W, H);
     if (!started) {
+      txt(W / 2, H / 2 - 120, 'ETAP ' + (levelIdx + 1) + '/' + LEVELS.length + ': ' + LV.name, 22, '#f6d28f', 'center', '700');
       txt(W / 2, H / 2 - 70, 'STARSHIP – MECHAZILLA', 50, '#e8eef8', 'center', '800');
       txt(W / 2, H / 2 - 18, 'KLIKNIJ, ABY ZAGRAĆ', 26, '#f3b54a', 'center', '700');
       txt(W / 2, H / 2 + 28, '↑ / W – więcej ciągu      ↓ / S – mniej ciągu      ← → / A D – silniczki boczne', 17, '#cfd9ff', 'center', '500');
       txt(W / 2, H / 2 + 58, 'Zejdź powoli między ramiona wieży: bolce rakiety (żółte kropki) muszą trafić w żółty znacznik.', 16, '#cfd9ff', 'center', '500');
-      txt(W / 2, H / 2 + 86, 'Na telefonie: przyciski w rogach ekranu.', 16, '#cfd9ff', 'center', '500');
+      txt(W / 2, H / 2 + 86, 'Trzy etapy: Ziemia → Księżyc → Mars. Kolejny odblokujesz, gdy złapiesz rakietę.', 16, '#cfd9ff', 'center', '500');
+      txt(W / 2, H / 2 + 114, 'Na telefonie: przyciski w rogach ekranu.', 16, '#cfd9ff', 'center', '500');
     } else {
       txt(W / 2, H / 2 - 10, 'PAUZA', 46, '#f3c35a', 'center', '800');
       txt(W / 2, H / 2 + 35, 'KLIKNIJ, ABY GRAĆ DALEJ', 22, '#fff', 'center', '600');
@@ -1767,7 +2396,7 @@
 
     process(delta);
     render();
-    acceptPressed = false;
+    action = null;
     window.requestAnimationFrame(frame);
   }
 
@@ -1791,7 +2420,8 @@
   window.addEventListener('resize', resize);
   window.addEventListener('blur', function () { keys = {}; touchBtn = {}; });
 
-  reset();
+  loadProgress();
+  startLevel(unlocked);   // zaczynamy od najdalszego odblokowanego etapu
   resize();
   window.requestAnimationFrame(frame);
 })();
