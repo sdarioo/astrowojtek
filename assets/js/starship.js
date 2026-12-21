@@ -376,7 +376,8 @@
     },
     {
       id: 'ksiezyc', name: 'KSIĘŻYC', nazwa: 'Księżyc',
-      g: 1.62, twr: 2.2, drag: 0, rcsAcc: 2.2, sideDamp: 0.05,
+      // przy słabej grawitacji ten sam silnik daje dużo większy zapas ciągu – zawis przy ~22%
+      g: 1.62, twr: 4.5, drag: 0, rcsAcc: 2.2, sideDamp: 0.05,
       windMax: 0, windT: [5, 9], windPull: 0,
       vy: [-24, -18], rim: '225,232,255',
       dust: 'pylKsiezyc', steam: false, dustDrag: 0.15, dustG: 1,
@@ -387,7 +388,7 @@
     },
     {
       id: 'mars', name: 'MARS', nazwa: 'Mars',
-      g: 3.71, twr: 1.9, drag: 0.0003, rcsAcc: 2.6, sideDamp: 0.08,
+      g: 3.71, twr: 2.8, drag: 0.0003, rcsAcc: 2.6, sideDamp: 0.08,
       windMax: 8, windT: [1.5, 4], windPull: 0.05,
       vy: [-32, -26], rim: '255,190,145',
       dust: 'pylMars', steam: false, dustDrag: 0.9, dustG: 0, blowingDust: true,
@@ -2421,7 +2422,7 @@
   window.addEventListener('blur', function () { keys = {}; touchBtn = {}; });
 
   loadProgress();
-  startLevel(unlocked);   // zaczynamy od najdalszego odblokowanego etapu
+  startLevel(0);   // zawsze zaczynamy od Ziemi; odblokowane etapy można wybrać przyciskami u góry lub klawiszami 1–3
   resize();
   window.requestAnimationFrame(frame);
 })();
