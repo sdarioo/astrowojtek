@@ -76,3 +76,4 @@ Mam nadzieję, że trafi się kilka bezchmurnych nocy i uda mi się zobaczyć ja
 - [Orion wraca na nocne niebo! Co warto zobaczyć?]({% post_url 2026-11-19-orion %})
 - [Plejady w gwiazdozbiorze Byka]({% post_url 2026-11-23-plejady-w-gwiazdozbiorze-byka %})
 - [Geminidy 2026 – grudniowy spektakl meteorów w gwiazdozbiorze Bliźniąt]({% post_url 2026-12-11-geminidy-2026 %})
+- [Jak wielkie mogą być gwiazdy?]({% post_url 2026-12-21-jak-wielkie-moga-byc-gwiazdy %})

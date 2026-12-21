@@ -37,3 +37,4 @@ Słońce nie zakończy życia wielkim wybuchem. Zamiast tego przejdzie przez nie
 
 - [Co to jest supernowa? Wielki wybuch gwiazdy]({% post_url 2026-12-16-supernowa %})
 - [Plamy na Słońcu. Skąd się biorą ciemne kropki na naszej gwieździe?]({% post_url 2026-12-02-plamy-na-sloncu %})
+- [Jak wielkie mogą być gwiazdy?]({% post_url 2026-12-21-jak-wielkie-moga-byc-gwiazdy %})
