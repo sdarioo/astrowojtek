@@ -38,11 +38,12 @@
   var GROUND_Y = 540;     // gdzie na ekranie jest ziemia (gdy kamera na dole)
   var WORLD_W = W / PPM;  // 576 m szerokości
 
-  // ---------- fizyka (G, TWR_MAX, RCS_ACC, DRAG_Y, WIND_PULL i SIDE_DAMP ustawia etap – patrz LEVELS) ----------
+  // ---------- fizyka (G, DRAG_Y, WIND_PULL i SIDE_DAMP ustawia etap – patrz LEVELS) ----------
   var G = 9.81;
-  var TWR_MAX = 1.8;       // stosunek ciągu do ciężaru przy 100% (z pełnym paliwem)
+  // Silniki są wszędzie te same, więc ciąg NIE zależy od etapu – zmienia się tylko grawitacja.
+  var THRUST_ACC = 17.66;  // przyspieszenie od silników przy 100% ciągu i pełnym paliwie (m/s²), 1,8 x ziemska grawitacja
   var THROTTLE_RATE = 0.9; // jak szybko zmienia się ciąg (na sekundę)
-  var RCS_ACC = 3.0;       // przyspieszenie od silniczków bocznych (m/s²)
+  var RCS_ACC = 3.0;       // przyspieszenie od silniczków bocznych (m/s²), też wszędzie takie samo
   var DRAG_Y = 0.0012;     // opór powietrza w pionie
   var WIND_PULL = 0.06;    // jak mocno wiatr ciągnie rakietę
   var SIDE_DAMP = 0.15;    // wyhamowanie ruchu w bok (mniejsza bezwładność, łatwiej się zatrzymać)
@@ -365,7 +366,7 @@
   var LEVELS = [
     {
       id: 'ziemia', name: 'ZIEMIA', nazwa: 'Ziemia',
-      g: 9.81, twr: 1.8, drag: 0.0012, rcsAcc: 3.0, sideDamp: 0.15,
+      g: 9.81, drag: 0.0012, sideDamp: 0.15,
       windMax: 5, windT: [3, 7], windPull: 0.06,
       vy: [-38, -30], rim: '255,170,120',
       dust: 'pyl', steam: true, dustDrag: 1.4, dustG: 0,
@@ -376,8 +377,8 @@
     },
     {
       id: 'ksiezyc', name: 'KSIĘŻYC', nazwa: 'Księżyc',
-      // przy słabej grawitacji ten sam silnik daje dużo większy zapas ciągu – zawis przy ~22%
-      g: 1.62, twr: 4.5, drag: 0, rcsAcc: 2.2, sideDamp: 0.05,
+      // te same silniki przy słabej grawitacji: zawis już przy ~9% ciągu; bez powietrza nic nie hamuje ruchu w bok
+      g: 1.62, drag: 0, sideDamp: 0,
       windMax: 0, windT: [5, 9], windPull: 0,
       vy: [-24, -18], rim: '225,232,255',
       dust: 'pylKsiezyc', steam: false, dustDrag: 0.15, dustG: 1,
@@ -388,7 +389,7 @@
     },
     {
       id: 'mars', name: 'MARS', nazwa: 'Mars',
-      g: 3.71, twr: 2.8, drag: 0.0003, rcsAcc: 2.6, sideDamp: 0.08,
+      g: 3.71, drag: 0.0003, sideDamp: 0.08,
       windMax: 8, windT: [1.5, 4], windPull: 0.05,
       vy: [-32, -26], rim: '255,190,145',
       dust: 'pylMars', steam: false, dustDrag: 0.9, dustG: 0, blowingDust: true,
@@ -403,9 +404,7 @@
     levelIdx = clamp(i, 0, LEVELS.length - 1);
     LV = LEVELS[levelIdx];
     G = LV.g;
-    TWR_MAX = LV.twr;
     DRAG_Y = LV.drag;
-    RCS_ACC = LV.rcsAcc;
     SIDE_DAMP = LV.sideDamp;
     WIND_PULL = LV.windPull;
     clouds = LV.clouds;
@@ -683,7 +682,7 @@
 
   function hoverThrottle() {
     var massFactor = 1 + 0.3 * (1 - ship.fuel / FUEL_MAX);
-    return 1 / (TWR_MAX * massFactor);
+    return G / (THRUST_ACC * massFactor);
   }
 
   function updateFlight(dt) {
@@ -709,7 +708,7 @@
     }
 
     var massFactor = 1 + 0.3 * (1 - ship.fuel / FUEL_MAX);
-    var ay = ship.throttle * TWR_MAX * G * massFactor - G - DRAG_Y * ship.vy * Math.abs(ship.vy);
+    var ay = ship.throttle * THRUST_ACC * massFactor - G - DRAG_Y * ship.vy * Math.abs(ship.vy);
     var ax = rcs * RCS_ACC + WIND_PULL * (wind - ship.vx) - SIDE_DAMP * ship.vx;
 
     ship.fuel -= (ship.throttle * FUEL_BURN + Math.abs(rcs) * RCS_BURN) * dt;
