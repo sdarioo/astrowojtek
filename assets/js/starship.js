@@ -109,6 +109,7 @@
   var best = 0;
   var levelIdx = 0;      // bieżący etap: 0 Ziemia, 1 Księżyc, 2 Mars
   var LV = null;         // ustawienia bieżącego etapu (z LEVELS)
+  var LOOK = null;       // kolory wieży i rakiety na tym etapie (z LOOKS)
   var unlocked = 0;      // najdalszy odblokowany etap
   var completed = [false, false, false];
   var introT = 0;        // jak długo jeszcze pokazywać opis etapu (s)
@@ -362,6 +363,45 @@
   // ==================================================
   // ETAPY
   // ==================================================
+  // Wygląd wieży i Starshipa na każdym etapie (tylko kolory i ozdoby – fizyka i zderzenia są wszędzie takie same).
+  // steel – kadłub od lewej do prawej, tileEdge – dokąd sięgają czarne płytki (null = brak płytek)
+  var LOOKS = {
+    ziemia: {
+      leg: '#3a3e48', brace: '#2c3039', backLeg: '#1c1e25', backBrace: '#1f222a',
+      deck: '#434753', mast: '#3c404a',
+      carriage: ['#6c6f78', '#4d515b', '#2c2f37'],
+      arm: ['#7d808a', '#565a64', '#353841'], armDark: ['#3a3d46', '#22242b'],
+      rail: '#b8bcc4', tip: '#44474f', tipMark: '#e8b33a',
+      olm: ['#8c8580', '#4a4644', '#a19a93', '#55504c'],
+      steel: ['#5c626c', '#9aa1ab', '#eef1f5', '#cdd3da', '#868d97', '#474d56'],
+      seam: 'rgba(55,60,70,0.4)', tileEdge: -0.9, flaps: true,
+      flap: ['#7b828c', '#4a5058'], foreFlap: '#666d77', lamp: 'ciepla'
+    },
+    // jak księżycowy Starship HLS: biały, bez klap i płytek (nie ma powietrza), ze złotą folią i panelami słonecznymi
+    ksiezyc: {
+      leg: '#a9aeb9', brace: '#7b808c', backLeg: '#3b3e47', backBrace: '#33363e',
+      deck: '#c3c7d0', mast: '#b4b8c2',
+      carriage: ['#ffe39a', '#d9a23a', '#7d5717'],
+      arm: ['#e9ecf2', '#b3b8c3', '#747985'], armDark: ['#666a75', '#3d4049'],
+      rail: '#ffffff', tip: '#d9a23a', tipMark: '#ffe9ad',
+      olm: ['#c9ccd4', '#7e828c', '#dfe2e8', '#8f939d'],
+      steel: ['#c9ced8', '#eef1f6', '#ffffff', '#f3f5f9', '#c2c8d3', '#7f8694'],
+      seam: 'rgba(90,100,120,0.28)', tileEdge: null, flaps: false, lamp: 'zimna'
+    },
+    // biało-rdzawe barwy marsjańskiej kolonii
+    mars: {
+      leg: '#f1ece6', brace: '#b9aba0', backLeg: '#7d5f52', backBrace: '#74574b',
+      deck: '#f6f2ed', mast: '#efe9e2', bands: '#c4452a', dusty: true,
+      carriage: ['#ffffff', '#e4dcd4', '#a3948a'],
+      arm: ['#ffffff', '#ddd5cd', '#a2948a'], armDark: ['#94786b', '#644b41'],
+      rail: '#ffffff', tip: '#c4452a', tipMark: '#82f0ff',
+      olm: ['#e9e2da', '#a08d82', '#f4efe9', '#b5a398'],
+      steel: ['#cfc6be', '#f1ece6', '#ffffff', '#fbf8f4', '#dcd3cb', '#998b82'],
+      seam: 'rgba(120,85,70,0.25)', tileEdge: -2.5, flaps: true,
+      flap: ['#f3eee8', '#b9aca2'], foreFlap: '#d9cfc6', lamp: 'ciepla'
+    }
+  };
+
   // rim – kolor światła słońca na krawędziach wieży i rakiety
   var LEVELS = [
     {
@@ -403,6 +443,7 @@
   function startLevel(i) {
     levelIdx = clamp(i, 0, LEVELS.length - 1);
     LV = LEVELS[levelIdx];
+    LOOK = LOOKS[LV.id];
     G = LV.g;
     DRAG_Y = LV.drag;
     SIDE_DAMP = LV.sideDamp;
@@ -1292,9 +1333,11 @@
     ctx.fillRect(0, gy, W, 1.5);
     if (LV.id === 'ksiezyc') {
       drawRocks(moonRocks, gy, '#7c7d83', '#c4c6cc', 'rgba(0,0,0,0.55)');
+      drawSolarPanels(sx(486), gy);
       drawFlag(sx(512), gy);
     } else if (LV.id === 'mars') {
       drawRocks(marsRocks, gy, '#5e3020', '#b0694a', 'rgba(40,15,8,0.35)');
+      drawDome(sx(488), gy);
       drawRover(sx(522), gy);
     } else {
       // trawa / krzaki na lewo
@@ -1350,6 +1393,59 @@
     ctx.fillRect(px + 0.7, gy - 23.8, 17, 5.5);
   }
 
+  // panele słoneczne księżycowej bazy, zwrócone w lewo – do Słońca
+  function drawSolarPanels(px, gy) {
+    for (var i = 0; i < 2; i++) {
+      var x = px - 13 + i * 23;
+      ctx.strokeStyle = '#c3c7d0';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x, gy);
+      ctx.lineTo(x, gy - 13);
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(x, gy - 15);
+      ctx.rotate(-0.6);
+      ctx.fillStyle = '#e2e5ec';
+      ctx.fillRect(-10.5, -2, 21, 4.4);
+      ctx.fillStyle = '#26428c';
+      ctx.fillRect(-9.7, -1.5, 19.4, 2.8);
+      ctx.fillStyle = 'rgba(190,215,255,0.75)';
+      for (var k = -1; k <= 1; k++) ctx.fillRect(k * 5 - 0.3, -1.5, 0.6, 2.8);
+      ctx.restore();
+    }
+  }
+
+  // kopuła bazy na Marsie – w środku rosną rośliny
+  function drawDome(px, gy) {
+    var R = 19;
+    var g = ctx.createRadialGradient(px - 5, gy - 9, 2, px, gy, R);
+    g.addColorStop(0, 'rgba(235,255,240,0.95)');
+    g.addColorStop(1, 'rgba(110,190,190,0.75)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(px, gy, R, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = '#3f8f4a';
+    for (var i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      ctx.ellipse(px + i * 6, gy - 3, 3.4, 5 + (i & 1) * 2.5, 0, Math.PI, 0);
+      ctx.fill();
+    }
+    ctx.strokeStyle = '#fbf8f4';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(px, gy, R, Math.PI, 0);
+    ctx.moveTo(px, gy - R);
+    ctx.lineTo(px, gy);
+    ctx.ellipse(px, gy, R * 0.55, R, 0, Math.PI, 0);
+    ctx.stroke();
+    ctx.fillStyle = '#efe9e2';
+    ctx.fillRect(px - R - 2, gy - 3, 2 * R + 4, 3);
+    ctx.fillStyle = '#c4452a';
+    ctx.fillRect(px - R - 2, gy - 3, 2 * R + 4, 1);
+  }
+
   // marsjański łazik ciśnieniowy
   function drawRover(px, gy) {
     ctx.fillStyle = 'rgba(40,15,8,0.35)';
@@ -1399,15 +1495,15 @@
     var legs = [x1, x1 + (x2 - x1) * 0.33, x1 + (x2 - x1) * 0.66 - legW, x2 - legW];
     for (var i = 0; i < legs.length; i++) {
       var lg = ctx.createLinearGradient(legs[i], 0, legs[i] + legW, 0);
-      lg.addColorStop(0, '#8c8580');
-      lg.addColorStop(1, '#4a4644');
+      lg.addColorStop(0, LOOK.olm[0]);
+      lg.addColorStop(1, LOOK.olm[1]);
       ctx.fillStyle = lg;
       ctx.fillRect(legs[i], yt + 8, legW, yb - yt - 8);
     }
     // stół (pierścień)
     var tg = ctx.createLinearGradient(0, yt, 0, yt + 12);
-    tg.addColorStop(0, '#a19a93');
-    tg.addColorStop(1, '#55504c');
+    tg.addColorStop(0, LOOK.olm[2]);
+    tg.addColorStop(1, LOOK.olm[3]);
     ctx.fillStyle = tg;
     ctx.fillRect(x1 - 6, yt, x2 - x1 + 12, 12);
     ctx.fillStyle = '#2c2a29';
@@ -1437,6 +1533,26 @@
     ctx.stroke();
     ctx.fillStyle = colLeg;
     for (var y3 = yb; y3 > yt; y3 -= step) ctx.fillRect(x0, y3 - 2, x1 - x0, 2.5);
+    if (lit && LOOK.bands) {
+      // kolorowe pasy na przemian z białymi, jak na masztach
+      ctx.fillStyle = LOOK.bands;
+      for (var y4 = yb - step * 2; y4 > yt; y4 -= step * 4) {
+        var top = Math.max(yt, y4 - step * 2);
+        ctx.fillRect(x0, top, legW, y4 - top);
+        ctx.fillRect(x1 - legW, top, legW, y4 - top);
+        for (var y5 = y4; y5 > top; y5 -= step) ctx.fillRect(x0, y5 - 2, x1 - x0, 2.5);
+      }
+    }
+    if (lit && LOOK.dusty) {
+      // rdzawy pył osiadł na dole wieży
+      var dh = 34 * PPM;
+      var dg = ctx.createLinearGradient(0, yb, 0, yb - dh);
+      dg.addColorStop(0, 'rgba(150,72,40,0.75)');
+      dg.addColorStop(1, 'rgba(150,72,40,0)');
+      ctx.fillStyle = dg;
+      ctx.fillRect(x0, yb - dh, legW, dh);
+      ctx.fillRect(x1 - legW, yb - dh, legW, dh);
+    }
     if (lit) {
       // światło słońca na lewych krawędziach
       ctx.fillStyle = 'rgba(' + LV.rim + ',0.45)';
@@ -1449,20 +1565,20 @@
     var x0 = sx(TOWER_X - TOWER_HALF), x1 = sx(TOWER_X + TOWER_HALF);
     var yb = sy(0), yt = sy(TOWER_TOP);
     // tylna ściana kratownicy (ciemniejsza, przesunięta – głębia)
-    lattice(x0 + 6, x1 + 6, yb - 4, yt - 4, '#1c1e25', '#1f222a', false);
+    lattice(x0 + 6, x1 + 6, yb - 4, yt - 4, LOOK.backLeg, LOOK.backBrace, false);
   }
 
   function drawTowerFront() {
     var x0 = sx(TOWER_X - TOWER_HALF), x1 = sx(TOWER_X + TOWER_HALF);
     var yb = sy(0), yt = sy(TOWER_TOP);
-    lattice(x0, x1, yb, yt, '#3a3e48', '#2c3039', true);
+    lattice(x0, x1, yb, yt, LOOK.leg, LOOK.brace, true);
 
     // szczyt: pokład, maszt odgromowy, wysięgnik
-    ctx.fillStyle = '#434753';
+    ctx.fillStyle = LOOK.deck;
     ctx.fillRect(x0 - 6, yt - 6, x1 - x0 + 12, 7);
     ctx.fillStyle = 'rgba(' + LV.rim + ',0.45)';
     ctx.fillRect(x0 - 6, yt - 6, x1 - x0 + 12, 1);
-    ctx.strokeStyle = '#3c404a';
+    ctx.strokeStyle = LOOK.mast;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo((x0 + x1) / 2, yt - 6);
@@ -1470,18 +1586,48 @@
     ctx.stroke();
 
     if (LV.windMax > 0) drawWindsock(x1 + 4, yt - 6);
+    else drawDish(x1 + 1, yt - 6);
 
     // wózek (carriage), na którym jeżdżą ramiona
     var cy1 = sy(ARM_ALT + 6), cy2 = sy(ARM_ALT - 5);
     var cg = ctx.createLinearGradient(x0 - 5, 0, x1 + 5, 0);
-    cg.addColorStop(0, '#6c6f78');
-    cg.addColorStop(0.3, '#4d515b');
-    cg.addColorStop(1, '#2c2f37');
+    cg.addColorStop(0, LOOK.carriage[0]);
+    cg.addColorStop(0.3, LOOK.carriage[1]);
+    cg.addColorStop(1, LOOK.carriage[2]);
     ctx.fillStyle = cg;
     ctx.fillRect(x0 - 5, cy1, x1 - x0 + 10, cy2 - cy1);
     ctx.strokeStyle = 'rgba(20,20,25,0.6)';
     ctx.lineWidth = 1;
     ctx.strokeRect(x0 - 5, cy1, x1 - x0 + 10, cy2 - cy1);
+  }
+
+  // antena do łączności z Ziemią (na Księżycu, zamiast rękawa na wiatr)
+  function drawDish(px, py) {
+    ctx.strokeStyle = LOOK.mast;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px, py - 10);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(px, py - 13);
+    ctx.rotate(-0.7);
+    ctx.fillStyle = '#eef0f5';
+    ctx.beginPath();
+    ctx.arc(0, -3, 8, 0, Math.PI);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#9096a3';
+    ctx.beginPath();
+    ctx.ellipse(0, -3, 8, 1.8, 0, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = '#d9a23a';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, -3);
+    ctx.lineTo(0, -10);
+    ctx.stroke();
+    ctx.restore();
   }
 
   // rękaw na wiatr (na Księżycu go nie ma – nie ma wiatru)
@@ -1517,12 +1663,12 @@
     var hh = 2.8 * PPM;
     var g = ctx.createLinearGradient(0, yTop, 0, yTop + hh);
     if (dark) {
-      g.addColorStop(0, '#3a3d46');
-      g.addColorStop(1, '#22242b');
+      g.addColorStop(0, LOOK.armDark[0]);
+      g.addColorStop(1, LOOK.armDark[1]);
     } else {
-      g.addColorStop(0, '#7d808a');
-      g.addColorStop(0.5, '#565a64');
-      g.addColorStop(1, '#353841');
+      g.addColorStop(0, LOOK.arm[0]);
+      g.addColorStop(0.5, LOOK.arm[1]);
+      g.addColorStop(1, LOOK.arm[2]);
     }
     ctx.fillStyle = g;
     ctx.fillRect(xt, yTop, xr - xt, hh);
@@ -1536,13 +1682,13 @@
     }
     ctx.stroke();
     // szyna, po której jadą bolce Starshipa
-    ctx.fillStyle = dark ? '#5a5d66' : '#b8bcc4';
+    ctx.fillStyle = dark ? '#5a5d66' : LOOK.rail;
     ctx.fillRect(xt, yTop - 1, xr - xt, 1.6);
     // końcówka z amortyzatorem
-    ctx.fillStyle = dark ? '#2a2c33' : '#44474f';
+    ctx.fillStyle = dark ? '#2a2c33' : LOOK.tip;
     ctx.fillRect(xt - 4, yTop - 2, 7, hh + 4);
     if (!dark) {
-      ctx.fillStyle = '#e8b33a';
+      ctx.fillStyle = LOOK.tipMark;
       ctx.fillRect(xt - 4, yTop - 2, 7, 2);
     }
   }
@@ -1622,12 +1768,12 @@
     // kadłub ze stali nierdzewnej
     hullPath();
     var steel = ctx.createLinearGradient(-R, 0, R, 0);
-    steel.addColorStop(0, '#5c626c');
-    steel.addColorStop(0.16, '#9aa1ab');
-    steel.addColorStop(0.36, '#eef1f5');
-    steel.addColorStop(0.5, '#cdd3da');
-    steel.addColorStop(0.78, '#868d97');
-    steel.addColorStop(1, '#474d56');
+    steel.addColorStop(0, LOOK.steel[0]);
+    steel.addColorStop(0.16, LOOK.steel[1]);
+    steel.addColorStop(0.36, LOOK.steel[2]);
+    steel.addColorStop(0.5, LOOK.steel[3]);
+    steel.addColorStop(0.78, LOOK.steel[4]);
+    steel.addColorStop(1, LOOK.steel[5]);
     ctx.fillStyle = steel;
     ctx.fill();
 
@@ -1643,40 +1789,46 @@
     ctx.fillRect(-R, 0, R, 51);
 
     // osłona termiczna z czarnych płytek (strona nawietrzna)
-    ctx.beginPath();
-    ctx.moveTo(-R - 1, 0);
-    ctx.lineTo(-0.9, 0);
-    for (var y = 0; y < 51; y += 1.2) ctx.lineTo(-0.9 + ((y / 1.2) % 2 ? 0.25 : -0.25), y);
-    ctx.lineTo(-R - 1, 51);
-    ctx.closePath();
-    var tiles = ctx.createLinearGradient(-R, 0, -0.9, 0);
-    tiles.addColorStop(0, '#0e0e11');
-    tiles.addColorStop(0.6, '#24252b');
-    tiles.addColorStop(1, '#1a1b20');
-    ctx.fillStyle = tiles;
-    ctx.fill();
-    // faktura płytek
-    ctx.strokeStyle = 'rgba(80,82,92,0.35)';
-    ctx.lineWidth = 0.06;
-    ctx.beginPath();
-    for (var ty = 0.8; ty < 50; ty += 0.7) {
-      ctx.moveTo(-R, ty);
-      ctx.lineTo(-1, ty);
+    var edge = LOOK.tileEdge;
+    if (edge !== null) {
+      ctx.beginPath();
+      ctx.moveTo(-R - 1, 0);
+      ctx.lineTo(edge, 0);
+      for (var y = 0; y < 51; y += 1.2) ctx.lineTo(edge + ((y / 1.2) % 2 ? 0.25 : -0.25), y);
+      ctx.lineTo(-R - 1, 51);
+      ctx.closePath();
+      var tiles = ctx.createLinearGradient(-R, 0, edge, 0);
+      tiles.addColorStop(0, '#0e0e11');
+      tiles.addColorStop(0.6, '#24252b');
+      tiles.addColorStop(1, '#1a1b20');
+      ctx.fillStyle = tiles;
+      ctx.fill();
+      // faktura płytek
+      ctx.strokeStyle = 'rgba(80,82,92,0.35)';
+      ctx.lineWidth = 0.06;
+      ctx.beginPath();
+      for (var ty = 0.8; ty < 50; ty += 0.7) {
+        ctx.moveTo(-R, ty);
+        ctx.lineTo(edge - 0.1, ty);
+      }
+      ctx.stroke();
     }
-    ctx.stroke();
 
     // spawy pierścieni stali
-    ctx.strokeStyle = 'rgba(55,60,70,0.4)';
+    ctx.strokeStyle = LOOK.seam;
     ctx.lineWidth = 0.08;
     ctx.beginPath();
     for (var ry = 1.9; ry < 33; ry += 1.85) {
-      ctx.moveTo(-0.9, ry);
+      ctx.moveTo(edge === null ? -R : edge, ry);
       ctx.lineTo(R, ry);
     }
     ctx.stroke();
     // pionowy szew i odblask
     ctx.fillStyle = 'rgba(255,255,255,0.22)';
     ctx.fillRect(-0.2, 0, 0.5, 50);
+
+    if (LV.id === 'ksiezyc') hullMoon();
+    else if (LV.id === 'mars') hullMars();
 
     // osmalenie przy silnikach
     var soot = ctx.createLinearGradient(0, 0, 0, 9);
@@ -1698,21 +1850,96 @@
     ctx.fillRect(-R, 0, 2 * R, 0.8);
 
     // tylne klapy
-    flap(-1, 1.8, 12.5, 2.9, true);
-    flap(1, 1.8, 12.5, 2.9, false);
-    // przednie klapy (na stożku nosa)
-    forwardFlap(-1, true);
-    forwardFlap(1, false);
+    if (LOOK.flaps) {
+      flap(-1, 1.8, 12.5, 2.9, true);
+      flap(1, 1.8, 12.5, 2.9, false);
+      // przednie klapy (na stożku nosa)
+      forwardFlap(-1, true);
+      forwardFlap(1, false);
+    }
 
     // bolce do łapania (catch pins) – na nich rakieta wisi na ramionach
     ctx.fillStyle = '#c8ccd3';
     ctx.fillRect(R - 0.3, PIN_H - 0.5, 1.1, 1);
     ctx.fillRect(-R - 0.8, PIN_H - 0.5, 1.1, 1);
+    if (!LOOK.flaps) {   // bez klap widać mocowanie bolców, więc sięgają aż do kadłuba
+      ctx.fillRect(2.8, PIN_H - 0.5, R - 2.8, 1);
+      ctx.fillRect(-R, PIN_H - 0.5, R - 2.8, 1);
+    }
     if (state === 'lot') {
       ctx.fillStyle = 'rgba(243,181,74,0.9)';
       ctx.beginPath();
       ctx.arc(R + 0.9, PIN_H, 0.5, 0, TAU);
       ctx.arc(-R - 0.9, PIN_H, 0.5, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  // ozdoby kadłuba na Księżycu: złota folia u dołu i pas paneli słonecznych pod nosem
+  function hullMoon() {
+    var R = SHIP_R;
+    var gold = ctx.createLinearGradient(-R, 0, R, 0);
+    gold.addColorStop(0, '#b9822a');
+    gold.addColorStop(0.35, '#ffe9a6');
+    gold.addColorStop(0.6, '#e0a93c');
+    gold.addColorStop(1, '#6e4a12');
+    ctx.fillStyle = gold;
+    ctx.fillRect(-R, 0, 2 * R, 11);
+    ctx.fillRect(-R, 30.6, 2 * R, 1);
+    // pognieciona folia
+    ctx.strokeStyle = 'rgba(255,248,215,0.55)';
+    ctx.lineWidth = 0.18;
+    ctx.beginPath();
+    for (var i = 0; i < 6; i++) {
+      ctx.moveTo(-R, 1 + i * 1.8);
+      ctx.lineTo(-1.5, 2.2 + i * 1.7);
+      ctx.lineTo(1.2, 0.9 + i * 1.8);
+      ctx.lineTo(R, 2 + i * 1.7);
+    }
+    ctx.stroke();
+    // panele słoneczne
+    ctx.fillStyle = '#1d2f66';
+    ctx.fillRect(-R, 32, 2 * R, 4.6);
+    ctx.fillStyle = 'rgba(150,190,255,0.7)';
+    for (var x = -3; x <= 3; x += 1.5) ctx.fillRect(x - 0.09, 32, 0.18, 4.6);
+    ctx.fillRect(-R, 34.2, 2 * R, 0.18);
+    hullWindows(40.2, 'rgba(255,226,150,1)');
+  }
+
+  // ozdoby kadłuba na Marsie: rdzawe pasy, okna załogi, napis i czerwony pył u dołu
+  function hullMars() {
+    var R = SHIP_R;
+    var x0 = LOOK.tileEdge + 0.3;
+    ctx.fillStyle = '#c4452a';
+    ctx.fillRect(x0, 34, R - x0, 1.8);
+    ctx.fillRect(x0, 32.4, R - x0, 0.7);
+    ctx.fillRect(x0, 13.4, R - x0, 1.2);
+    ctx.fillRect(-R, 46.4, 2 * R, 5);   // czerwony czubek
+    hullWindows(39, 'rgba(60,90,120,1)');
+    // napis pionowo wzdłuż kadłuba (oś y jest odwrócona, stąd skala -1)
+    ctx.save();
+    ctx.translate(1.1, 23.5);
+    ctx.scale(1, -1);
+    ctx.rotate(-Math.PI / 2);
+    ctx.scale(0.1, 0.1);
+    ctx.font = '800 48px ' + FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#a83a22';
+    ctx.fillText('MARS', 0, 0);
+    ctx.restore();
+    var dust = ctx.createLinearGradient(0, 0, 0, 13);
+    dust.addColorStop(0, 'rgba(176,88,50,0.7)');
+    dust.addColorStop(1, 'rgba(176,88,50,0)');
+    ctx.fillStyle = dust;
+    ctx.fillRect(-R, 0, 2 * R, 13);
+  }
+
+  function hullWindows(y, color) {
+    ctx.fillStyle = color;
+    for (var i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(-0.9 + i * 1.7, y, 0.55, 0, TAU);
       ctx.fill();
     }
   }
@@ -1730,8 +1957,8 @@
       g.addColorStop(0, '#1c1d22');
       g.addColorStop(1, '#2c2d33');
     } else {
-      g.addColorStop(0, '#7b828c');
-      g.addColorStop(1, '#4a5058');
+      g.addColorStop(0, LOOK.flap[0]);
+      g.addColorStop(1, LOOK.flap[1]);
     }
     ctx.fillStyle = g;
     ctx.fill();
@@ -1747,7 +1974,7 @@
     ctx.lineTo(side * 6.0, 37.2);
     ctx.lineTo(side * 4.5, 36.2);
     ctx.closePath();
-    ctx.fillStyle = tiled ? '#1e1f24' : '#666d77';
+    ctx.fillStyle = tiled ? '#1e1f24' : LOOK.foreFlap;
     ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,0.35)';
     ctx.lineWidth = 0.1;
@@ -1892,8 +2119,8 @@
     sprite(SP.czerwona, sx(TOWER_X - TOWER_HALF) - 6, sy(TOWER_TOP) - 4, 6, 0.8 * blink);
     sprite(SP.czerwona, sx(TOWER_X + TOWER_HALF) + 6, sy(TOWER_TOP * 0.55), 6, 0.8 * (1.25 - blink));
     // reflektory na wieży i przy stole startowym
-    sprite(SP.ciepla, sx(TOWER_X - TOWER_HALF) - 2, sy(ARM_ALT - 6), 22, 0.35);
-    sprite(SP.ciepla, sx(OLM_X1 + 14), sy(OLM_H + 1), 30, 0.25);
+    sprite(SP[LOOK.lamp], sx(TOWER_X - TOWER_HALF) - 2, sy(ARM_ALT - 6), 22, 0.35);
+    sprite(SP[LOOK.lamp], sx(OLM_X1 + 14), sy(OLM_H + 1), 30, 0.25);
     sprite(SP.zimna, sx(ARM_ROOT - armLen()), sy(ARM_ALT - 2), 8, 0.5);
     ctx.globalCompositeOperation = 'source-over';
   }
