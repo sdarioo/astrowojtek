@@ -42,7 +42,7 @@
   var G = 9.81;
   // Silniki są wszędzie te same, więc ciąg NIE zależy od etapu – zmienia się tylko grawitacja.
   var THRUST_ACC = 17.66;  // przyspieszenie od silników przy 100% ciągu i pełnym paliwie (m/s²), 1,8 x ziemska grawitacja
-  var THROTTLE_RATE = 0.9; // jak szybko zmienia się ciąg (na sekundę)
+  var THROTTLE_RATE = 0.45; // jak szybko zmienia się ciąg (na sekundę) – wolniej = łatwiej o precyzję na Księżycu
   var RCS_ACC = 3.0;       // przyspieszenie od silniczków bocznych (m/s²), też wszędzie takie samo
   var DRAG_Y = 0.0012;     // opór powietrza w pionie
   var WIND_PULL = 0.06;    // jak mocno wiatr ciągnie rakietę
@@ -1555,7 +1555,10 @@
     var x1 = sx(CATCH_X - LIM_DX), x2 = sx(CATCH_X + LIM_DX);
     var y = sy(ARM_ALT);
     var pulse = 0.55 + 0.45 * Math.sin(time * 4);
-    ctx.strokeStyle = 'rgba(243,181,74,' + (0.5 + 0.4 * pulse) + ')';
+    // na Marsie niebo jest pomarańczowe, więc żółty celownik by się z nim zlewał
+    var mars = LV.id === 'mars';
+    var col = mars ? '130,240,255' : '243,181,74';
+    ctx.strokeStyle = 'rgba(' + col + ',' + (0.5 + 0.4 * pulse) + ')';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(x1, y - 10); ctx.lineTo(x1, y); ctx.lineTo(x1 + 6, y);
@@ -1563,11 +1566,18 @@
     ctx.stroke();
     // pionowa linia pomocnicza
     ctx.setLineDash([6, 8]);
-    ctx.strokeStyle = 'rgba(243,181,74,0.18)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(' + col + ',' + (mars ? 0.95 : 0.18) + ')';
+    ctx.lineWidth = mars ? 2 : 1;
     ctx.beginPath();
     ctx.moveTo(sx(CATCH_X), y - 14);
     ctx.lineTo(sx(CATCH_X), 0);
+    if (mars) {   // ciemna obwódka, żeby linia odcinała się też od jasnego horyzontu
+      ctx.save();
+      ctx.strokeStyle = 'rgba(20,30,60,0.45)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.restore();
+    }
     ctx.stroke();
     ctx.setLineDash([]);
   }
