@@ -535,3 +535,10 @@
   odpowiedzi: ["Daleko poza orbitę Jowisza", "Tylko do orbity Merkurego", "Do orbity Księżyca wokół Ziemi"]
   wyjasnienie: "VY Canis Majoris to czerwony hiperolbrzym z gwiazdozbioru Wielkiego Psa – jedna z największych znanych gwiazd. W miejscu Słońca pochłonęłaby Ziemię, Marsa i Jowisza!"
   link: /2026/12/jak-wielkie-moga-byc-gwiazdy/
+
+# ---------- Gra: lądowanie Starshipa ----------
+
+- pytanie: "Dlaczego na Księżycu rakieta sunąca w bok sama nie zwalnia?"
+  odpowiedzi: ["Bo nie ma tam powietrza, które by ją hamowało", "Bo pcha ją silny księżycowy wiatr", "Bo przyciąga ją Mars"]
+  wyjasnienie: "Bez powietrza nie ma oporu, więc rakieta musi hamować silniczkami. Grawitacja na Księżycu jest 6 razy słabsza niż na Ziemi."
+  link: /2026/12/gra-ladowanie-starshipa/

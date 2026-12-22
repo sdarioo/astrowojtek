@@ -42,3 +42,4 @@ Lot Starship Flight 15 był wielkim krokiem dla SpaceX. Ship został złapany pr
 
 - [Starship znowu poleci! Start już 13 listopada]({% post_url 2026-11-11-starship-start-13-listopada %})
 - [Podróż statkiem Starship do najbliższych i znanych gwiazd]({% post_url 2026-12-12-starship-do-gwiazd %})
+- [Wyląduj Starshipem! Nowa gra na blogu]({% post_url 2026-12-22-gra-ladowanie-starshipa %})

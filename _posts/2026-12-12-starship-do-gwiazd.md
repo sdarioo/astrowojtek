@@ -48,3 +48,4 @@ Warto pamiętać, że Starship nie jest obecnie statkiem międzygwiezdnym. Przyj
 
 - [Starship znowu poleci! Start już 13 listopada]({% post_url 2026-11-11-starship-start-13-listopada %})
 - [Starship: historyczne złapanie Ship przez wieżę!]({% post_url 2026-11-16-starship-ship-catch %})
+- [Wyląduj Starshipem! Nowa gra na blogu]({% post_url 2026-12-22-gra-ladowanie-starshipa %})
