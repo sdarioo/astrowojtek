@@ -1,19 +1,21 @@
 ---
 title: "Wyląduj Starshipem! Nowa gra na blogu"
-description: "Złap Starshipa ramionami wieży na Ziemi, Księżycu i Marsie! Poznaj nową grę na blogu i sprawdź, co dzieje się w prawdziwej misji Starship Flight 16."
+description: "Złap Starshipa ramionami wieży na Ziemi, Księżycu i Marsie! Poznaj nową grę na blogu i przeczytaj o udanej misji Starship Flight 16."
 okladka: ladowanie-ziemia.jpg
 okladka_podpis: "Lądowanie na Ziemi – Starship tuż przed złapaniem przez wieżę. Zrzut ekranu z gry."
 ---
 
-Na blogu jest nowa gra! Sterujesz w niej statkiem **Starship** i próbujesz trafić prosto w ramiona wieży. To świetny dzień na taką grę, bo właśnie dziś, 22 grudnia, do wieży ma wrócić prawdziwy Starship.
+Na blogu jest nowa gra! Sterujesz w niej statkiem **Starship** i próbujesz trafić prosto w ramiona wieży. To świetny moment na taką grę, bo 22 grudnia prawdziwy Starship wrócił z kosmosu i wieża go złapała!
 
 **[Zagraj w lądowanie Starshipa]({{ '/gry/starship/' | relative_url }})** 🚀
 
-## Prawdziwa misja: Starship Flight 16
+## Prawdziwa misja zakończona sukcesem!
 
-Rakieta wystartowała wczoraj, 21 grudnia, o 22:14 czasu polskiego z bazy Starbase w Teksasie. Po niecałych 7 minutach wieża złapała jej dolną część, czyli **Super Heavy**.
+Misja nazywała się **Starship Flight 16**. Rakieta wystartowała 21 grudnia o 22:14 czasu polskiego z bazy Starbase w Teksasie. Po niecałych 7 minutach wieża złapała jej dolną część, czyli **Super Heavy**.
 
-Górna część, czyli statek **Ship**, poleciała dalej na orbitę i wypuściła 24 satelity Starlink. Gdy piszę ten tekst, Ship jest jeszcze w kosmosie. Wieża ma spróbować go złapać dziś około **20:47 czasu polskiego**. Jeśli się uda, w jednej misji wrócą do wieży obie części rakiety!
+Górna część, czyli statek **Ship**, poleciała dalej na orbitę i wypuściła 24 satelity Starlink. Po ponad 22 godzinach w kosmosie wrócił do Starbase. **22 grudnia o 20:46 czasu polskiego** wieża złapała go swoimi ramionami!
+
+To historyczny sukces: pierwszy raz w jednej misji udało się odzyskać obie części rakiety, która poleciała na orbitę. Według Elona Muska obie są w dobrym stanie i polecą jeszcze raz.
 
 ## Jak grać?
 
@@ -46,7 +48,7 @@ Lądowanie Starshipa wymaga spokoju i precyzji – w grze i w prawdziwej misji. 
 
 ---
 
-*Źródła: [Wikipedia – Starship flight 16](https://en.wikipedia.org/wiki/Starship_flight_16), [SpacePolicyOnline](https://spacepolicyonline.com/news/starship-flight-16-lifts-off-booster-returns-for-a-catch/).*
+*Źródła: [Wikipedia – Starship flight 16](https://en.wikipedia.org/wiki/Starship_flight_16), [SpacePolicyOnline](https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/).*
 
 ## Przeczytaj też
 
