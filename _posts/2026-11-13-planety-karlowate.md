@@ -87,3 +87,4 @@ Planety karłowate i podobne do nich odległe obiekty pokazują, jak różnorodn
 
 - [Pas Planetoid, Pas Kuipera i Obłok Oorta – trzy wielkie obszary Układu Słonecznego]({% post_url 2026-11-28-trzy-obszary-ukladu-slonecznego %})
 - [Nowość na blogu: Układ Słoneczny na żywo!]({% post_url 2026-11-22-uklad-sloneczny-na-zywo %})
+- [Dlaczego planeta karłowata Haumea jest jajowata?]({% post_url 2026-12-28-haumea-jajowaty-ksztalt %})

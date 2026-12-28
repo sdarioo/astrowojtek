@@ -542,3 +542,10 @@
   odpowiedzi: ["Bo nie ma tam powietrza, które by ją hamowało", "Bo pcha ją silny księżycowy wiatr", "Bo przyciąga ją Mars"]
   wyjasnienie: "Bez powietrza nie ma oporu, więc rakieta musi hamować silniczkami. Grawitacja na Księżycu jest 6 razy słabsza niż na Ziemi."
   link: /2026/12/gra-ladowanie-starshipa/
+
+# ---------- Haumea ----------
+
+- pytanie: "Ile czasu zajmuje Haumei jeden pełny obrót wokół własnej osi?"
+  odpowiedzi: ["Niecałe 4 godziny", "Około 24 godzin", "Około 285 lat"]
+  wyjasnienie: "Haumea obraca się w około 3 godziny i 55 minut. Przez tak szybkie wirowanie jest wydłużona jak jajko! A 285 lat zajmuje jej okrążenie Słońca."
+  link: /2026/12/haumea-jajowaty-ksztalt/
