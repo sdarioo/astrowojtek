@@ -39,3 +39,4 @@ W centrum Drogi Mlecznej znajduje się supermasywna czarna dziura o nazwie **Sag
 - [Co to jest supernowa? Wielki wybuch gwiazdy]({% post_url 2026-12-16-supernowa %})
 - [Sagittarius A\*. Czarna dziura w centrum Drogi Mlecznej]({% post_url 2026-11-17-sagittarius-a-czarna-dziura %})
 - [Teleskop Webba odkrył ogromną czarną dziurę z młodego Wszechświata]({% post_url 2026-12-08-czarna-dziura-webb %})
+- [Co by się stało, gdybyś wpadł do czarnej dziury?]({% post_url 2026-12-29-wpasc-do-czarnej-dziury %})

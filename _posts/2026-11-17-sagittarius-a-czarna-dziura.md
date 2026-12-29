@@ -40,3 +40,4 @@ W centrum Drogi Mlecznej znajduje się supermasywna czarna dziura Sagittarius A\
 - [Jak powstają czarne dziury?]({% post_url 2026-12-13-jak-powstaja-czarne-dziury %})
 - [Teleskop Webba odkrył ogromną czarną dziurę z młodego Wszechświata]({% post_url 2026-12-08-czarna-dziura-webb %})
 - [Co to jest supernowa? Wielki wybuch gwiazdy]({% post_url 2026-12-16-supernowa %})
+- [Co by się stało, gdybyś wpadł do czarnej dziury?]({% post_url 2026-12-29-wpasc-do-czarnej-dziury %})
