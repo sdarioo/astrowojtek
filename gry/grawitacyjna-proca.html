@@ -1,0 +1,46 @@
+---
+title: Grawitacyjna proca
+permalink: /gry/grawitacyjna-proca/
+description: Wystrzel sondę jak z procy i traf do celu, wykorzystując grawitację planet. Kosmiczna gra logiczna w przeglądarce, 5 etapów.
+pelna_szerokosc: true
+---
+<div class="gra">
+  <p class="gra-powrot"><a href="{{ '/gry/' | relative_url }}">← Wszystkie gry</a></p>
+  <p class="gra-wstep">
+    Naciągnij procę, puść i traf sondą do celu. Uważaj: <strong>grawitacja planet zakrzywia lot</strong>!
+    Im cięższa planeta i im bliżej niej przelecisz, tym mocniej skręcisz.
+    Linia z kropek pokazuje tylko początek trasy, resztę musisz przewidzieć.
+  </p>
+  <p class="gra-wstep">
+    Przed Tobą 5 etapów: <strong>Księżyc → Mars → Saturn → Jowisz → czarna dziura</strong>.
+    Trafienie w cel odblokowuje następny etap. Po drodze możesz zebrać jeszcze dwie gwiazdki, ale to już zadanie dla mistrzów!
+  </p>
+
+  <div class="gra-ekran" id="pr-ekran">
+    <canvas class="gra-canvas" id="pr-canvas" width="1152" height="648" tabindex="0" data-obrazy="{{ '/assets/images/uklad-sloneczny/' | relative_url }}" aria-label="Gra Grawitacyjna proca – przeciągnij, aby wycelować, i puść, aby wystrzelić sondę"></canvas>
+    <noscript><p class="gra-noscript">Gra wymaga włączonego JavaScriptu.</p></noscript>
+  </div>
+
+  <div class="gra-pasek">
+    <p class="gra-sterowanie">
+      Myszka lub palec: przeciągnij w tył i puść. Klawiatura:
+      <kbd>←</kbd> <kbd>→</kbd> – kąt ·
+      <kbd>↑</kbd> <kbd>↓</kbd> – siła (z <kbd>Shift</kbd> dokładniej) ·
+      <kbd>Spacja</kbd> – start ·
+      <kbd>R</kbd> – przerwij lot ·
+      <kbd>Enter</kbd> – następny etap ·
+      <kbd>1</kbd>–<kbd>5</kbd> – wybór etapu.
+      Na telefonie najwygodniej grać poziomo na pełnym ekranie.
+    </p>
+    <button type="button" class="gra-przycisk" id="pr-pelny-ekran" hidden>Pełny ekran</button>
+  </div>
+
+  <p class="gra-wstep">
+    Rozmiary i odległości w grze nie są w skali, ale grawitacja działa tak jak naprawdę:
+    dwa razy dalej od planety przyciąganie jest cztery razy słabsze.
+    Prawdziwą sondę, która korzystała z takiej „procy”, poznasz w artykule
+    <a href="{% post_url 2026-12-18-voyager-1 %}">Voyager 1. Sonda, która dotarła najdalej</a>.
+  </p>
+</div>
+
+<script src="{{ '/assets/js/proca.js' | relative_url }}" defer></script>

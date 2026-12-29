@@ -1,5 +1,10 @@
 # Lista gier na stronie /gry/ – każda gra to jeden kafelek.
 # Nową grę dopisz na końcu (albo na początku, jeśli ma być pierwsza).
+- tytul: "Grawitacyjna proca"
+  adres: /gry/grawitacyjna-proca/
+  okladka: /assets/images/gry/grawitacyjna-proca.svg
+  opis: "Wystrzel sondę jak z procy i traf do celu! Planety zakrzywiają jej lot swoją grawitacją. 5 etapów: od Księżyca aż po czarną dziurę."
+  znacznik: "Nowa"
 - tytul: "Kosmiczne puzzle"
   adres: /gry/kosmiczne-puzzle/
   okladka: /assets/images/gry/kosmiczne-puzzle.svg
